@@ -62,7 +62,34 @@ jobs:
               open(p, "w", encoding="utf-8").write(s)
               changed += 1
           print("education titles rewritten:", changed)
-
+          PY
+      - name: Index pages get their own title
+        run: |
+          python3 - <<'PY'
+          import glob, os, re
+          changed = 0
+          for p in glob.glob("_site/**/index.html", recursive=True):
+              d = os.path.dirname(p)
+              siblings = [f for f in glob.glob(os.path.join(d, "*.html")) if os.path.basename(f) != "index.html"]
+              if not siblings:
+                  continue
+              s = open(p, encoding="utf-8").read()
+              tm = re.search(r"<title>(.*?)</title>", s, re.S)
+              if not tm:
+                  continue
+              title = tm.group(1).strip()
+              if "نظرة عامة" in title:
+                  continue
+              suffix = ""
+              core = title
+              if "|" in title:
+                  head, tail = title.rsplit("|", 1)
+                  core = head.rstrip()
+                  suffix = " |" + tail
+              s = s[:tm.start(1)] + core + " — نظرة عامة" + suffix + s[tm.end(1):]
+              open(p, "w", encoding="utf-8").write(s)
+              changed += 1
+          print("index titles rewritten:", changed)
           PY
       - name: Configure Pages
         uses: actions/configure-pages@v5
