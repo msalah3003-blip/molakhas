@@ -1,0 +1,66 @@
+name: education titles
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Put grade and section in the title
+        run: |
+          python3 - <<'PY'
+          import glob, re, os
+
+          ORD = {'1': 'الأول', '2': 'الثاني', '3': 'الثالث', '4': 'الرابع', '5': 'الخامس', '6': 'السادس'}
+          STAGE = {'prim': 'الابتدائي', 'prep': 'الإعدادي', 'sec': 'الثانوي'}
+          SECT = {'arts': 'أدبي', 'science-math': 'علمي رياضة', 'science-sci': 'علمي علوم', 'general': ''}
+
+          changed = 0
+          skipped = 0
+          for p in sorted(glob.glob('**/*.html', recursive=True)):
+              parts = p.split(os.sep)
+              if len(parts) < 3:
+                  continue
+              m = re.fullmatch(r'g([1-6])-(prim|prep|sec)', parts[0])
+              if not m:
+                  continue
+              grade = 'الصف ' + ORD[m.group(1)] + ' ' + STAGE[m.group(2)]
+              sect = SECT.get(parts[1], '')
+              if sect:
+                  grade = grade + ' — ' + sect
+              s = open(p, encoding='utf-8').read()
+              tm = re.search(r'<title>(.*?)</title>', s, re.S)
+              if not tm:
+                  skipped += 1
+                  continue
+              title = tm.group(1).strip()
+              if grade in title:
+                  continue
+              suffix = ''
+              core = title
+              if '|' in title:
+                  head, tail = title.rsplit('|', 1)
+                  core = head.rstrip()
+                  suffix = ' |' + tail
+              new_title = core + ' — ' + grade + suffix
+              s = s[:tm.start(1)] + new_title + s[tm.end(1):]
+              open(p, 'w', encoding='utf-8').write(s)
+              changed += 1
+          print('titles changed', changed, 'skipped (no title)', skipped)
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "estate-audit"
+          git config user.email "estate-audit@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "titles: put the grade and section in every education page title"
+            git push
+          fi
