@@ -22,6 +22,48 @@ jobs:
           unzip -q -o *.zip -d _site
           echo "files: $(find _site -type f | wc -l)"
           ls _site | head
+      - name: Education titles
+        run: |
+          python3 - <<'PY'
+          import glob, re, os
+          ORD = {"1": "الأول", "2": "الثاني", "3": "الثالث", "4": "الرابع", "5": "الخامس", "6": "السادس"}
+          STAGE = {"prim": "الابتدائي", "prep": "الإعدادي", "sec": "الثانوي"}
+          SECT = {"arts": "أدبي", "science-math": "علمي رياضة", "science-sci": "علمي علوم", "general": ""}
+          changed = 0
+          for p in glob.glob("_site/**/*.html", recursive=True):
+              parts = p.split(os.sep)
+              found = None
+              for i, seg in enumerate(parts):
+                  m = re.fullmatch(r"g([1-6])-(prim|prep|sec)", seg)
+                  if m:
+                      found = (i, m)
+                      break
+              if not found:
+                  continue
+              i, m = found
+              grade = "الصف " + ORD[m.group(1)] + " " + STAGE[m.group(2)]
+              sect = SECT.get(parts[i + 1], "") if i + 1 < len(parts) else ""
+              if sect:
+                  grade = grade + " — " + sect
+              s = open(p, encoding="utf-8").read()
+              tm = re.search(r"<title>(.*?)</title>", s, re.S)
+              if not tm:
+                  continue
+              title = tm.group(1).strip()
+              if grade in title:
+                  continue
+              suffix = ""
+              core = title
+              if "|" in title:
+                  head, tail = title.rsplit("|", 1)
+                  core = head.rstrip()
+                  suffix = " |" + tail
+              s = s[:tm.start(1)] + core + " — " + grade + suffix + s[tm.end(1):]
+              open(p, "w", encoding="utf-8").write(s)
+              changed += 1
+          print("education titles rewritten:", changed)
+
+          PY
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
