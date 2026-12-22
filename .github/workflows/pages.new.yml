@@ -1,0 +1,196 @@
+name: Deploy static site to Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Unzip site
+        run: |
+          mkdir -p _site
+          unzip -q -o *.zip -d _site
+          echo "files: $(find _site -type f | wc -l)"
+          ls _site | head
+      - name: Education titles
+        run: |
+          python3 - <<'PY'
+          import glob, re, os
+          ORD = {"1": "الأول", "2": "الثاني", "3": "الثالث", "4": "الرابع", "5": "الخامس", "6": "السادس"}
+          STAGE = {"prim": "الابتدائي", "prep": "الإعدادي", "sec": "الثانوي"}
+          SECT = {"arts": "أدبي", "science-math": "علمي رياضة", "science-sci": "علمي علوم", "general": ""}
+          changed = 0
+          for p in glob.glob("_site/**/*.html", recursive=True):
+              parts = p.split(os.sep)
+              found = None
+              for i, seg in enumerate(parts):
+                  m = re.fullmatch(r"g([1-6])-(prim|prep|sec)", seg)
+                  if m:
+                      found = (i, m)
+                      break
+              if not found:
+                  continue
+              i, m = found
+              grade = "الصف " + ORD[m.group(1)] + " " + STAGE[m.group(2)]
+              sect = SECT.get(parts[i + 1], "") if i + 1 < len(parts) else ""
+              if sect:
+                  grade = grade + " — " + sect
+              s = open(p, encoding="utf-8").read()
+              tm = re.search(r"<title>(.*?)</title>", s, re.S)
+              if not tm:
+                  continue
+              title = tm.group(1).strip()
+              if grade in title:
+                  continue
+              suffix = ""
+              core = title
+              if "|" in title:
+                  head, tail = title.rsplit("|", 1)
+                  core = head.rstrip()
+                  suffix = " |" + tail
+              s = s[:tm.start(1)] + core + " — " + grade + suffix + s[tm.end(1):]
+              open(p, "w", encoding="utf-8").write(s)
+              changed += 1
+          print("education titles rewritten:", changed)
+          PY
+      - name: Index pages get their own title
+        run: |
+          python3 - <<'PY'
+          import glob, os, re
+          changed = 0
+          for p in glob.glob("_site/**/index.html", recursive=True):
+              d = os.path.dirname(p)
+              siblings = [f for f in glob.glob(os.path.join(d, "*.html")) if os.path.basename(f) != "index.html"]
+              if not siblings:
+                  continue
+              s = open(p, encoding="utf-8").read()
+              tm = re.search(r"<title>(.*?)</title>", s, re.S)
+              if not tm:
+                  continue
+              title = tm.group(1).strip()
+              if "نظرة عامة" in title:
+                  continue
+              suffix = ""
+              core = title
+              if "|" in title:
+                  head, tail = title.rsplit("|", 1)
+                  core = head.rstrip()
+                  suffix = " |" + tail
+              s = s[:tm.start(1)] + core + " — نظرة عامة" + suffix + s[tm.end(1):]
+              open(p, "w", encoding="utf-8").write(s)
+              changed += 1
+          print("index titles rewritten:", changed)
+          PY
+      - name: Find bar on the index
+        # Chrome, not content: one search field and a live count over the 103
+        # cards, so a reader can find their grade or subject instead of scanning.
+        # It fails loudly rather than writing something partial: no index.html,
+        # no .grid container, or a card count that has collapsed all stop the
+        # build, and a stopped build keeps the last good deploy serving.
+        run: |
+          python3 - <<'PY'
+          import re, sys
+
+          P = "_site/index.html"
+          try:
+              s = open(P, encoding="utf-8").read()
+          except FileNotFoundError:
+              sys.exit("FAIL: _site/index.html not found")
+
+          if 'id="ow-q"' in s:
+              print("bar already present; nothing to do")
+              sys.exit(0)
+
+          grids = list(re.finditer(r'<div class="grid[^"]*"', s))
+          cards = len(re.findall(r'class="[^"]*\bcard\b', s))
+          if not grids:
+              sys.exit("FAIL: no .grid container in index.html")
+          if cards < 20:
+              sys.exit(f"FAIL: only {cards} cards on the index; refusing to inject")
+
+          BLOCK = r'''<div class="ow-find" role="search">
+          <style>
+          .ow-find{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0 10px}
+          .ow-find input{flex:1 1 240px;min-width:0;padding:10px 12px;border:1px solid #c9d3d0;border-radius:10px;font:inherit;background:#fff;color:#12211d}
+          .ow-find input:focus{outline:2px solid #0b6b52;outline-offset:1px}
+          .ow-find .ow-n{font:inherit;font-size:.92rem;color:#3c4a46;white-space:nowrap}
+          .ow-hide{display:none !important}
+          </style>
+          <input id="ow-q" type="search" autocomplete="off" data-ow-scope=".grid" placeholder="ابحث في هذه الصفحة" aria-label="ابحث في هذه الصفحة">
+          <span class="ow-n" id="ow-n" aria-live="polite"></span>
+          </div>
+          <script>
+          (function(){
+            function init(){
+            var box=document.getElementById('ow-q'), out=document.getElementById('ow-n');
+            if(!box||!out) return;
+            var scope=box.getAttribute('data-ow-scope')||'';
+            var items=[], seen=[];
+            scope.split(',').forEach(function(sel){
+              var cs=[].slice.call(document.querySelectorAll(sel.trim()));
+              cs.forEach(function(c){
+                if(seen.indexOf(c)>=0) return;
+                seen.push(c);
+                var lis=[].slice.call(c.querySelectorAll('li'));
+                items=items.concat(lis.length?lis:[].slice.call(c.querySelectorAll('article,.card')));
+              });
+            });
+            items=items.filter(function(e){return e.querySelector('a')||e.tagName==='A'});
+            if(!items.length) return;
+            var total=items.length;
+            function norm(s){
+              return (s||'').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'')
+                .replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\u0649/g,'\u064A')
+                .replace(/\u0629/g,'\u0647').replace(/\u0640/g,'')
+                .replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-0x0660)}).toLowerCase();
+            }
+            var text=items.map(function(e){return norm(e.textContent)});
+            function apply(){
+              var q=norm(box.value.trim()), shown=0;
+              items.forEach(function(e,i){
+                var hit=!q||text[i].indexOf(q)>=0;
+                e.classList.toggle('ow-hide',!hit);
+                if(hit) shown++;
+              });
+              out.textContent=q?(shown+' من '+total):(total+' عنصر');
+            }
+            box.addEventListener('input',apply);
+            out.textContent=total+' عنصر';
+            }
+            if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+            else init();
+          })();
+          </script>
+          '''
+
+          s = s[: grids[0].start()] + BLOCK + s[grids[0].start():]
+          open(P, "w", encoding="utf-8").write(s)
+          print(f"bar injected before the first grid; {cards} cards on the index")
+          PY
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
