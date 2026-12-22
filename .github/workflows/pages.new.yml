@@ -145,7 +145,8 @@ jobs:
                 items=items.concat(lis.length?lis:[].slice.call(c.querySelectorAll('article,.card')));
               });
             });
-            items=items.filter(function(e){return e.querySelector('a')||e.tagName==='A'});
+            // every card counts, linked or not: the page has three feature cards
+            // that carry no link, and a filter that leaves them visible is a lie.
             if(!items.length) return;
             var total=items.length;
             function norm(s){
