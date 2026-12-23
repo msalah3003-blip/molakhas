@@ -1,0 +1,19 @@
+{
+  "page": "g1-prep/general/arabic/reading/reading-identity.html",
+  "live_url": "https://msalah3003-blip.github.io/molakhas/g1-prep/general/arabic/reading/reading-identity.html",
+  "section": "explain (الشرح)",
+  "words_before": 112,
+  "words_after": 433,
+  "written": "2026-12-23",
+  "built_from": [
+    "أهداف الدرس (3 مهارات)",
+    "قائمة المهارات التطبيقية",
+    "المثال المحلول في الدرس (العالم المصري)",
+    "ملاحظة خطأ متكرر الأصلية",
+    "بنك الأسئلة"
+  ],
+  "note": "This is the pilot page for the depth pass. The text is stored here, outside the rendered page, so a template rollout that regenerates lesson pages cannot lose it.",
+  "files": {
+    "explain_block": "g1-prep__general__arabic__reading__reading-identity.html"
+  }
+}
