@@ -182,6 +182,9 @@ jobs:
       - name: Pilot photos (20 lesson pages)
         run: python3 pilot/inject.py _site
 
+      - name: Prune dead sitemap entries
+        run: python3 pilot/prune_sitemaps.py _site
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
