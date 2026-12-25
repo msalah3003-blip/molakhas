@@ -1,0 +1,48 @@
+# one plain Arabic text link to the main property in the footer of every page
+name: footer link to the property
+on:
+  push:
+    paths:
+      - '.github/workflows/wf_link.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  link:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write the script and run it
+        run: |
+          {
+          echo 'IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJBZGQgb25lIHBsYWluIEFyYWJpYyB0ZXh0IGxpbmsgdG8gL2FsYS1yYXMta29sLWRhcWlxYS8gaW4gdGhpcyByZXBvJ3MgZm9vdGVyLgoKV2h5OiBHb29nbGUgaW5kZXhlcyB0aGUgbmV0d29yaydzIHByb2plY3Qgc2l0ZXMgYnV0IG5vdCB0aGUgbWFpbiBwcm9wZXJ0eSwgYW5kIHRoZSBwcm9wZXJ0eSBoYXMKZXhhY3RseSBvbmUgaW5ib3VuZCBpbnRl'
+          echo 'cm5hbCBsaW5rIGluIHRoZSB3aG9sZSBuZXR3b3JrIChwcm9wZXJ0aWVzL2luZGV4Lmh0bWwpIGFnYWluc3QgZWxldmVuIGZvcgpzaG9wLyBhbmQgZmlmdHktdGhyZWUgZm9yIGVuLy4gSW50ZXJuYWwgbGlua3MgYXJlIHdoYXQgYSBjcmF3bGVyIGZvbGxvd3MuCgpSdWxlcyB0aGlzIGZvbGxvd3M6CiAgKiBvbmUgbGluayBwZXIgcGFnZSwgcGxhaW4gdGV4dCwgY2xlYXIgQXJhYmljIHdvcmRzLCBu'
+          echo 'byBiYW5uZXIgYW5kIG5vIGFkIG1hcmt1cAogICogbmV2ZXIgdG91Y2hlcyBhIHJvYm90cyBtZXRhLCBhIG5vaW5kZXggcGFnZSBzdGF5cyBub2luZGV4CiAgKiBpZGVtcG90ZW50OiBhIHBhZ2UgdGhhdCBhbHJlYWR5IGxpbmtzIHRvIHRoZSBwcm9wZXJ0eSBpcyBsZWZ0IGFsb25lCiAgKiByZWZ1c2VzIHRvIHJ1biBpZiB0aGUgYW5jaG9yIGl0IG5lZWRzIGlzIG1pc3NpbmcgZXZlcnl3aGVyZSAo'
+          echo 'ZmFpbCBsb3VkbHkpCgpVc2FnZSBmcm9tIHRoZSByZXBvIHJvb3Q6IHB5dGhvbjMgYWRkX2Zvb3Rlcl9saW5rLnB5CiIiIgppbXBvcnQgb3MKaW1wb3J0IHJlCmltcG9ydCBzeXMKClRBUkdFVCA9ICJodHRwczovL21zYWxhaDMwMDMtYmxpcC5naXRodWIuaW8vYWxhLXJhcy1rb2wtZGFxaXFhLyIKVEVYVCA9ICLYudmE2Ykg2LHYo9izINmD2YQg2K/ZgtmK2YLYqSDigJQg2KPYrtio2KfYsSDZhdi0'
+          echo '2LHZiNit2Kkg2KjYp9mE2LnYsdio2Yog2KjZhdi12KfYr9ix2YfYpyIKQkxPQ0sgPSAoJzxwIGNsYXNzPSJvdy1uZXR3b3JrLWxpbmsiIHN0eWxlPSJtYXJnaW46MThweCAwIDA7Zm9udC1zaXplOjE0cHgiPicKICAgICAgICAgJzxhIGhyZWY9IiVzIj4lczwvYT48L3A+JyAlIChUQVJHRVQsIFRFWFQpKQpTS0lQX0RJUlMgPSB7Ii5naXQiLCAibm9kZV9tb2R1bGVzIiwgIl9zaXRlIiwgIi5naXRo'
+          echo 'dWIiLCAiYXNzZXRzIiwgImltZyIsICJpbWFnZXMifQoKCmRlZiBwYWdlcygpOgogICAgZm9yIHJvb3QsIGRpcnMsIGZpbGVzIGluIG9zLndhbGsoIi4iKToKICAgICAgICBkaXJzWzpdID0gW2QgZm9yIGQgaW4gZGlycyBpZiBkIG5vdCBpbiBTS0lQX0RJUlMgYW5kIG5vdCBkLnN0YXJ0c3dpdGgoIi4iKV0KICAgICAgICBmb3IgZiBpbiBmaWxlczoKICAgICAgICAgICAgaWYgZi5lbmRzd2l0aCgi'
+          echo 'Lmh0bWwiKToKICAgICAgICAgICAgICAgIHlpZWxkIG9zLnBhdGguam9pbihyb290LCBmKQoKCmRlZiBtYWluKCk6CiAgICBjaGFuZ2VkLCBhbHJlYWR5LCBza2lwcGVkID0gMCwgMCwgMAogICAgZm9yIHBhdGggaW4gc29ydGVkKHBhZ2VzKCkpOgogICAgICAgIGh0bWwgPSBvcGVuKHBhdGgsIGVuY29kaW5nPSJ1dGYtOCIsIGVycm9ycz0icmVwbGFjZSIpLnJlYWQoKQogICAgICAgIGlmIFRBUkdF'
+          echo 'VCBpbiBodG1sOgogICAgICAgICAgICBhbHJlYWR5ICs9IDEKICAgICAgICAgICAgY29udGludWUKICAgICAgICBpZiAiPC9mb290ZXI+IiBpbiBodG1sOgogICAgICAgICAgICBuZXcgPSBodG1sLnJlcGxhY2UoIjwvZm9vdGVyPiIsIEJMT0NLICsgIlxuPC9mb290ZXI+IiwgMSkKICAgICAgICBlbGlmICI8L2JvZHk+IiBpbiBodG1sOgogICAgICAgICAgICBuZXcgPSBodG1sLnJlcGxhY2UoIjwv'
+          echo 'Ym9keT4iLCBCTE9DSyArICJcbjwvYm9keT4iLCAxKQogICAgICAgIGVsc2U6CiAgICAgICAgICAgIHNraXBwZWQgKz0gMQogICAgICAgICAgICBjb250aW51ZQogICAgICAgIG9wZW4ocGF0aCwgInciLCBlbmNvZGluZz0idXRmLTgiKS53cml0ZShuZXcpCiAgICAgICAgY2hhbmdlZCArPSAxCiAgICAgICAgcHJpbnQoImxpbmtlZCAlcyIgJSBwYXRoKQogICAgcHJpbnQoImNoYW5nZWQ9JWQgYWxy'
+          echo 'ZWFkeT0lZCBza2lwcGVkPSVkIiAlIChjaGFuZ2VkLCBhbHJlYWR5LCBza2lwcGVkKSkKICAgIGlmIGNoYW5nZWQgPT0gMCBhbmQgYWxyZWFkeSA9PSAwOgogICAgICAgIHByaW50KCI6OmVycm9yOjpubyBwYWdlIHRvb2sgdGhlIGxpbms7IGNoZWNrIHRoZSBmb290ZXIgbWFya3VwIikKICAgICAgICByZXR1cm4gMQogICAgcmV0dXJuIDAKCgppZiBfX25hbWVfXyA9PSAiX19tYWluX18iOgogICAg'
+          echo 'c3lzLmV4aXQobWFpbigpKQo='
+          } | base64 -d > /tmp/add_footer_link.py
+          python3 /tmp/add_footer_link.py
+      - name: Commit and push
+        run: |
+          set -uo pipefail
+          git config user.name "news-property"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+          git commit -m "nav: one Arabic text link to the main property in the footer"
+          for i in $(seq 1 10); do
+            git fetch -q origin main
+            if git rebase origin/main >/dev/null 2>&1; then
+              if git push origin HEAD:main; then echo "pushed on attempt $i"; git log -1 --format='%H %s'; exit 0; fi
+            else
+              git rebase --abort >/dev/null 2>&1 || true
+            fi
+            sleep 8
+          done
+          echo "::error::push failed"; exit 1
