@@ -46,7 +46,15 @@ def main(site):
         if not os.path.isfile(page):
             print('pilot: skip, page not found: %s' % it['page'])
             continue
-        shutil.copy(os.path.join(HERE, it['img']), os.path.join(dst_dir, it['img']))
+        src_img = os.path.join(HERE, it['img'])
+        if not os.path.isfile(src_img):
+            print('pilot: skip, image not in repo: %s' % it['img'])
+            continue
+        try:
+            shutil.copy(src_img, os.path.join(dst_dir, it['img']))
+        except OSError as e:
+            print('pilot: skip, copy failed: %s' % e)
+            continue
         depth = it['page'].count('/')          # g1-prep/general/science/cell/x.html -> 4
         src = '../' * depth + 'img/pilot/' + it['img']
         author = (it.get('artist') or '').strip()
