@@ -11,10 +11,11 @@ import json, os, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STYLE = ("<style>"
-         ".pilot-photo{margin:0 0 2.2rem;border:1px solid #e4d9c2;border-radius:16px;overflow:hidden;background:#fffdf8}"
-         ".pilot-photo img{display:block;max-width:100%;max-height:420px;width:auto;height:auto;margin:0 auto}"
-         ".pilot-photo figcaption{font-size:.8rem;line-height:1.7;color:#7a7566;padding:.6rem .9rem}"
+         ".pilot-photo{margin:0 0 2rem;border:1px solid #e4d9c2;border-radius:16px;overflow:hidden;background:#fffdf8}"
+         ".pilot-photo img{display:block;width:100%;max-height:280px;object-fit:cover}"
+         ".pilot-photo figcaption{font-size:.8rem;line-height:1.7;color:#7a7566;padding:.55rem .9rem}"
          ".pilot-photo figcaption a{color:#0d6b5b}"
+         "@media (max-width:760px){.pilot-photo img{max-height:180px}}"
          "</style>")
 
 def esc(s):
@@ -48,10 +49,12 @@ def main(site):
         shutil.copy(os.path.join(HERE, it['img']), os.path.join(dst_dir, it['img']))
         depth = it['page'].count('/')          # g1-prep/general/science/cell/x.html -> 4
         src = '../' * depth + 'img/pilot/' + it['img']
-        credit = esc(it['artist'])
+        author = (it.get('artist') or '').strip()
+        if not author or author == 'مصدر الصورة':
+            author = 'Wikimedia Commons'
+        credit = esc(author)
         if it.get('lic'):
             credit += ' · ' + esc(it['lic'])
-        credit += ' · ويكيميديا كومنز'
         if it.get('src'):
             credit = ('<a href="%s" rel="noopener nofollow" target="_blank">%s</a>'
                       % (esc(it['src']), credit))
