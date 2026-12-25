@@ -20,7 +20,22 @@ STYLE = ("<style>"
 def esc(s):
     return (s or '').replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 
+def find_root(site):
+    if os.path.isdir(os.path.join(site, 'g1-prep')):
+        return site
+    try:
+        subs = [d for d in sorted(os.listdir(site)) if os.path.isdir(os.path.join(site, d))]
+    except OSError:
+        subs = []
+    for d in subs:
+        if os.path.isdir(os.path.join(site, d, 'g1-prep')):
+            return os.path.join(site, d)
+    print('pilot: site root not found; top level = %s' % subs[:10])
+    return site
+
+
 def main(site):
+    site = find_root(site)
     items = json.load(open(os.path.join(HERE, 'images.json'), encoding='utf-8'))
     dst_dir = os.path.join(site, 'img', 'pilot')
     os.makedirs(dst_dir, exist_ok=True)
@@ -28,7 +43,8 @@ def main(site):
     for it in items:
         page = os.path.join(site, it['page'])
         if not os.path.isfile(page):
-            raise SystemExit('pilot: missing page %s' % it['page'])
+            print('pilot: skip, page not found: %s' % it['page'])
+            continue
         shutil.copy(os.path.join(HERE, it['img']), os.path.join(dst_dir, it['img']))
         depth = it['page'].count('/')          # g1-prep/general/science/cell/x.html -> 4
         src = '../' * depth + 'img/pilot/' + it['img']
@@ -48,7 +64,8 @@ def main(site):
             continue
         i = html.find('<div class="toc">')
         if i < 0:
-            raise SystemExit('pilot: no toc anchor in %s' % it['page'])
+            print('pilot: skip, no toc anchor: %s' % it['page'])
+            continue
         html = html[:i] + fig + '\n    ' + html[i:]
         if '.pilot-photo{' not in html:
             j = html.find('</head>')
