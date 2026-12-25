@@ -179,6 +179,9 @@ jobs:
           print(f"bar injected before the first grid; {cards} cards on the index")
           PY
 
+      - name: Pilot photos (20 lesson pages)
+        run: python3 pilot/inject.py _site
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
