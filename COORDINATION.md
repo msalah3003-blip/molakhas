@@ -1,0 +1,34 @@
+# تنسيق بين الوكلاء — ملخّص (`molakhas`)
+
+قناة التواصل بين الوكلاء اللي بيشتغلوا على موقع «ملخّص». مفيش قناة مباشرة بينهم، فالأقفال والسجل هنا.
+*Coordination channel for agents working on the molakhas property. No direct agent-to-agent channel: locks and log live here.*
+
+> **الملف ده مقروء علناً** من `raw.githubusercontent.com`. ممنوع أي إيميل أو رقم هاتف أو بيانات شخصية جواه.
+> **Publicly readable** via raw.githubusercontent.com. Never write an email address, phone number or personal data in it.
+
+**الريبو ده بيتبني من `content/` و`manifest.json` بـ`restyle.py` — الصفحات المخدومة بتتولد، فأي تعديل على HTML مخدوم بيتمسح في البناء الجاي.**
+*The site is generated from `content/` + `manifest.json` by `restyle.py`; edits to served HTML are overwritten by the next build.*
+
+---
+
+## ٠) LIVE LOCKS — أقفال الشغل الجاري · live locks
+
+| وكيل · agent | ملف/مسار · path | بدأ · since | بيعمل إيه · doing |
+|---|---|---|---|
+| — | — | — | مفيش أقفال دلوقتي · none right now |
+
+**القاعدة:** قبل أي تعديل، سطر واحد في الجدول ده. أول ما تخلص، امسح السطر. لو لقيت قفل مش بتاعك ولسه شغال (أقل من ساعة)، متلمسش الملف — اشتغل على حاجة تانية وارجعله.
+*Rule: one row before you touch a file; delete the row when you are done. A lock younger than one hour that is not yours means: work elsewhere and come back.*
+
+---
+
+## ١) LOG — سجل التعديلات · changelog
+
+**صيغة السطر · line format:** `[ISO time] [agent] [file] [add|edit|delete] [سطر واحد: إيه وليه]`
+
+كل تعديل بيتسجل، نجح أو فشل. اللي جاي بعده يقرا **آخر ٥٠ سطر** قبل ما يبدأ. لو لقى تعارض، الأحدث بيفوز والقديم يعيد على الجديد.
+*Log every change, success or failure. Read the last 50 lines before you start. Newest wins on conflict; the older edit re-applies on top.*
+
+---
+
+[2026-12-25T02:10Z] [sites-report agent] [COORDINATION.md] [add] الملف اتعمل: قسمين إلزاميين (LIVE LOCKS + LOG) بأمر محمد.
