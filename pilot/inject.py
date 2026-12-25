@@ -12,7 +12,7 @@ import json, os, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 STYLE = ("<style>"
          ".pilot-photo{margin:0 0 2.2rem;border:1px solid #e4d9c2;border-radius:16px;overflow:hidden;background:#fffdf8}"
-         ".pilot-photo img{display:block;width:100%;height:auto}"
+         ".pilot-photo img{display:block;max-width:100%;max-height:420px;width:auto;height:auto;margin:0 auto}"
          ".pilot-photo figcaption{font-size:.8rem;line-height:1.7;color:#7a7566;padding:.6rem .9rem}"
          ".pilot-photo figcaption a{color:#0d6b5b}"
          "</style>")
