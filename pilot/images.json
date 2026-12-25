@@ -2,14 +2,14 @@
  {
   "page": "g1-prep/general/science/cell/cell-basics.html",
   "img": "cell-basics.jpg",
-  "alt": "خلايا بصل تحت المجهر",
-  "w": 640,
-  "h": 480,
-  "artist": "Zituba~commonswiki",
+  "alt": "خلايا حقيقية تحت المجهر الفلوري",
+  "w": 1000,
+  "h": 666,
+  "artist": "Cecil Fox / National Cancer Institute",
   "lic": "Public domain",
   "lic_url": "",
   "src": "",
-  "source_file": "File:Zwiebel 100x jod.jpg"
+  "source_file": "File:Normal cells (1).jpg"
  },
  {
   "page": "g1-prep/general/science/energy/energy-sources.html",
@@ -134,26 +134,14 @@
  {
   "page": "g4-prim/general/science/adaptation-plants/adaptation-plants.html",
   "img": "adaptation-plants.jpg",
-  "alt": "أنواع من الصبار",
-  "w": 1280,
-  "h": 1828,
-  "artist": "G. Mütrel, Leipzig ; Berlin ; Wien : F.A. Brockhaus",
-  "lic": "Public domain",
+  "alt": "صبار الساجوارو في الصحراء وقت الغروب",
+  "w": 1000,
+  "h": 665,
+  "artist": "Laurens R. Krol",
+  "lic": "CC BY 4.0",
   "lic_url": "",
   "src": "",
-  "source_file": "File:Various Cactaceae.jpg"
- },
- {
-  "page": "g5-prim/general/science/food-relations/food-relations.html",
-  "img": "food-relations.jpg",
-  "alt": "شبكة غذائية لطيور الماء",
-  "w": 565,
-  "h": 440,
-  "artist": "Matthew C. Perry",
-  "lic": "Public domain",
-  "lic_url": "",
-  "src": "",
-  "source_file": "File:Chesapeake Waterbird Food Web.jpg"
+  "source_file": "File:2022-06-14 USA, AZ, Saguaro DSC 6133 DxO.jpg"
  },
  {
   "page": "g5-prim/general/science/friction/slippery-sand.html",
@@ -190,18 +178,6 @@
   "lic_url": "http://creativecommons.org/licenses/by-sa/3.0/",
   "src": "",
   "source_file": "File:Paramecium.jpg"
- },
- {
-  "page": "g6-prim/general/science/conduction/conduction.html",
-  "img": "conduction.png",
-  "alt": "انتقال الحرارة في قضيب معدني",
-  "w": 1280,
-  "h": 1413,
-  "artist": "Tooto",
-  "lic": "Public domain",
-  "lic_url": "",
-  "src": "",
-  "source_file": "File:Linear Heat flow.svg"
  },
  {
   "page": "g6-prim/general/science/convection-radiation/convection-radiation.html",
