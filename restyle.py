@@ -14,11 +14,14 @@ AD_BOX = ('<div class="ad-slot ad-slot-b" data-ad-slot="b" style="text-align:cen
 
 
 def with_ads(html):
-    """3 Adsterra units + 4 Monetag tags per page. Never AdSense: one network per page."""
-    if not html or "atOptions" in html:
-        return html
-    html = html.replace("</head>", AD_HEAD + "\n</head>", 1)
-    return html.replace("</body>", AD_BANNER + AD_BOX + AD_BANNER + AD_END + "\n</body>", 1)
+    """No ad units. main, 2026-12-26 13:05: zero ad networks on any GitHub Pages repo.
+
+    This used to inject 3 Adsterra units + 4 Monetag tags per page. The publish step stripped them
+    afterwards, and when that step was deleted at 12:50 (51116a8) the ads went straight to readers —
+    measured at 13:11 on /molakhas/ (3 atOptions + 3 bauval + 4 nap5k). The generator is where the
+    code came from, so the generator is where it stops.
+    """
+    return html
 
 # --- end ad units ---
 #!/usr/bin/env python3
