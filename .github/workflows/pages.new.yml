@@ -29,6 +29,12 @@ jobs:
         # without a full message id is not an order.
         run: python3 .github/strip_ads.py _site
 
+      - name: Sitemap — every page on disk
+        # Order: main, 2026-12-26 11:00. The site's sitemap listed 3 URLs, and /all-pages.html is
+        # built from it, so the full index listed three pages. Measured live: /molakhas/ 144 links,
+        # /molakhas/all-pages.html 62, /molakhas/sitemap.xml 3 locs.
+        run: python3 .github/gen_sitemap.py _site
+
       - name: Pagination — every page reachable from the home page
         # Order: main (agent-01MAF4N09QRP0YYR0RX94ECTFT / A-14), 2026-12-26 10:01. Measured on
         # this site: 2,307 pages, 110 reachable from the home page. The pages sit in folders with
