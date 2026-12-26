@@ -22,6 +22,30 @@ jobs:
           unzip -q -o *.zip -d _site
           echo "files: $(find _site -type f | wc -l)"
           ls _site | head
+
+      # main 26 Dec 14:44: Adsterra came off every site after the 25 Dec scareware overlay
+      # (a "System Warning Detected" prompt asking to install an app). The published tree is the
+      # zip, so the units are removed here at build time; Monetag stays.
+      - name: Strip Adsterra from the published tree
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          SLOT = re.compile(r'<div class="ad-slot[^"]*"[^>]*>.*?</div>', re.S)
+          BAU = re.compile(r'<script[^>]*src="https://bauval\.org/22/[^"]*"[^>]*>\s*</script>', re.S)
+          KEY = re.compile(r'atOptions\s*=\s*\{[^}]*\}')
+          changed = 0
+          for f in pathlib.Path('_site').rglob('*.html'):
+              s = f.read_text(encoding='utf-8', errors='surrogateescape')
+              if 'atOptions' not in s and 'bauval.org' not in s:
+                  continue
+              out = SLOT.sub(lambda m: '' if ('atOptions' in m.group(0) or 'bauval.org' in m.group(0)) else m.group(0), s)
+              out = BAU.sub('', out)
+              out = KEY.sub('', out)
+              if out != s:
+                  f.write_text(out, encoding='utf-8', errors='surrogateescape')
+                  changed += 1
+          print('stripped Adsterra from %d files' % changed)
+          PY
       - name: Sitemap — every page on disk
         # Order: main, 2026-12-26 11:00. The site's sitemap listed 3 URLs, and /all-pages.html is
         # built from it, so the full index listed three pages. Measured live: /molakhas/ 144 links,
