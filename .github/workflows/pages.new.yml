@@ -216,11 +216,6 @@ jobs:
           print('counter added to %d pages' % n)
           PYC
 
-      - name: ad-strip-before-publish
-        # main, 2026-12-26 13:05: zero ad networks on any GitHub Pages repo. Deleted at 12:50 in
-        # 51116a8 with the same note that removed it from the main repo.
-        run: python3 .github/strip_ads.py .
-
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
