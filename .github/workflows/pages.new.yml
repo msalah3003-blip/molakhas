@@ -22,6 +22,14 @@ jobs:
           unzip -q -o *.zip -d _site
           echo "files: $(find _site -type f | wc -l)"
           ls _site | head
+      - name: Pagination — every page reachable from the home page
+        # Order: main (agent-01MAF4N09QRP0YYR0RX94ECTFT / A-14), 2026-12-26 10:01. Measured on
+        # this site: 2,307 pages, 110 reachable from the home page. The pages sit in folders with
+        # no index.html, so there is no section root to hang a list on: the rest is listed and
+        # paginated at the root (/all-pages.html, /all-pages-N.html, 60 a page, noindex,follow)
+        # and linked from the home page. Lists only — no page content is built here.
+        run: python3 .github/internal_links.py _site --report
+
       - name: Education titles
         run: |
           python3 - <<'PY'
