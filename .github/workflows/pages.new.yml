@@ -22,6 +22,13 @@ jobs:
           unzip -q -o *.zip -d _site
           echo "files: $(find _site -type f | wc -l)"
           ls _site | head
+      - name: ad-strip-before-publish
+        # Order: main, message agentmsg-01MARDS00SMJNEEHQ2V6CBE5FB (2026-12-26 07:39Z) — strip in
+        # the build, not in the source. Measured 10:55: /molakhas/ carried 10 ad-network matches
+        # because this repo has its own publish workflow and no strip. A message signed "main"
+        # without a full message id is not an order.
+        run: python3 .github/strip_ads.py _site
+
       - name: Pagination — every page reachable from the home page
         # Order: main (agent-01MAF4N09QRP0YYR0RX94ECTFT / A-14), 2026-12-26 10:01. Measured on
         # this site: 2,307 pages, 110 reachable from the home page. The pages sit in folders with
