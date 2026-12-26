@@ -45,6 +45,21 @@ jobs:
                   f.write_text(out, encoding='utf-8', errors='surrogateescape')
                   changed += 1
           print('stripped Adsterra from %d files' % changed)
+          # main 26 Dec 15:04: 417 of 1654 pages ship without a viewport meta, so a phone
+          # renders them as a shrunken desktop page. Added here, once, for every page.
+          meta = '<meta name="viewport" content="width=device-width, initial-scale=1">'
+          added = 0
+          for f in pathlib.Path('_site').rglob('*.html'):
+              s = f.read_text(encoding='utf-8', errors='surrogateescape')
+              if re.search(r'<meta[^>]+name=["\']viewport["\']', s, re.I):
+                  continue
+              if '</head>' in s:
+                  s = s.replace('</head>', meta + '</head>', 1)
+              else:
+                  s = meta + s
+              f.write_text(s, encoding='utf-8', errors='surrogateescape')
+              added += 1
+          print('viewport meta added to %d pages' % added)
           PY
       - name: Sitemap — every page on disk
         # Order: main, 2026-12-26 11:00. The site's sitemap listed 3 URLs, and /all-pages.html is
