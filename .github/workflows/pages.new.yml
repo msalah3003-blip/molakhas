@@ -61,6 +61,36 @@ jobs:
               added += 1
           print('viewport meta added to %d pages' % added)
           PY
+      - name: Strip Monetag from the published tree
+        # main, 2026-12-27 00:04: one of the four Monetag zones was serving a gambling creative
+        # (payout, bonus, USDT, casino framing). Gambling ads are illegal to publish in Egypt, so
+        # the tags come off every page here too - 2,307 of them carried nap5k. The zip stays as it
+        # is; the published tree is what a reader and a crawler get.
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          SCRIPT = re.compile(r'<script\b[^>]*>(?:(?!</script>).)*?nap5k\.com(?:(?!</script>).)*?</script>', re.S | re.I)
+          LINK = re.compile(r'<link\b[^>]*nap5k\.com[^>]*>\s*', re.I)
+          files = blocks = 0
+          left = []
+          for f in pathlib.Path('_site').rglob('*.html'):
+              s = f.read_text(encoding='utf-8', errors='surrogateescape')
+              if 'nap5k' not in s:
+                  continue
+              out, n1 = SCRIPT.subn('', s)
+              out, n2 = LINK.subn('', out)
+              if 'nap5k' in out:
+                  left.append(str(f))
+              if out != s:
+                  f.write_text(out, encoding='utf-8', errors='surrogateescape')
+                  files += 1
+                  blocks += n1 + n2
+          print('Monetag stripped: %d file(s), %d block(s); files still carrying nap5k: %d'
+                % (files, blocks, len(left)))
+          if left:
+              raise SystemExit('nap5k survived the strip in %d file(s), first: %s' % (len(left), left[0]))
+          PY
+
       - name: Sitemap — every page on disk
         # Order: main, 2026-12-26 11:00. The site's sitemap listed 3 URLs, and /all-pages.html is
         # built from it, so the full index listed three pages. Measured live: /molakhas/ 144 links,
