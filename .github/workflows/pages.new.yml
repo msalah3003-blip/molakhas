@@ -22,13 +22,6 @@ jobs:
           unzip -q -o *.zip -d _site
           echo "files: $(find _site -type f | wc -l)"
           ls _site | head
-      - name: ad-strip-before-publish
-        # Order: main, message agentmsg-01MARDS00SMJNEEHQ2V6CBE5FB (2026-12-26 07:39Z) — strip in
-        # the build, not in the source. Measured 10:55: /molakhas/ carried 10 ad-network matches
-        # because this repo has its own publish workflow and no strip. A message signed "main"
-        # without a full message id is not an order.
-        run: python3 .github/strip_ads.py _site
-
       - name: Sitemap — every page on disk
         # Order: main, 2026-12-26 11:00. The site's sitemap listed 3 URLs, and /all-pages.html is
         # built from it, so the full index listed three pages. Measured live: /molakhas/ 144 links,
