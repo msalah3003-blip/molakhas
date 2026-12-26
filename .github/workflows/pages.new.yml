@@ -185,6 +185,23 @@ jobs:
       - name: Prune dead sitemap entries
         run: python3 pilot/prune_sitemaps.py _site
 
+      - name: Counter on every page
+        # 26 Dec: الموقع بيتنشر من الـzip مش من index.html اللي في الريبو، فأي تعديل
+        # على ملف في الجذر مش بيوصل للقارئ. العدّاد بيتحط هنا على _site بعد فك الضغط.
+        run: |
+          python3 - <<'PYC'
+          import glob
+          TAG = '<script src="/i18n.js" defer></script>'
+          n = 0
+          for f in glob.glob('_site/**/*.html', recursive=True):
+              t = open(f, encoding='utf-8', errors='ignore').read()
+              if 'i18n.js' in t or '</body>' not in t:
+                  continue
+              open(f, 'w', encoding='utf-8').write(t.replace('</body>', TAG + '\n</body>', 1))
+              n += 1
+          print('counter added to %d pages' % n)
+          PYC
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
