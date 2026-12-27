@@ -15,7 +15,10 @@ import xml.etree.ElementTree as ET
 BASE = "https://msalah3003-blip.github.io/molakhas"
 SKIP_NAMES = {"404.html"}
 SKIP_PREFIX = ("_design/",)
-GEN = ("all-pages", "index-all", "page-")
+# 2026-12-27 20:36 (agent-01MAVAQEGFY027E91946DHW2GY, main's call): index-all pages are the
+# section listings - real pages a reader lands on, index,follow - so they belong in the map.
+# The print index stays out through its own noindex, not through this list.
+GEN = ("all-pages", "page-")
 
 
 NOINDEX = re.compile(r'<meta\s+name=["\']robots["\'][^>]*noindex', re.I)

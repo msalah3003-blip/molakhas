@@ -137,6 +137,20 @@ def main(base='_site'):
             s = s.replace('</head>', '<meta name="robots" content="noindex,follow"></head>', 1)
         open(path, 'w', encoding='utf-8', errors='surrogateescape').write(s)
         done += 1
+    # 2026-12-27 20:36 (agent-01MAVAQEGFY027E91946DHW2GY, main ruled it): the print index lists
+    # print views and every one of them is noindex; announcing the list itself is the same
+    # contradictory signal. It carried no robots tag, so it is written here, not assumed.
+    idx = os.path.join(pdir, 'index-all.html')
+    if os.path.isfile(idx):
+        t = open(idx, encoding='utf-8', errors='surrogateescape').read()
+        if 'noindex' not in t:
+            if '<meta name="robots"' in t:
+                t = re.sub(r'<meta name="robots" content="[^"]*">',
+                           '<meta name="robots" content="noindex,follow">', t, count=1)
+            else:
+                t = t.replace('</head>', '<meta name="robots" content="noindex,follow"></head>', 1)
+            open(idx, 'w', encoding='utf-8', errors='surrogateescape').write(t)
+            print('print index: noindex,follow written')
     print('print breadcrumbs: %d written, %d already had one, %d unresolved' % (done, skipped, len(unresolved)))
     for fn, why in unresolved[:12]:
         print('  unresolved (%s): %s' % (why, fn))
