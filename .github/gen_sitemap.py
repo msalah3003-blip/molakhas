@@ -91,9 +91,10 @@ def _print_breadcrumbs():
 
 
 if __name__ == "__main__":
-    _rc = main()
+    # Breadcrumbs and their noindex tags run first: the map is written after them, and a page
+    # that says noindex must not be in it.
     try:
         _print_breadcrumbs()
     except Exception as _e:
         print("print breadcrumbs skipped: %s" % _e)
-    sys.exit(_rc)
+    sys.exit(main())
