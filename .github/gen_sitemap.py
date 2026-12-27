@@ -8,6 +8,7 @@ three pages too. This writes one flat urlset with every page on disk.
 Run from the repo root after the site is unzipped:  python3 .github/gen_sitemap.py _site
 """
 import os
+import re
 import sys
 import xml.etree.ElementTree as ET
 
@@ -15,6 +16,18 @@ BASE = "https://msalah3003-blip.github.io/molakhas"
 SKIP_NAMES = {"404.html"}
 SKIP_PREFIX = ("_design/",)
 GEN = ("all-pages", "index-all", "page-")
+
+
+NOINDEX = re.compile(r'<meta\s+name=["\']robots["\'][^>]*noindex', re.I)
+
+
+def _noindex(path):
+    """True when the page tells crawlers to keep it out of the index."""
+    try:
+        head = open(path, encoding='utf-8', errors='ignore').read(3000)
+    except OSError:
+        return False
+    return bool(NOINDEX.search(head))
 
 
 def main():
@@ -32,6 +45,12 @@ def main():
             if rel in SKIP_NAMES or rel.startswith(SKIP_PREFIX):
                 continue
             if f.startswith(GEN):
+                continue
+            # main 17:00 (27 Dec): a page that carries noindex,follow must not be announced in the
+            # map. The rule lives on the page, so a page that becomes indexable later enters the
+            # map on the next build with no list to edit. Placeholder and print pages both work
+            # this way.
+            if _noindex(os.path.join(dirpath, f)):
                 continue
             if rel == "index.html":
                 loc = BASE + "/"
