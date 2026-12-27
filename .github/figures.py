@@ -25,11 +25,11 @@ def R(x,y,w,h,fill,rx=4,extra=''):
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}"{extra}/>'
 def L(x1,y1,x2,y2,stroke='#e9eef2',w=1,dash=None):
     d=f' stroke-dasharray="{dash}"' if dash else ''
-    return f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{stroke}" stroke-width="{w}"{d}'
+    return f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{stroke}" stroke-width="{w}"{d}/>'
 _RNG=re.compile(r'[٠-٩٫]+[–-][٠-٩٫]+')
 def figure(slug,inner,h,title,desc,caption,w=760):
     inner=_RNG.sub(lambda m:'\u2066'+m.group(0)+'\u2069',inner)
-    svg=(f'<svg viewBox="0 0 {w} {h}" width="100%" role="img" aria-labelledby="{slug}T {slug}D" '
+    svg=(f'<svg viewBox="0 0 {w} {h}" width="100%" role="img" direction="rtl" aria-labelledby="{slug}T {slug}D" '
          f'style="max-width:100%;display:block;font-family:system-ui,sans-serif">'
          f'<title id="{slug}T">{title}</title><desc id="{slug}D">{desc}</desc>'
          f'<rect width="{w}" height="{h}" fill="#ffffff"/>{inner}</svg>')
@@ -236,8 +236,54 @@ def panel(slug,items,title,desc,cap):
             s+=T(x-16,y+66,short(it['phrase'],44),11.5,MUT)
     return figure(slug,s,h,title,desc,cap)
 
+
+# ---------- lesson map (from the page's own headings) ----------
+BOILER={'ملخص الدرس','مذكرة المراجعة','مذكرة ليلة الامتحان','الوحدات والدروس','فهرس','المصادر','شارك المقال','اقرأ كذلك','التعليقات','ذات صلة'}
+def find_headings(t):
+    out=[]
+    for m in re.finditer(r'<h([123])[^>]*>(.*?)</h\1>',t,re.S):
+        lvl=int(m.group(1))
+        txt=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>','',m.group(2)))).strip()
+        if not txt or len(txt)<3: continue
+        if txt in BOILER: continue
+        txt=re.sub(r'^\s*[٠-٩0-9]{1,3}\s*[-–.)]?\s*','',txt).strip()
+        if not txt: continue
+        out.append((lvl,txt))
+    return out
+
+def lessonmap(slug,heads,title):
+    h2=[h for h in heads if h[0]==2]
+    nodes=h2 if len(h2)>=3 else h2+[h for h in heads if h[0]==3]
+    if len(nodes)<3: return None
+    nodes=nodes[:6]
+    kids={}
+    for i,(lvl,txt) in enumerate(heads):
+        if lvl==3:
+            # attach to the previous h2
+            for j in range(i-1,-1,-1):
+                if heads[j][0]==2: kids.setdefault(heads[j][1],[]).append(txt); break
+    H=64
+    for lvl,txt in nodes:
+        H+=48+ (26*min(2,len(kids.get(txt,[]))))
+    s=T(700,34,'خريطة الدرس: الأقسام اللي الصفحة دي بتغطيها',15.5,INK,'start','700')
+    y=64
+    s+=L(672,64,672,y+ (len(nodes)*48)-10,'#c9d6cf',2)
+    for i,(lvl,txt) in enumerate(nodes,1):
+        s+=f'<circle cx="672" cy="{y+14}" r="13" fill="{DK}"/>'
+        s+=T(672,y+19,str(i).translate(str.maketrans('0123456789',D)),13,'#ffffff','middle','700')
+        s+=T(648,y+19,short(txt,44),14,INK,'start','700')
+        y+=40
+        for k in kids.get(txt,[])[:2]:
+            s+=L(600,y-4,616,y-4,'#c9d6cf',2)
+            s+=T(590,y+2,short(k,40),11.5,MUT,'start')
+            y+=26
+        y+=8
+    return figure(slug,s,H+16,'خريطة أقسام الدرس',
+        'عقد مرقّمة بعدد أقسام الصفحة وترتيبها، وكل عقدة عنوانها من عنوان القسم في الصفحة نفسها.',
+        'خريطة أقسام الصفحة زي ما هي مكتوبة فيها بالترتيب — العناوين مأخوذة من عناوين الأقسام نفسها، مفيش عنوان مضاف.')
+
 # ---------- choose + build ----------
-def build(slug,txt):
+def build(slug,txt,raw=None):
     sents=sentences(txt)
     pcts=find_pcts(sents)
     if False:  # donut disabled: labels came out as fragments
@@ -280,6 +326,11 @@ def build(slug,txt):
         return 'panel', panel(slug,nums[:6],'الأرقام اللي الصفحة بتبني عليها',
             'بطاقات: كل بطاقة فيها رقم من نص الصفحة، والوحدة، وأول كلمات الجملة اللي جابت الرقم.',
             'كل رقم هنا مذكور في نص الصفحة بنفس وحدته. أول جملة اتاخد منها: '+short(nums[0]['sent'],110))
+    if raw:
+        heads=find_headings(raw)
+        if len(heads)>=3:
+            lm=lessonmap(slug,heads,txt)
+            if lm: return 'lessonmap', lm
     return None,None
 
 def inbody(t):
@@ -300,7 +351,7 @@ def run(d,apply=False,limit=None):
         txt=norm(prose(t))
         if len(txt.split())<120: rep.append((slug,'skip','too little text (redirect or stub)')); continue
         if not re.search(r'[٠-٩]',txt): rep.append((slug,'skip','no numbers in the text')); continue
-        kind,fig=build(slug,txt)
+        kind,fig=build(slug,txt,t)
         if not fig: rep.append((slug,'skip','numbers found but no unambiguous pattern')); continue
         if apply:
             for m in MARKERS:
