@@ -19,6 +19,9 @@ def val(digits, word=None):
     if word: v*=MULT.get(word,1)
     return v
 
+def esc(t):
+    return t.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;')
+
 def T(x,y,s,size=13,fill=INK,anchor='start',weight='400'):
     return f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" text-anchor="{anchor}" font-weight="{weight}">{s}</text>'
 def R(x,y,w,h,fill,rx=4,extra=''):
@@ -321,7 +324,7 @@ def lessonrules(slug,t):
     # Arabic-only: a Latin list inside an RTL frame gets clipped and mangled
     joined=' '.join(items)
     lat=sum(1 for ch in joined if 'a'<=ch.lower()<='z')
-    if lat>max(20,len(joined)*0.35): return None
+    ltr = lat>max(20,len(joined)*0.35)   # Latin items: render LTR inside the RTL card
     # definition: last paragraph before the list inside the article
     body=article_slice(t)
     pre=body[:pos]
@@ -343,12 +346,18 @@ def lessonrules(slug,t):
         s+=T(688,y+26,l1,12.5,INK)
         if l2.strip(): s+=T(688,y+46,l2,12.5,INK)
         y+=78
+    D2='direction="ltr" unicode-bidi="embed"' if ltr else ''
     for i,it in enumerate(items,1):
         s+=f'<circle cx="672" cy="{y+14}" r="13" fill="{DK}"/>'
         s+=T(672,y+19,str(i).translate(str.maketrans('0123456789',D)),13,'#ffffff','middle','700')
-        s+=T(648,y+19,short(it,62),13,INK,'start')
-        if len(it)>62:
-            s+=T(648,y+38,short(it[62:],62),12,MUT,'start')
+        if ltr:
+            s+=f'<text x="648" y="{y+19}" font-size="13" fill="{INK}" text-anchor="end" {D2}>{esc(short(it,58))}</text>'
+            if len(it)>58:
+                s+=f'<text x="648" y="{y+38}" font-size="12" fill="{MUT}" text-anchor="end" {D2}>{esc(short(it[58:],58))}</text>'
+        else:
+            s+=T(648,y+19,short(it,62),13,INK,'start')
+            if len(it)>62:
+                s+=T(648,y+38,short(it[62:],62),12,MUT,'start')
         y+=46
     if isq:
         return figure(slug,s,H,'أسئلة الدرس من قسم الشرح',
