@@ -33,7 +33,7 @@ def figure(slug,inner,h,title,desc,caption,w=760):
          f'style="max-width:100%;display:block;font-family:system-ui,sans-serif">'
          f'<title id="{slug}T">{title}</title><desc id="{slug}D">{desc}</desc>'
          f'<rect width="{w}" height="{h}" fill="#ffffff"/>{inner}</svg>')
-    return ('<figure style="margin:22px 0;padding:16px;border:1px solid #e6e0d2;border-radius:12px;background:#fbf9f4">'
+    return ('<figure class="a09-fig" style="margin:22px 0;padding:16px;border:1px solid #e6e0d2;border-radius:12px;background:#fbf9f4">'
             +svg+f'<figcaption style="margin-top:12px;font-size:.9em;color:#5c5c5c">{caption}</figcaption></figure>')
 
 def norm(txt):
@@ -283,9 +283,10 @@ def build(slug,txt):
     return None,None
 
 def inbody(t):
+    if 'a09-fig' in t: return True          # our own figure, already inserted
     for m in re.findall(r'<figure.*?</figure>',t,re.S):
         if '<svg' in m or '<img' in m: return True
-    return 'aria-labelledby' in t
+    return False
 
 MARKERS=['<h2>المصادر</h2>','<div class="srcs"','<footer','</main>','</article>']
 def run(d,apply=False,limit=None):
