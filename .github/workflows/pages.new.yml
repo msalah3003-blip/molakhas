@@ -127,26 +127,45 @@ jobs:
           import pathlib, re
           BASE = "https://msalah3003-blip.github.io/molakhas/"
           C = re.compile(r'<link\s+rel="canonical"\s+href="[^"]*"\s*/?>', re.I)
-          repointed = added = ok = 0
+          # 2026-12-27 (A-03 18:05): og:url is normalised in the same pass. Measured live on a
+          # 40-page sample of the 1,665 molakhas URLs: 21 disagreed with the canonical - 14 used
+          # the /index.html form, 7 pointed at the twin section (science-math sharing to
+          # science-sci). A share card that opens another page is a lost reader, so the tag is
+          # set from the same `want` the canonical uses.
+          O = re.compile(r'<meta\s+property="og:url"\s+content="[^"]*"\s*/?>', re.I)
+          repointed = added = ok = og_fixed = og_added = 0
           for f in pathlib.Path('_site').rglob('*.html'):
               rel = f.relative_to('_site').as_posix()
               want = BASE + (rel[:-len('index.html')] if rel.endswith('index.html') else rel)
               s = f.read_text(encoding='utf-8', errors='surrogateescape')
-              m = C.search(s)
               tag = '<link rel="canonical" href="%s">' % want
+              og_tag = '<meta property="og:url" content="%s">' % want
+              changed = False
+              m = C.search(s)
               if m:
                   if m.group(0) == tag:
                       ok += 1
-                      continue
-                  s = s[:m.start()] + tag + s[m.end():]
-                  repointed += 1
+                  else:
+                      s = s[:m.start()] + tag + s[m.end():]
+                      repointed += 1
+                      changed = True
               elif '</head>' in s:
                   s = s.replace('</head>', tag + '</head>', 1)
                   added += 1
-              else:
-                  continue
-              f.write_text(s, encoding='utf-8', errors='surrogateescape')
-          print('canonical: %d repointed, %d added, %d already correct' % (repointed, added, ok))
+                  changed = True
+              mo = O.search(s)
+              if mo:
+                  if mo.group(0) != og_tag:
+                      s = s[:mo.start()] + og_tag + s[mo.end():]
+                      og_fixed += 1
+                      changed = True
+              elif '</head>' in s and 'og:image' in s:
+                  s = s.replace('</head>', og_tag + '</head>', 1)
+                  og_added += 1
+                  changed = True
+              if changed:
+                  f.write_text(s, encoding='utf-8', errors='surrogateescape')
+          print('canonical: %d repointed, %d added, %d already correct | og:url: %d fixed, %d added' % (repointed, added, ok, og_fixed, og_added))
           PY3
 
       - name: Print breadcrumbs — every print page has a way up
