@@ -245,6 +245,7 @@ def find_headings(t):
         lvl=int(m.group(1))
         txt=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>','',m.group(2)))).strip()
         if not txt or len(txt)<3: continue
+        txt=re.sub(r'^\s*[٠-٩0-9]{1,3}\s*[-–.)]?\s*','',txt).strip()
         if txt in BOILER: continue
         txt=re.sub(r'^\s*[٠-٩0-9]{1,3}\s*[-–.)]?\s*','',txt).strip()
         if not txt: continue
@@ -326,7 +327,7 @@ def build(slug,txt,raw=None):
         return 'panel', panel(slug,nums[:6],'الأرقام اللي الصفحة بتبني عليها',
             'بطاقات: كل بطاقة فيها رقم من نص الصفحة، والوحدة، وأول كلمات الجملة اللي جابت الرقم.',
             'كل رقم هنا مذكور في نص الصفحة بنفس وحدته. أول جملة اتاخد منها: '+short(nums[0]['sent'],110))
-    if raw:
+    if False:  # lessonmap disabled: molakhas headings are a fixed template, the map says nothing about the lesson
         heads=find_headings(raw)
         if len(heads)>=3:
             lm=lessonmap(slug,heads,txt)
