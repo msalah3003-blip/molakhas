@@ -25,6 +25,17 @@ PER_PAGE = 60
 CATCHALL_SKIP = ('android/',)  # app assets, not pages of the site
 SKIP = {'.git', '_site', '.github', 'node_modules', 'assets', 'data', 'go', '_src',
         'empire-app', 'ala-ras-build', 'sitemaps', 'og', 'img', 'fonts', 'css', 'js', '_design'}
+# 27 Dec 2026: this site is a project Pages site, served at /molakhas/, not at the host root.
+# Every internal link the generator writes has to carry that prefix or it 404s. Measured that day:
+# /g1-prep/ = 404 while /molakhas/g1-prep/ = 200, on all 14 sections of the home page.
+BASE = os.environ.get('SITE_BASE', '/molakhas').rstrip('/')
+
+
+def _p(path):
+    path = path if path.startswith('/') else '/' + path
+    return BASE + path
+
+
 ROOT_MARK = ('<!-- all-sections:start -->', '<!-- all-sections:end -->')
 
 
@@ -106,7 +117,7 @@ def section_list_block(sections, base):
     for name, count in sections:
         t = title_of(os.path.join(base, name, 'index.html')) or name
         label = t.split('—')[0].split('|')[0].strip() or name
-        root = '/%s/' % html.escape(name) if os.path.isfile(os.path.join(base, name, 'index.html')) else '/%s/index-all.html' % html.escape(name)
+        root = _p('/%s/' % html.escape(name)) if os.path.isfile(os.path.join(base, name, 'index.html')) else _p('/%s/index-all.html' % html.escape(name))
         rows.append('<li><a href="%s">%s</a> <span class="n">%d</span></li>'
                     % (root, html.escape(label), count))
     return (ROOT_MARK[0] + '\n<nav class="all-sections" aria-label="كل الأقسام">'
@@ -134,10 +145,10 @@ def page_shell(base, base_section_index, section, n, total, items, prev_href, ne
     head_m = re.search(r'<head[^>]*>.*?</head>', src, re.S | re.I)
     head = head_m.group(0) if head_m else '<head><meta charset="utf-8"></head>'
     head = re.sub(r'<link[^>]+rel=["\']canonical["\'][^>]*>', '', head, flags=re.I)
-    lis = '\n'.join('<li><a href="/%s">%s</a></li>'
-                    % (html.escape(f), html.escape(title_of(os.path.join(base, f)) or f))
+    lis = '\n'.join('<li><a href="%s">%s</a></li>'
+                    % (_p('/' + html.escape(f)), html.escape(title_of(os.path.join(base, f)) or f))
                     for f in items)
-    nav = ['<a href="/%s/">الأول</a>' % html.escape(section)]
+    nav = ['<a href="%s">الأول</a>' % _p('/%s/' % html.escape(section))]
     if prev_href:
         nav.append('<a href="%s" rel="prev">السابق</a>' % prev_href)
     nav.append('<span>صفحة %d من %d</span>' % (n, total))
@@ -203,10 +214,10 @@ def catch_all(base, pages, seen):
             '<meta name="robots" content="noindex,follow"></head>')
     made = 0
     for i, chunk in enumerate(chunks, 1):
-        lis = '\n'.join('<li><a href="/%s">%s</a></li>' % (html.escape(f), html.escape(f)) for f in chunk)
-        nav = ['<a href="/all-pages.html">الأول</a>']
+        lis = '\n'.join('<li><a href="%s">%s</a></li>' % (_p('/%s' % html.escape(f)), html.escape(f)) for f in chunk)
+        nav = ['<a href="%s">الأول</a>' % _p('/all-pages.html')]
         if i > 1:
-            nav.append('<a href="/%s" rel="prev">السابق</a>' % ('all-pages.html' if i == 2 else 'all-pages-%d.html' % (i - 1)))
+            nav.append('<a href="%s" rel="prev">السابق</a>' % _p('/' + ('all-pages.html' if i == 2 else 'all-pages-%d.html' % (i - 1))))
         nav.append('<span>صفحة %d من %d</span>' % (i, total))
         if i < total:
             nav.append('<a href="/all-pages-%d.html" rel="next">التالي</a>' % (i + 1))
@@ -220,8 +231,8 @@ def catch_all(base, pages, seen):
     if os.path.isfile(home):
         s = open(home, encoding='utf-8', errors='ignore').read()
         if 'all-pages.html' not in s:
-            link = ('<p class="allpages-link"><a href="/all-pages.html">كل صفحات الموقع (%d)</a></p>'
-                    % len(left))
+            link = ('<p class="allpages-link"><a href="%s">كل صفحات الموقع (%d)</a></p>'
+                    % (_p('/all-pages.html'), len(left)))
             placed = False
             for anchor in ('</main>', '<footer', '</body>', '</html>'):
                 j = s.find(anchor)
@@ -272,9 +283,9 @@ def main():
         chunks = [files[i:i + PER_PAGE] for i in range(0, len(files), PER_PAGE)]
         total = len(chunks)
         for i, chunk in enumerate(chunks, 1):
-            href = '/%s/page-%d.html' % (name, i) if i > 1 else '/%s/' % name
-            prev_href = ('/%s/page-%d.html' % (name, i - 1)) if i > 2 else (None if i <= 1 else '/%s/' % name)
-            next_href = '/%s/page-%d.html' % (name, i + 1) if i < total else None
+            href = _p('/%s/page-%d.html' % (name, i)) if i > 1 else _p('/%s/' % name)
+            prev_href = (_p('/%s/page-%d.html' % (name, i - 1))) if i > 2 else (None if i <= 1 else _p('/%s/' % name))
+            next_href = _p('/%s/page-%d.html' % (name, i + 1)) if i < total else None
             out = page_shell(base, os.path.join(rel, 'index.html'), name, i, total, chunk, prev_href, next_href)
             dest = os.path.join(rel, 'page-%d.html' % i) if i > 1 else os.path.join(rel, 'index-all.html')
             open(dest, 'w', encoding='utf-8').write(out)
@@ -284,7 +295,7 @@ def main():
         if not os.path.isfile(idx):
             continue  # no root page: the home page links this folder's list directly
         s = open(idx, encoding='utf-8', errors='ignore').read()
-        link = '<p class="allpages-link"><a href="/%s/index-all.html">كل صفحات القسم (%d)</a></p>' % (name, len(files) + 1)
+        link = '<p class="allpages-link"><a href="%s">كل صفحات القسم (%d)</a></p>' % (_p('/%s/index-all.html' % name), len(files) + 1)
         if 'index-all.html' not in s:
             for anchor in ('</main>', '<footer', '</body>'):
                 j = s.find(anchor)
