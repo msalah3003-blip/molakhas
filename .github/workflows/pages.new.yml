@@ -149,6 +149,14 @@ jobs:
           print('canonical: %d repointed, %d added, %d already correct' % (repointed, added, ok))
           PY3
 
+      - name: Print breadcrumbs — every print page has a way up
+        # main 17:00 (27 Dec): the 417 pages in /print/ are A4 print views of a lesson. They carry
+        # no site chrome at all, so a crawler that lands on one has nowhere to go: they are reachable
+        # only through /print/index-all.html, and every one of them is in sitemap-all.xml. One line
+        # under <body> links home, the grade, the subject and the print index; it is hidden in
+        # @media print so the printed sheet stays clean.
+        run: python3 .github/molakhas_print_breadcrumbs.py _site
+
       - name: Sitemap — every page on disk
         # Order: main, 2026-12-26 11:00. The site's sitemap listed 3 URLs, and /all-pages.html is
         # built from it, so the full index listed three pages. Measured live: /molakhas/ 144 links,
