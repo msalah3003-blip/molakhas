@@ -318,16 +318,23 @@ def lessonrules(slug,t):
     if not r: return None
     _,items,pos,_=r
     items=items[:5]
+    # Arabic-only: a Latin list inside an RTL frame gets clipped and mangled
+    joined=' '.join(items)
+    lat=sum(1 for ch in joined if 'a'<=ch.lower()<='z')
+    if lat>max(20,len(joined)*0.35): return None
     # definition: last paragraph before the list inside the article
     body=article_slice(t)
     pre=body[:pos]
     ps=[clean(x) for x in re.findall(r'<p[^>]*>(.*?)</p>',pre,re.S)]
     ps=[x for x in ps if 40<=len(x)<=260]
     DEF=('هو ','هي ','يعني','تعريف','يُعرف','تعرف بأنها','=')
-    cand=[x for x in ps[-4:] if any(k in x for k in DEF)]
+    BAD=('الإجابة الصحيحة','الحل الصحيح','الجواب الصح','الإجابة هي')
+    cand=[x for x in ps[-4:] if any(k in x for k in DEF) and not any(b in x for b in BAD)]
     defi=cand[-1] if cand else ''
     H=110+len(items)*46+(70 if defi else 0)
-    s=T(700,34,'قواعد الدرس زي ما الصفحة بتقولها',15.5,INK,'start','700')
+    isq=sum(1 for it in items if it.strip().endswith('؟'))>=max(2,len(items)-1)
+    hd='الأسئلة اللي الصفحة بتجاوب عليها' if isq else 'قواعد الدرس زي ما الصفحة بتقولها'
+    s=T(700,34,hd,15.5,INK,'start','700')
     y=60
     if defi:
         l1=defi[:78]; rest=defi[78:]
@@ -343,6 +350,10 @@ def lessonrules(slug,t):
         if len(it)>62:
             s+=T(648,y+38,short(it[62:],62),12,MUT,'start')
         y+=46
+    if isq:
+        return figure(slug,s,H,'أسئلة الدرس من قسم الشرح',
+            'الأسئلة اللي الصفحة بتجاوب عليها، زي ما هي مكتوبة في قائمتها.',
+            'الأسئلة مأخوذة حرفيًا من قائمة الصفحة نفسها — مفيش سؤال مضاف ولا صياغة من عندنا.')
     return figure(slug,s,H,'قواعد الدرس من قسم الشرح',
         'بطاقة تعريف مختصرة، وتحتها القواعد المرقّمة زي ما هي مكتوبة في قائمة الصفحة نفسها.',
         'الجملة اللي فوق مأخوذة حرفيًا من قسم الشرح في الصفحة، وتحتها القواعد المرقّمة زي ما هي مكتوبة في قائمتها — مفيش صياغة من عندنا ولا قاعدة مضافة.')
@@ -418,8 +429,10 @@ def run(d,apply=False,limit=None):
         if inbody(t): rep.append((slug,'skip','already has an in-body figure')); continue
         txt=norm(prose(t))
         if len(txt.split())<120: rep.append((slug,'skip','too little text (redirect or stub)')); continue
-        if not re.search(r'[٠-٩]',txt): rep.append((slug,'skip','no numbers in the text')); continue
+        has_num=bool(re.search(r'[٠-٩]',txt))
         kind,fig=build(slug,txt,t)
+        if fig and kind=='panel' and not has_num:
+            kind,fig=None,None
         if not fig: rep.append((slug,'skip','numbers found but no unambiguous pattern')); continue
         if apply:
             for m in MARKERS:
