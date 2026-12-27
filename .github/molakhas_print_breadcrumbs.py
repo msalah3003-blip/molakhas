@@ -127,6 +127,14 @@ def main(base='_site'):
         s = s[:body.end()] + line + s[body.end():]
         if '</head>' in s and 'print-up' not in s.split('</head>')[0]:
             s = s.replace('</head>', STYLE + '</head>', 1)
+        # main 17:00 (27 Dec): a print view is a duplicate of the lesson, so it stays reachable
+        # and leaves the index. The sitemap builder skips noindex pages, which is what keeps it
+        # out of the map without a list anybody has to maintain.
+        if '<meta name="robots"' in s:
+            s = re.sub(r'<meta name="robots" content="[^"]*">',
+                       '<meta name="robots" content="noindex,follow">', s, count=1)
+        else:
+            s = s.replace('</head>', '<meta name="robots" content="noindex,follow"></head>', 1)
         open(path, 'w', encoding='utf-8', errors='surrogateescape').write(s)
         done += 1
     print('print breadcrumbs: %d written, %d already had one, %d unresolved' % (done, skipped, len(unresolved)))
