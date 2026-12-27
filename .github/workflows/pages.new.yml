@@ -309,6 +309,14 @@ jobs:
           print('counter added to %d pages' % n)
           PYC
 
+      - name: In-body figures (A-09)
+        # main 27 Dec 12:31: 1,450 of this sub-site's pages ship with no figure in the body.
+        # The published tree is the unzipped _site, so the figures are injected here, after the
+        # unzip and the ad strips, on every build. Numbers come from each page's own sentences;
+        # pages with no usable numbers are skipped, never filled with invented data.
+        run: |
+          python3 .github/figures.py _site --apply
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
