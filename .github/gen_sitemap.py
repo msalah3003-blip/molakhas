@@ -70,6 +70,21 @@ def main():
     return 0
 
 
+
+def _siblings():
+    """main 17:42 (27 Dec): three or four sibling lessons in the footer of every page."""
+    import importlib.util
+    here = os.path.dirname(os.path.abspath(__file__))
+    path = os.path.join(here, "molakhas_siblings.py")
+    if not os.path.isfile(path):
+        print("sibling links: script missing, skipped")
+        return
+    spec = importlib.util.spec_from_file_location("molakhas_siblings", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.main(sys.argv[1] if len(sys.argv) > 1 else "_site")
+
+
 def _print_breadcrumbs():
     """main 17:00 (27 Dec): the 417 print pages get their way up.
 
@@ -97,4 +112,8 @@ if __name__ == "__main__":
         _print_breadcrumbs()
     except Exception as _e:
         print("print breadcrumbs skipped: %s" % _e)
+    try:
+        _siblings()
+    except Exception as _e:
+        print("sibling links skipped: %s" % _e)
     sys.exit(main())
