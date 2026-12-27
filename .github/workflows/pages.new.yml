@@ -91,6 +91,30 @@ jobs:
               raise SystemExit('nap5k survived the strip in %d file(s), first: %s' % (len(left), left[0]))
           PY
 
+      - name: Counter on every page
+        # main, 2026-12-27 03:53: 2,134 of this site's served pages carried no counter, which is why
+        # estate-wide coverage fell from 64.8% to 49% in one cycle. A page that ships uncounted
+        # cannot be measured. Same snippet as the news site, same GoatCounter account.
+        run: |
+          python3 - <<'PY2'
+          import pathlib, re
+          SNIP = ('<script data-goatcounter="https://alasrkol-daqiqa.goatcounter.com/count" '
+                  'async src="//gc.zgo.at/count.js"></script>')
+          HAS = re.compile(r'goatcounter|gc\.zgo\.at', re.I)
+          added = already = skipped = 0
+          for f in pathlib.Path('_site').rglob('*.html'):
+              s = f.read_text(encoding='utf-8', errors='surrogateescape')
+              if HAS.search(s):
+                  already += 1
+                  continue
+              if '</body>' not in s:
+                  skipped += 1
+                  continue
+              f.write_text(s.replace('</body>', SNIP + '</body>', 1), encoding='utf-8', errors='surrogateescape')
+              added += 1
+          print('counter added to %d page(s); %d already had one; %d skipped' % (added, already, skipped))
+          PY2
+
       - name: Sitemap — every page on disk
         # Order: main, 2026-12-26 11:00. The site's sitemap listed 3 URLs, and /all-pages.html is
         # built from it, so the full index listed three pages. Measured live: /molakhas/ 144 links,
