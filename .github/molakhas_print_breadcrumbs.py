@@ -118,7 +118,7 @@ def main(base='_site'):
                   '<a href="%s%s">%s</a>' % (BASE, subs[(grade, slug)], bits[1] if len(bits) > 1 else slug),
                   '<span>%s</span>' % lesson]
         line = ('<nav class="print-up" aria-label="مسار التنقل">%s · '
-                '<a href="%sprint/index.html">كل النسخ للطباعة</a></nav>'
+                '<a href="%sprint/index-all.html">كل النسخ للطباعة</a></nav>'
                 % (' / '.join(crumbs), BASE))
         body = re.search(r'<body[^>]*>', s, re.I)
         if not body:
