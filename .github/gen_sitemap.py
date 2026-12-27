@@ -51,5 +51,30 @@ def main():
     return 0
 
 
+def _print_breadcrumbs():
+    """main 17:00 (27 Dec): the 417 print pages get their way up.
+
+    Runs here, at the end of the sitemap step, so the published tree already has
+    every link when the pagination step measures what is reachable. A failure
+    prints and does not stop the deploy: a missing breadcrumb is a defect, a
+    failed build is an outage.
+    """
+    import importlib.util
+    here = os.path.dirname(os.path.abspath(__file__))
+    path = os.path.join(here, "molakhas_print_breadcrumbs.py")
+    if not os.path.isfile(path):
+        print("print breadcrumbs: script missing, skipped")
+        return
+    spec = importlib.util.spec_from_file_location("molakhas_print_breadcrumbs", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.main(sys.argv[1] if len(sys.argv) > 1 else "_site")
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    _rc = main()
+    try:
+        _print_breadcrumbs()
+    except Exception as _e:
+        print("print breadcrumbs skipped: %s" % _e)
+    sys.exit(_rc)
