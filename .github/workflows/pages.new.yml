@@ -115,6 +115,40 @@ jobs:
           print('counter added to %d page(s); %d already had one; %d skipped' % (added, already, skipped))
           PY2
 
+      - name: Canonical — every page points at itself
+        # 2026-12-27 (main 16:20): measured on the live section, 1,664 pages fetched: 225
+        # canonicalised to their twin under science-sci (arts and science-math declaring themselves
+        # copies of another section), 479 used the /index.html form the sitemap does not list, 417
+        # had no canonical at all. That is 1,121 of 1,664 pages telling Google the wrong address, in
+        # a section that is 43.6% of sitemap-all.xml and has zero indexing. The published tree is
+        # what a crawler reads, so the tag is set here, next to the viewport and the counter.
+        run: |
+          python3 - <<'PY3'
+          import pathlib, re
+          BASE = "https://msalah3003-blip.github.io/molakhas/"
+          C = re.compile(r'<link\s+rel="canonical"\s+href="[^"]*"\s*/?>', re.I)
+          repointed = added = ok = 0
+          for f in pathlib.Path('_site').rglob('*.html'):
+              rel = f.relative_to('_site').as_posix()
+              want = BASE + (rel[:-len('index.html')] if rel.endswith('index.html') else rel)
+              s = f.read_text(encoding='utf-8', errors='surrogateescape')
+              m = C.search(s)
+              tag = '<link rel="canonical" href="%s">' % want
+              if m:
+                  if m.group(0) == tag:
+                      ok += 1
+                      continue
+                  s = s[:m.start()] + tag + s[m.end():]
+                  repointed += 1
+              elif '</head>' in s:
+                  s = s.replace('</head>', tag + '</head>', 1)
+                  added += 1
+              else:
+                  continue
+              f.write_text(s, encoding='utf-8', errors='surrogateescape')
+          print('canonical: %d repointed, %d added, %d already correct' % (repointed, added, ok))
+          PY3
+
       - name: Sitemap — every page on disk
         # Order: main, 2026-12-26 11:00. The site's sitemap listed 3 URLs, and /all-pages.html is
         # built from it, so the full index listed three pages. Measured live: /molakhas/ 144 links,
