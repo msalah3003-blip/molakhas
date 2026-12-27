@@ -283,6 +283,70 @@ def lessonmap(slug,heads,title):
         'عقد مرقّمة بعدد أقسام الصفحة وترتيبها، وكل عقدة عنوانها من عنوان القسم في الصفحة نفسها.',
         'خريطة أقسام الصفحة زي ما هي مكتوبة فيها بالترتيب — العناوين مأخوذة من عناوين الأقسام نفسها، مفيش عنوان مضاف.')
 
+
+# ---------- lesson rules (the page's own list under its explanation section) ----------
+def article_slice(t):
+    i=t.find('<h1'); i=0 if i<0 else i
+    j=len(t)
+    for mk in ['<footer','id="comments"','class="related','class="share']:
+        k=t.find(mk,i)
+        if k>0: j=min(j,k)
+    return t[i:j]
+
+def clean(x):
+    x=re.sub(r'<[^>]+>',' ',x)
+    return re.sub(r'\s+',' ',html.unescape(x)).strip()
+
+def find_rule_list(t):
+    body=article_slice(t)
+    best=None
+    for m in re.finditer(r'<(ul|ol)[^>]*>(.*?)</\1>',body,re.S):
+        items=re.findall(r'<li[^>]*>(.*?)</li>',m.group(2),re.S)
+        txts=[clean(i) for i in items]
+        txts=[x for x in txts if 18<=len(x)<=150]
+        links=sum(1 for i in items if '<a ' in i)
+        if len(txts)<3 or links>len(items)/2: continue
+        # prefer the list that sits after the first h2 (the explanation section)
+        pos=m.start()
+        score=len(txts)*100+pos//1000
+        if not best or score>best[0]:
+            best=(score,txts,pos,m.start())
+    return best
+
+def lessonrules(slug,t):
+    r=find_rule_list(t)
+    if not r: return None
+    _,items,pos,_=r
+    items=items[:5]
+    # definition: last paragraph before the list inside the article
+    body=article_slice(t)
+    pre=body[:pos]
+    ps=[clean(x) for x in re.findall(r'<p[^>]*>(.*?)</p>',pre,re.S)]
+    ps=[x for x in ps if 40<=len(x)<=260]
+    DEF=('هو ','هي ','يعني','تعريف','يُعرف','تعرف بأنها','=')
+    cand=[x for x in ps[-4:] if any(k in x for k in DEF)]
+    defi=cand[-1] if cand else ''
+    H=110+len(items)*46+(70 if defi else 0)
+    s=T(700,34,'قواعد الدرس زي ما الصفحة بتقولها',15.5,INK,'start','700')
+    y=60
+    if defi:
+        l1=defi[:78]; rest=defi[78:]
+        l2=rest[:78]+('…' if len(rest)>78 else '')
+        s+=R(60,y,640,62,'#f2f6f3',10)
+        s+=T(688,y+26,l1,12.5,INK)
+        if l2.strip(): s+=T(688,y+46,l2,12.5,INK)
+        y+=78
+    for i,it in enumerate(items,1):
+        s+=f'<circle cx="672" cy="{y+14}" r="13" fill="{DK}"/>'
+        s+=T(672,y+19,str(i).translate(str.maketrans('0123456789',D)),13,'#ffffff','middle','700')
+        s+=T(648,y+19,short(it,62),13,INK,'start')
+        if len(it)>62:
+            s+=T(648,y+38,short(it[62:],62),12,MUT,'start')
+        y+=46
+    return figure(slug,s,H,'قواعد الدرس من قسم الشرح',
+        'بطاقة تعريف مختصرة، وتحتها القواعد المرقّمة زي ما هي مكتوبة في قائمة الصفحة نفسها.',
+        'الجملة اللي فوق مأخوذة حرفيًا من قسم الشرح في الصفحة، وتحتها القواعد المرقّمة زي ما هي مكتوبة في قائمتها — مفيش صياغة من عندنا ولا قاعدة مضافة.')
+
 # ---------- choose + build ----------
 def build(slug,txt,raw=None):
     sents=sentences(txt)
@@ -327,7 +391,10 @@ def build(slug,txt,raw=None):
         return 'panel', panel(slug,nums[:6],'الأرقام اللي الصفحة بتبني عليها',
             'بطاقات: كل بطاقة فيها رقم من نص الصفحة، والوحدة، وأول كلمات الجملة اللي جابت الرقم.',
             'كل رقم هنا مذكور في نص الصفحة بنفس وحدته. أول جملة اتاخد منها: '+short(nums[0]['sent'],110))
-    if False:  # lessonmap disabled: molakhas headings are a fixed template, the map says nothing about the lesson
+    if raw:
+        lr=lessonrules(slug,raw)
+        if lr: return 'lessonrules', lr
+    if False:  # lessonmap disabled
         heads=find_headings(raw)
         if len(heads)>=3:
             lm=lessonmap(slug,heads,txt)
