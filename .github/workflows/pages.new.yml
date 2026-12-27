@@ -133,7 +133,10 @@ jobs:
           # science-sci). A share card that opens another page is a lost reader, so the tag is
           # set from the same `want` the canonical uses.
           O = re.compile(r'<meta\s+property="og:url"\s+content="[^"]*"\s*/?>', re.I)
-          repointed = added = ok = og_fixed = og_added = 0
+          OG_BLOCK = ('<meta property="og:image" content="https://msalah3003-blip.github.io/molakhas/assets/og.png">'
+                      '<meta property="og:image:width" content="1200">'
+                      '<meta property="og:image:height" content="630">')
+          repointed = added = ok = og_fixed = og_added = og_img = tw = 0
           for f in pathlib.Path('_site').rglob('*.html'):
               rel = f.relative_to('_site').as_posix()
               want = BASE + (rel[:-len('index.html')] if rel.endswith('index.html') else rel)
@@ -153,6 +156,18 @@ jobs:
                   s = s.replace('</head>', tag + '</head>', 1)
                   added += 1
                   changed = True
+              # 2026-12-27 (A-03 21:00): 417 print pages had no og:image and no twitter:card at
+              # all - every share of a print page opened with an empty card. Measured on the
+              # unzipped tree: 417 of 417. The default card is the section's own 1200x630, so no
+              # page leaves the build without one.
+              if 'og:image' not in s and '</head>' in s:
+                  s = s.replace('</head>', OG_BLOCK + '</head>', 1)
+                  og_img += 1
+                  changed = True
+              if 'twitter:card' not in s and '</head>' in s:
+                  s = s.replace('</head>', '<meta name="twitter:card" content="summary_large_image">' + '</head>', 1)
+                  tw += 1
+                  changed = True
               mo = O.search(s)
               if mo:
                   if mo.group(0) != og_tag:
@@ -165,7 +180,7 @@ jobs:
                   changed = True
               if changed:
                   f.write_text(s, encoding='utf-8', errors='surrogateescape')
-          print('canonical: %d repointed, %d added, %d already correct | og:url: %d fixed, %d added' % (repointed, added, ok, og_fixed, og_added))
+          print('canonical: %d repointed, %d added, %d already correct | og:url: %d fixed, %d added | og:image added: %d | twitter:card added: %d' % (repointed, added, ok, og_fixed, og_added, og_img, tw))
           PY3
 
       - name: Print breadcrumbs — every print page has a way up
