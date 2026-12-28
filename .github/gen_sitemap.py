@@ -23,6 +23,32 @@ GEN = ("all-pages", "page-")
 
 NOINDEX = re.compile(r'<meta\s+name=["\']robots["\'][^>]*noindex', re.I)
 
+# main, 2026-12-28 15:17: the noindex tag is written by thin_noindex.py on the built tree, and the
+# map is written earlier in the same run, so a page that leaves the index stayed announced in the
+# map - the exact contradiction the tag exists to remove. The length test is the same one, with the
+# same stripping, applied here so the map is right whatever order the steps run in.
+CHROME = re.compile(r'<(script|style|nav|footer|header)[^>]*>.*?</\1>', re.S | re.I)
+TAGS = re.compile(r'<[^>]+>')
+ENT = re.compile(r'&[a-zA-Z#0-9]+;')
+THIN = 500
+
+
+def _text_len(path):
+    try:
+        s = open(path, encoding='utf-8', errors='ignore').read()
+    except OSError:
+        return None
+    s = CHROME.sub(' ', s)
+    s = TAGS.sub(' ', s)
+    s = ENT.sub(' ', s)
+    return len(re.sub(r'\s+', ' ', s).strip())
+
+
+def _thin(path):
+    """True when the page's own text is under THIN characters: it is not a page yet."""
+    n = _text_len(path)
+    return n is not None and n < THIN
+
 
 def _noindex(path):
     """True when the page tells crawlers to keep it out of the index."""
@@ -55,6 +81,8 @@ def main():
             # this way.
             if _noindex(os.path.join(dirpath, f)):
                 continue
+            if _thin(os.path.join(dirpath, f)):
+                continue
             if rel == "index.html":
                 loc = BASE + "/"
             elif rel.endswith("/index.html"):
@@ -69,7 +97,7 @@ def main():
         ET.SubElement(el, "loc").text = u
     out = os.path.join(base, "sitemap.xml")
     ET.ElementTree(root).write(out, encoding="utf-8", xml_declaration=True)
-    print("sitemap.xml: %d URLs" % len(urls))
+    print("sitemap.xml: %d URLs (thin pages under %d chars excluded)" % (len(urls), THIN))
     return 0
 
 
