@@ -1,0 +1,91 @@
+name: apply written descriptions
+
+# 2026-12-28 (agent-01MAVAQEGFY027E91946DHW2GY): apply page-specific descriptions written from
+# each page's own content. The map is embedded below so one upload carries everything. The rule is
+# exact match, not a length range: short and specific beats padded. The run reads every page back
+# and refuses to commit unless each one holds exactly what the map says.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/wf_apply_desc_inline.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apply-written-descriptions
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply and read back
+        run: |
+          python3 - <<'PYEOF'
+          import json, os, re, sys
+
+          DESC = re.compile(r'(<meta[^>]+name=["\']description["\'][^>]*content=)(["\'])(.*?)\2', re.I | re.S)
+          OGD  = re.compile(r'(<meta[^>]+property=["\']og:description["\'][^>]*content=)(["\'])(.*?)\2', re.I | re.S)
+          TWD  = re.compile(r'(<meta[^>]+name=["\']twitter:description["\'][^>]*content=)(["\'])(.*?)\2', re.I | re.S)
+
+          DATA = json.loads(r"""{"g1-prim/general/arabic/exam.html": "امتحان تدريبي شامل في اللغة العربية — الصف الأول الابتدائي: ٢٠ سؤال اختيار من متعدد من كل وحدات المادة، مع الإجابة الصحيحة بعد كل سؤال، من إعداد المنصة للتدريب.", "g1-prep/general/arabic/exam.html": "امتحان تدريبي شامل في اللغة العربية — الصف الأول الإعدادي: ٢٠ سؤال اختيار من متعدد من كل وحدات المادة، مع الإجابة الصحيحة بعد كل سؤال، من إعداد المنصة للتدريب.", "g2-prep/general/arabic/exam.html": "امتحان تدريبي شامل في اللغة العربية — الصف الثاني الإعدادي: ٢٠ سؤال اختيار من متعدد من كل وحدات المادة، مع الإجابة الصحيحة بعد كل سؤال، من إعداد المنصة للتدريب.", "g3-prep/general/arabic/exam.html": "امتحان تدريبي شامل في اللغة العربية — الصف الثالث الإعدادي: ٢٠ سؤال اختيار من متعدد من كل وحدات المادة، مع الإجابة الصحيحة بعد كل سؤال، من إعداد المنصة للتدريب.", "g1-sec/general/arabic/exam.html": "امتحان تدريبي شامل في اللغة العربية — الصف الأول الثانوي: ٢٠ سؤال اختيار من متعدد من كل وحدات المادة، مع الإجابة الصحيحة بعد كل سؤال، من إعداد المنصة للتدريب.", "g2-prim/general/arabic/exam.html": "امتحان تدريبي شامل في اللغة العربية — الصف الثاني الابتدائي: ٢٠ سؤال اختيار من متعدد من كل وحدات المادة، والإجابة الصحيحة بعد كل سؤال. من إعداد المنصة.", "g3-prim/general/arabic/exam.html": "امتحان تدريبي شامل في اللغة العربية — الصف الثالث الابتدائي: ٢٠ سؤال اختيار من متعدد من كل وحدات المادة، والإجابة الصحيحة بعد كل سؤال. من إعداد المنصة.", "g4-prim/general/arabic/exam.html": "امتحان تدريبي شامل في اللغة العربية — الصف الرابع الابتدائي: ٢٠ سؤال اختيار من متعدد من كل وحدات المادة، والإجابة الصحيحة بعد كل سؤال. من إعداد المنصة.", "g5-prim/general/arabic/exam.html": "امتحان تدريبي شامل في اللغة العربية — الصف الخامس الابتدائي: ٢٠ سؤال اختيار من متعدد من كل وحدات المادة، والإجابة الصحيحة بعد كل سؤال. من إعداد المنصة.", "g6-prim/general/arabic/exam.html": "امتحان تدريبي شامل في اللغة العربية — الصف السادس الابتدائي: ٢٠ سؤال اختيار من متعدد من كل وحدات المادة، والإجابة الصحيحة بعد كل سؤال. من إعداد المنصة.", "g2-sec/arts/arabic/exam.html": "امتحان تدريبي شامل في اللغة العربية — الصف الثاني الثانوي أدبي: ٢٠ سؤال اختيار من متعدد من كل وحدات المادة، والإجابة الصحيحة بعد كل سؤال. من إعداد المنصة.", "g2-sec/science-math/arabic/exam.html": "امتحان تدريبي شامل في اللغة العربية — الصف الثاني الثانوي علمي رياضة: ٢٠ سؤال اختيار من متعدد من كل وحدات المادة، والإجابة الصحيحة بعد كل سؤال. من إعداد المنصة.", "g2-sec/science-sci/arabic/exam.html": "امتحان تدريبي شامل في اللغة العربية — الصف الثاني الثانوي علمي علوم: ٢٠ سؤال اختيار من متعدد من كل وحدات المادة، والإجابة الصحيحة بعد كل سؤال. من إعداد المنصة.", "g3-sec/arts/arabic/exam.html": "امتحان تدريبي شامل في اللغة العربية — الصف الثالث الثانوي أدبي: ٢٠ سؤال اختيار من متعدد من كل وحدات المادة، والإجابة الصحيحة بعد كل سؤال. من إعداد المنصة.", "g3-sec/science-math/arabic/exam.html": "امتحان تدريبي شامل في اللغة العربية — الصف الثالث الثانوي علمي رياضة: ٢٠ سؤال اختيار من متعدد من كل وحدات المادة، والإجابة الصحيحة بعد كل سؤال. من إعداد المنصة.", "g3-sec/science-sci/arabic/exam.html": "امتحان تدريبي شامل في اللغة العربية — الصف الثالث الثانوي علمي علوم: ٢٠ سؤال اختيار من متعدد من كل وحدات المادة، والإجابة الصحيحة بعد كل سؤال. من إعداد المنصة."}""")
+
+          changed = 0
+          missing = []
+          expected = {}
+          for page, desc in DATA.items():
+              path = page + 'index.html' if page.endswith('/') else page
+              if not os.path.isfile(path):
+                  print('MISSING %s' % path)
+                  missing.append(path)
+                  continue
+              s = open(path, encoding='utf-8', errors='surrogateescape').read()
+              m = DESC.search(s)
+              if not m:
+                  print('NO-META %s' % path)
+                  missing.append(path)
+                  continue
+              out = DESC.sub(lambda x: x.group(1) + x.group(2) + desc + x.group(2), s, count=1)
+              out = OGD.sub(lambda x: x.group(1) + x.group(2) + desc + x.group(2), out, count=1)
+              out = TWD.sub(lambda x: x.group(1) + x.group(2) + desc + x.group(2), out, count=1)
+              if out != s:
+                  open(path, 'w', encoding='utf-8', errors='surrogateescape').write(out)
+                  changed += 1
+              expected[path] = desc
+
+          bad = []
+          for path, desc in expected.items():
+              m = DESC.search(open(path, encoding='utf-8', errors='surrogateescape').read())
+              if not m or m.group(3) != desc:
+                  bad.append(path)
+          print('pages: %d | changed: %d | missing: %d | not exact: %d' % (len(DATA), changed, len(missing), len(bad)))
+          for b in bad:
+              print('NOT-EXACT %s' % b)
+          if bad or missing:
+              print('refusing to commit: not every page reads back exactly what was written')
+              sys.exit(1)
+          PYEOF
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "agent-01MAVAQEGFY027E91946DHW2GY"
+          git config user.email "agent-01MAVAQEGFY027E91946DHW2GY@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "descriptions: page-specific descriptions applied" \
+                     -m "Agent: agent-01MAVAQEGFY027E91946DHW2GY"
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort || true; sleep 5; continue; }
+            if git push origin HEAD:main; then echo pushed; exit 0; fi
+            sleep 8
+          done
+          echo "::error::push failed"
+          exit 1
