@@ -393,6 +393,12 @@ jobs:
         run: |
           python3 .github/figures.py _site --apply
 
+      - name: thin-noindex
+        # main, 2026-12-28 15:05: a page whose text is under 500 characters is not a page, and an
+        # indexed empty page lowers the whole site's assessment. It stays published, linked and
+        # reachable; it leaves the index with noindex,follow and returns when it grows.
+        run: python3 .github/thin_noindex.py --site _site
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
