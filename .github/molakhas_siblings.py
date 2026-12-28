@@ -10,6 +10,7 @@ privacy reachable from every page.
 Usage:  python3 molakhas_siblings.py _site
 """
 import html
+import json
 import os
 import re
 import sys
@@ -34,6 +35,46 @@ def title_of(path):
     return t.split('—')[0].strip()[:80] or None
 
 
+RELATED_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                              'content', 'islamiyyat', 'related.json')
+_RELATED = None
+
+
+def related_map():
+    """slug -> [slug, ...] from content/islamiyyat/related.json, or {} when it is not there.
+
+    main 23:30 (28 Dec): the footer list was the first four files in the folder, alphabetical, so
+    every article pointed at ayman/buyu/dhikr/hajj-arafah and 17 of 22 articles had no inlink from
+    any other article. The map is authored by topic and it is directed - A naming B does not mean B
+    names A - so it is read as written and nothing is inferred. No file, no change: the alphabetical
+    list stays the fallback rather than the section losing its links.
+    """
+    global _RELATED
+    if _RELATED is None:
+        try:
+            with open(RELATED_PATH, encoding='utf-8') as f:
+                data = json.load(f)
+            _RELATED = {str(k): [str(x) for x in v] for k, v in data.items()
+                        if isinstance(v, list)}
+        except Exception:
+            _RELATED = {}
+    return _RELATED
+
+
+def _related_siblings(base, rel):
+    """Topic neighbours for a page under islamiyyat/, or [] when the map has nothing for it."""
+    parts = rel.split('/')
+    if len(parts) != 3 or parts[0] != 'islamiyyat' or parts[2] != 'index.html':
+        return []
+    m = related_map()
+    out = []
+    for slug in m.get(parts[1], []):
+        cand = 'islamiyyat/%s/index.html' % slug
+        if cand != rel and os.path.isfile(os.path.join(base, cand)) and cand not in out:
+            out.append(cand)
+    return out[:MAX]
+
+
 def siblings(base, rel):
     """Pages a reader would call neighbours of this one.
 
@@ -44,6 +85,9 @@ def siblings(base, rel):
     """
     d = os.path.dirname(os.path.join(base, rel))
     is_index = os.path.basename(rel) == 'index.html'
+    topic = _related_siblings(base, rel)
+    if topic:
+        return topic
     out = []
 
     def add(path):

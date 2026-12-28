@@ -222,6 +222,12 @@ jobs:
         # sitemap step, so /islamiyyat/ enters the map on the same run.
         run: python3 .github/gen_islamiyyat.py _site
 
+      - name: Islamiyyat link on the home page
+        # main, 2026-12-28 23:30: the section was reachable from one line at the bottom of the
+        # all-sections list on /molakhas/, under twelve school-year rows. A section that only
+        # exists in the last list of the page is one search engines see and readers do not.
+        run: python3 .github/islamiyyat_hub_link.py _site
+
       - name: Sitemap — every page on disk
         # Order: main, 2026-12-26 11:00. The site's sitemap listed 3 URLs, and /all-pages.html is
         # built from it, so the full index listed three pages. Measured live: /molakhas/ 144 links,
