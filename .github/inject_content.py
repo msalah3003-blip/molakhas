@@ -23,6 +23,11 @@ SRC = 'content/lessons'
 ARTICLE = re.compile(r'(<article class="item">)(.*?)(</article>)', re.S)
 TITLE = re.compile(r'(<title>)(.*?)(</title>)', re.S)
 LESSON_TITLE = re.compile(r'^\s*<!--\s*title:\s*(.+?)\s*-->\s*\n', re.S)
+CRUMB = re.compile(r'(<nav class="crumbs"[^>]*>.*?)<span>(.*?)</span>(\s*</nav>)', re.S)
+OGTITLE = re.compile(r'(<meta property="og:title" content=")[^"]*(")')
+TWTITLE = re.compile(r'(<meta name="twitter:title" content=")[^"]*(")')
+LDNAME = re.compile(r'("name"\s*:\s*")[^"]*(")')
+LDJSON = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
 
 
 def main():
@@ -62,6 +67,18 @@ def main():
             # the page is a written lesson now, so the title stops calling itself an overview
             if custom:
                 new = TITLE.sub(lambda m: m.group(1) + custom.group(1) + ' | ملخّص' + m.group(3), new, count=1)
+                # the breadcrumb ends with the page name, and the generated one carries a chapter
+                # number nobody verified; the lesson's own title replaces it (main, 2026-12-28 16:09)
+                new = CRUMB.sub(lambda m: m.group(1) + '<span>' + custom.group(1) + '</span>' + m.group(3), new, count=1)
+                # the same unverified chapter number rides in the social and structured-data titles
+                new = OGTITLE.sub(lambda m: m.group(1) + custom.group(1) + ' | ملخّص' + m.group(2), new, count=1)
+                new = TWTITLE.sub(lambda m: m.group(1) + custom.group(1) + ' | ملخّص' + m.group(2), new, count=1)
+                def _ld(m):
+                    block = m.group(2)
+                    if 'CollectionPage' not in block:
+                        return m.group(0)
+                    return m.group(1) + LDNAME.sub(lambda n: n.group(1) + custom.group(1) + n.group(2), block) + m.group(3)
+                new = LDJSON.sub(_ld, new)
             else:
                 new = TITLE.sub(lambda m: m.group(1) + re.sub(r'\s*[—–-]\s*نظرة عامة', '', m.group(2)) + m.group(3), new, count=1)
             if not a.dry_run:
