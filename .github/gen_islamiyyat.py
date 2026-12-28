@@ -31,6 +31,8 @@ OGT = re.compile(r'(<meta property="og:title" content=")[^"]*(")')
 OGD = re.compile(r'(<meta property="og:description" content=")[^"]*(")')
 TWT = re.compile(r'(<meta name="twitter:title" content=")[^"]*(")')
 TWD = re.compile(r'(<meta name="twitter:description" content=")[^"]*(")')
+OGI = re.compile(r'(<meta property="og:image" content=")[^"]*(")')
+TWI = re.compile(r'(<meta name="twitter:image" content=")[^"]*(")')
 CRUMBS = re.compile(r'(<nav class="crumbs"[^>]*>).*?(</nav>)', re.S)
 NOTICE = re.compile(r'<div class="notice">.*?</div></div>', re.S)
 
@@ -59,7 +61,7 @@ def head_and_tail(tpl):
     return tpl[:i], tpl[j:]
 
 
-def page(tpl_head, tpl_tail, url, title, desc, body, crumbs):
+def page(tpl_head, tpl_tail, url, title, desc, body, crumbs, img=None, alt=None, imgsrc=None):
     out = tpl_head
     full = title + ' | ملخّص'
     out = TITLE.sub(lambda m: m.group(1) + html.escape(full, quote=False) + m.group(3), out, count=1)
@@ -67,6 +69,17 @@ def page(tpl_head, tpl_tail, url, title, desc, body, crumbs):
         out = rx.sub(lambda m, v=val: m.group(1) + html.escape(v, quote=True) + m.group(2), out, count=1)
     for rx in (CANON, OGURL):
         out = rx.sub(lambda m: m.group(1) + url + m.group(2), out, count=1)
+    if img:
+        for rx in (OGI, TWI):
+            out = rx.sub(lambda m, v=img: m.group(1) + html.escape(v, quote=True) + m.group(2), out, count=1)
+        fig = ('<figure class="art-fig" style="margin:18px 0;text-align:center">'
+               '<img src="../%s" alt="%s" loading="lazy" width="1200" height="630" '
+               'style="max-width:100%%;height:auto"></figure>') % (
+            html.escape(imgsrc or '', quote=True), html.escape(alt or '', quote=True))
+        i = body.find('</h1>')
+        if i != -1:
+            j = i + len('</h1>')
+            body = body[:j] + '\n  ' + fig + body[j:]
     for rx in (OGT, TWT):
         out = rx.sub(lambda m: m.group(1) + html.escape(full, quote=True) + m.group(2), out, count=1)
     out = CRUMBS.sub(lambda m: m.group(1) + crumbs + m.group(2), out, count=1)
@@ -106,7 +119,9 @@ def main():
         if not a.dry_run:
             os.makedirs(out_dir, exist_ok=True)
             open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf-8', errors='surrogateescape').write(
-                page(head, tail, url, title, desc, body, crumbs))
+                page(head, tail, url, title, desc, body, crumbs,
+                     img=('%s/islamiyyat/%s' % (BASE, item['image'])) if item.get('image') else None,
+                     alt=item.get('alt'), imgsrc=item.get('image')))
         cards.append('<li><a href="%s/">%s</a><span class="lmeta">%s</span></li>' % (slug, html.escape(title), html.escape(desc)))
         built += 1
         print('BUILD /islamiyyat/%s/ (%d chars)' % (slug, len(re.sub(r'<[^>]+>', ' ', body))))

@@ -205,6 +205,17 @@ jobs:
         # @media print so the printed sheet stays clean.
         run: python3 .github/molakhas_print_breadcrumbs.py _site
 
+      - name: Islamiyyat figures
+        # A-01MAV3WBG, 2026-12-28 22:35: the section pages carry one shared assets/og.png, so every
+        # article previews the same image. Each article now names its own figure in the manifest and
+        # the generator writes both the in-article <figure> and the page's og:image from it. The
+        # figures live in the repo (content/islamiyyat/img/) and are copied into the built tree here,
+        # before the generator runs, so a fresh clone builds them the same way.
+        run: |
+          mkdir -p _site/islamiyyat/img
+          cp content/islamiyyat/img/*.png _site/islamiyyat/img/ 2>/dev/null || true
+          echo "figures: $(ls _site/islamiyyat/img | wc -l)"
+
       - name: Islamiyyat section
         # main, 2026-12-28 16:14: the site had 22 sections and none religious. The articles live in
         # content/islamiyyat/ (manifest + one small HTML file each) and are built here, before the
