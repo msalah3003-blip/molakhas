@@ -1,0 +1,112 @@
+{
+  "taharah": [
+    "wudu",
+    "salah",
+    "ruqyah"
+  ],
+  "siyam-rajab": [
+    "tawbah",
+    "istighfar",
+    "sadaqa"
+  ],
+  "hajj-arafah": [
+    "umrah",
+    "udhiya",
+    "sadaqa"
+  ],
+  "tawbah": [
+    "istighfar",
+    "dhikr",
+    "siyam-rajab"
+  ],
+  "istighfar": [
+    "tawbah",
+    "siyam-rajab",
+    "dhikr"
+  ],
+  "ruqyah": [
+    "dhikr",
+    "taharah",
+    "ayman"
+  ],
+  "udhiya": [
+    "hajj-arafah",
+    "sadaqa",
+    "zakat"
+  ],
+  "talaq": [
+    "nikah",
+    "walidayn",
+    "ayman"
+  ],
+  "salah": [
+    "wudu",
+    "jamaa",
+    "janaza"
+  ],
+  "wudu": [
+    "taharah",
+    "salah",
+    "jamaa"
+  ],
+  "umrah": [
+    "hajj-arafah",
+    "taharah",
+    "sadaqa"
+  ],
+  "zakat": [
+    "sadaqa",
+    "buyu",
+    "udhiya"
+  ],
+  "hijab": [
+    "nikah",
+    "salah",
+    "walidayn"
+  ],
+  "janaza": [
+    "taharah",
+    "salah",
+    "sadaqa"
+  ],
+  "nikah": [
+    "talaq",
+    "walidayn",
+    "hijab"
+  ],
+  "buyu": [
+    "zakat",
+    "sadaqa",
+    "ayman"
+  ],
+  "ayman": [
+    "buyu",
+    "tawbah",
+    "talaq"
+  ],
+  "jamaa": [
+    "salah",
+    "wudu",
+    "dhikr"
+  ],
+  "walidayn": [
+    "nikah",
+    "sadaqa",
+    "dhikr"
+  ],
+  "taam": [
+    "dhikr",
+    "walidayn",
+    "sadaqa"
+  ],
+  "dhikr": [
+    "ruqyah",
+    "istighfar",
+    "taam"
+  ],
+  "sadaqa": [
+    "zakat",
+    "udhiya",
+    "walidayn"
+  ]
+}
