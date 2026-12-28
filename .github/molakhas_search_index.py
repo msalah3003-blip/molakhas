@@ -76,17 +76,24 @@ def main(base='_site', extra_path=''):
         print('no assets/search-index.js - index untouched')
         return 0
     entries, head, tail = load_index(ip)
-    have = {e.get('u') for e in entries}
+
+    def norm_u(u):
+        u = str(u or '')
+        if u.endswith('/index.html'):
+            u = u[:-len('index.html')]
+        return u.rstrip('/')
+
+    have = {norm_u(e.get('u')) for e in entries}
     added = 0
     if extra_path and os.path.isfile(extra_path):
         extra = json.load(open(extra_path, encoding='utf-8'))
         for e in extra:
             u = str(e.get('u') or '')
-            if not u or u in have:
+            if not u or norm_u(u) in have:
                 continue
             entries.append({'t': e.get('t', ''), 's': e.get('s', ''), 'u': u,
                             'c': e.get('c', ''), 'k': e.get('k', '')})
-            have.add(u)
+            have.add(norm_u(u))
             added += 1
         print('injected %d of %d supplied entries' % (added, len(extra)))
         # a new article in a section the file covers is indexed on the build that publishes it:
@@ -100,7 +107,7 @@ def main(base='_site', extra_path=''):
                     continue
                 path = os.path.join(dirpath, fn)
                 rel = os.path.relpath(path, base).replace(os.sep, '/')
-                if rel in have or section_of(rel) not in sections:
+                if norm_u(rel) in have or section_of(rel) not in sections:
                     continue
                 title, desc = page_facts(path)
                 if not title:
@@ -109,7 +116,7 @@ def main(base='_site', extra_path=''):
                                 's': (title.split('\u2014')[-1].strip() if '\u2014' in title else title)[:120],
                                 'u': rel, 'c': section_of(rel),
                                 'k': ('%s %s' % (title, desc))[:300]})
-                have.add(rel)
+                have.add(norm_u(rel))
                 auto += 1
         if auto:
             print('new pages indexed from those sections: %d' % auto)
