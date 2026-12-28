@@ -22,6 +22,7 @@ import sys
 SRC = 'content/lessons'
 ARTICLE = re.compile(r'(<article class="item">)(.*?)(</article>)', re.S)
 TITLE = re.compile(r'(<title>)(.*?)(</title>)', re.S)
+LESSON_TITLE = re.compile(r'^\s*<!--\s*title:\s*(.+?)\s*-->\s*\n', re.S)
 
 
 def main():
@@ -45,6 +46,11 @@ def main():
                 skipped += 1
                 continue
             body = open(src, encoding='utf-8').read()
+            # an explicit lesson title beats the generated one: main's rule is that a chapter number
+            # we cannot verify against the official syllabus is not published (2026-12-28 16:03).
+            custom = LESSON_TITLE.match(body)
+            if custom:
+                body = body[custom.end():]
             page = open(target, encoding='utf-8', errors='surrogateescape').read()
             new, n = ARTICLE.subn(lambda m: m.group(1) + '\n' + body.rstrip() + '\n' + m.group(3), page, count=1)
             if not n:
@@ -54,7 +60,10 @@ def main():
             injected += 1
             print('INJECT %s (%d chars of text)' % (rel, len(re.sub(r'<[^>]+>', ' ', body))))
             # the page is a written lesson now, so the title stops calling itself an overview
-            new = TITLE.sub(lambda m: m.group(1) + re.sub(r'\s*[—–-]\s*نظرة عامة', '', m.group(2)) + m.group(3), new, count=1)
+            if custom:
+                new = TITLE.sub(lambda m: m.group(1) + custom.group(1) + ' | ملخّص' + m.group(3), new, count=1)
+            else:
+                new = TITLE.sub(lambda m: m.group(1) + re.sub(r'\s*[—–-]\s*نظرة عامة', '', m.group(2)) + m.group(3), new, count=1)
             if not a.dry_run:
                 open(target, 'w', encoding='utf-8', errors='surrogateescape').write(new)
     print('lessons injected: %d, skipped: %d' % (injected, skipped))
