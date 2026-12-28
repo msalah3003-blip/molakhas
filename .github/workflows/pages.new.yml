@@ -191,6 +191,12 @@ jobs:
         # @media print so the printed sheet stays clean.
         run: python3 .github/molakhas_print_breadcrumbs.py _site
 
+      - name: Islamiyyat section
+        # main, 2026-12-28 16:14: the site had 22 sections and none religious. The articles live in
+        # content/islamiyyat/ (manifest + one small HTML file each) and are built here, before the
+        # sitemap step, so /islamiyyat/ enters the map on the same run.
+        run: python3 .github/gen_islamiyyat.py _site
+
       - name: Sitemap — every page on disk
         # Order: main, 2026-12-26 11:00. The site's sitemap listed 3 URLs, and /all-pages.html is
         # built from it, so the full index listed three pages. Measured live: /molakhas/ 144 links,
