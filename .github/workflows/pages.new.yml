@@ -222,6 +222,13 @@ jobs:
         # sitemap step, so /islamiyyat/ enters the map on the same run.
         run: python3 .github/gen_islamiyyat.py _site
 
+      - name: Search index loaded and extended
+        # main, 2026-12-29 00:30: assets/search-index.js shipped 542 entries and no page loaded it,
+        # so every search on the site answered "no results". The tag goes in before app.js - app.js
+        # reads window.SEARCH_INDEX at parse time - and the section's entries are injected from the
+        # supplied file, plus any page of that section the file does not carry yet.
+        run: python3 .github/molakhas_search_index.py _site .github/islamiyyat-search-entries.json
+
       - name: Islamiyyat link on the home page
         # main, 2026-12-28 23:30: the section was reachable from one line at the bottom of the
         # all-sections list on /molakhas/, under twelve school-year rows. A section that only
