@@ -8,6 +8,7 @@ three pages too. This writes one flat urlset with every page on disk.
 Run from the repo root after the site is unzipped:  python3 .github/gen_sitemap.py _site
 """
 import os
+import posixpath
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -31,6 +32,47 @@ CHROME = re.compile(r'<(script|style|nav|footer|header)[^>]*>.*?</\1>', re.S | r
 TAGS = re.compile(r'<[^>]+>')
 ENT = re.compile(r'&[a-zA-Z#0-9]+;')
 THIN = 500
+SITE_ROOT = [None]
+
+HREF = re.compile(r'href=["\']([^"\'#?]+)', re.I)
+
+
+def _norm_rel(page_dir, h):
+    h = h.split('?')[0].split('#')[0]
+    if h.startswith(('mailto:', 'javascript:', 'tel:')):
+        return None
+    if h.startswith('//') or h.startswith('http://') or h.startswith('https://'):
+        i = h.find('/molakhas/')
+        if i < 0:
+            return None
+        h = h[i + len('/molakhas/'):]
+    elif h.startswith('/molakhas/'):
+        h = h[len('/molakhas/'):]
+    elif h.startswith('/'):
+        return None
+    return posixpath.normpath(posixpath.join(page_dir, h)).lstrip('./')
+
+
+def _lists_children(html, rel):
+    """2026-12-28 (main 15:48): a unit page that links to its own lessons, or to its sibling units,
+    is the curriculum map for that unit. It is not an empty stub however short its own text is, and
+    the 500-character rule must not take it out of the map. 435 pages were excluded this way."""
+    rel = rel.replace(os.sep, '/')
+    url_dir = posixpath.dirname(rel)
+    key = url_dir if rel.endswith('index.html') else rel
+    kids, sibs = set(), set()
+    for h in HREF.findall(html):
+        if h.endswith(('.css', '.js', '.svg', '.png', '.jpg', '.webp', '.xml', '.ico')):
+            continue
+        p = _norm_rel(url_dir, h)
+        if not p or p == key or not url_dir:
+            continue
+        if p.startswith(url_dir + '/'):
+            kids.add(p)
+        elif posixpath.dirname(p) == url_dir:
+            sibs.add(p)
+    deep = len([x for x in url_dir.split('/') if x]) >= 1
+    return len(kids) >= 1 or (deep and len(sibs) >= 2)
 
 
 def _text_len(path):
@@ -45,9 +87,19 @@ def _text_len(path):
 
 
 def _thin(path):
-    """True when the page's own text is under THIN characters: it is not a page yet."""
+    """True when the page's own text is under THIN characters: it is not a page yet.
+
+    A page that lists its sub-lessons or its sibling units is a listing page, never thin.
+    """
     n = _text_len(path)
-    return n is not None and n < THIN
+    if n is None or n >= THIN:
+        return False
+    try:
+        html = open(path, encoding='utf-8', errors='ignore').read()
+    except OSError:
+        return True
+    rel = os.path.relpath(path, SITE_ROOT[0]).replace(os.sep, '/')
+    return not _lists_children(html, rel)
 
 
 def _noindex(path):
@@ -61,6 +113,7 @@ def _noindex(path):
 
 def main():
     base = sys.argv[1] if len(sys.argv) > 1 else "_site"
+    SITE_ROOT[0] = base
     if not os.path.isdir(base):
         print("no %s directory" % base)
         return 2

@@ -14,6 +14,7 @@ Usage: python3 .github/thin_noindex.py --site _site [--limit 500] [--dry-run]
 """
 import argparse
 import os
+import posixpath
 import re
 import sys
 
@@ -47,6 +48,47 @@ def is_sentence_title(html):
     return False
 
 
+
+HREF = re.compile(r'href=["\']([^"\'#?]+)', re.I)
+
+
+def _norm_rel(url_dir, h):
+    h = h.split('?')[0].split('#')[0]
+    if h.startswith(('mailto:', 'javascript:', 'tel:')):
+        return None
+    if h.startswith('//') or h.startswith('http://') or h.startswith('https://'):
+        i = h.find('/molakhas/')
+        if i < 0:
+            return None
+        h = h[i + len('/molakhas/'):]
+    elif h.startswith('/molakhas/'):
+        h = h[len('/molakhas/'):]
+    elif h.startswith('/'):
+        return None
+    return posixpath.normpath(posixpath.join(url_dir, h)).lstrip('./')
+
+
+def lists_children(html, rel):
+    """A unit page that links to its own lessons, or to its sibling units, is the curriculum map
+    for that unit - never thin, however short its text. Same rule as gen_sitemap.py, so the map and
+    the robots tag can never disagree (main, 2026-12-28 15:48)."""
+    rel = rel.replace(os.sep, '/')
+    url_dir = posixpath.dirname(rel)
+    key = url_dir if rel.endswith('index.html') else rel
+    kids, sibs = set(), set()
+    for h in HREF.findall(html):
+        if h.endswith(('.css', '.js', '.svg', '.png', '.jpg', '.webp', '.xml', '.ico')):
+            continue
+        q = _norm_rel(url_dir, h)
+        if not q or q == key or not url_dir:
+            continue
+        if q.startswith(url_dir + '/'):
+            kids.add(q)
+        elif posixpath.dirname(q) == url_dir:
+            sibs.add(q)
+    deep = len([x for x in url_dir.split('/') if x]) >= 1
+    return len(kids) >= 1 or (deep and len(sibs) >= 2)
+
 def text_len(html):
     s = CHROME.sub(' ', html)
     s = TAGS.sub(' ', s)
@@ -60,7 +102,8 @@ def main():
     ap.add_argument('--limit', type=int, default=500)
     ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args()
-    scanned = thin = marked = already = nohead = sent = 0
+    scanned = thin = marked = already = nohead = sent = listing = 0
+    hidden = []
     for root, _d, files in os.walk(a.site):
         for name in files:
             if not name.endswith(('.html', '.htm')):
@@ -77,6 +120,9 @@ def main():
             if is_sentence_title(s):
                 sent += 1
                 continue
+            if lists_children(s, os.path.relpath(p, a.site)):
+                listing += 1
+                continue
             thin += 1
             if 'noindex' in s:
                 already += 1
@@ -89,12 +135,19 @@ def main():
             if not a.dry_run:
                 open(p, 'w', encoding='utf-8', errors='surrogateescape').write(new)
             marked += 1
+            hidden.append(os.path.relpath(p, a.site))
+    # 2026-12-28 (main 15:47): log every url, not just the count. The list is the only way back:
+    # it doubles as a content plan for the pages that get hidden, so it must be recoverable from the
+    # run log alone.
+    for rel in sorted(hidden):
+        print('NOINDEX %s' % rel)
     print('pages scanned   : %d' % scanned)
     print('thin (<%d chars): %d' % (a.limit, thin))
     print('noindex added   : %d' % marked)
     print('already noindex : %d' % already)
     print('no </head>      : %d' % nohead)
     print('sentence titles kept: %d' % sent)
+    print('listing pages kept (unit pages that list their lessons): %d' % listing)
 
 
 if __name__ == '__main__':
