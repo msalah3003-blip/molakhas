@@ -23,6 +23,14 @@ jobs:
           echo "files: $(find _site -type f | wc -l)"
           ls _site | head
 
+      # 2026-12-28 (main via agent-01MAVAQEGFY027E91946DHW2GY): every one of the 104 exam pages opens
+      # with "20 سؤالًا اختيار من متعدد" while the real counts are 4, 8, 12, 16 and 20 - 1,664
+      # questions across the pages, not 2,080, and 70 pages state a number they do not ship. The pages
+      # live in the zip, so the count is corrected here on the unzipped tree, before anything else
+      # touches the text. It counts class="q" each build, so a regenerated page cannot drift back.
+      - name: Exam question count
+        run: python3 .github/fix_exam_count.py _site
+
       # main 26 Dec 14:44: Adsterra came off every site after the 25 Dec scareware overlay
       # (a "System Warning Detected" prompt asking to install an app). The published tree is the
       # zip, so the units are removed here at build time; Monetag stays.
