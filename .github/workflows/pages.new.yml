@@ -31,6 +31,12 @@ jobs:
       - name: Exam question count
         run: python3 .github/fix_exam_count.py _site
 
+      # 2026-12-28 (main via agent-01MAVAQEGFY027E91946DHW2GY): 104 exam pages get their own
+      # description from content/descriptions.json. It runs after the count pass on purpose: the
+      # description states the number of questions, so the page must already carry the real count.
+      - name: Exam page descriptions
+        run: python3 .github/apply_descriptions.py _site
+
       # main 26 Dec 14:44: Adsterra came off every site after the 25 Dec scareware overlay
       # (a "System Warning Detected" prompt asking to install an app). The published tree is the
       # zip, so the units are removed here at build time; Monetag stays.
