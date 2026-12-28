@@ -399,6 +399,13 @@ jobs:
         # reachable; it leaves the index with noindex,follow and returns when it grows.
         run: python3 .github/thin_noindex.py --site _site
 
+      - name: Move the build notice above the footer
+        # main, 2026-12-28 15:55: the notice is honest and the student needs it, but as the first
+        # line of 1895 pages it was the same 60 characters everywhere, so every page opened with
+        # the repeated sentence instead of its own unit name. Same words, moved to the end of the
+        # page, after the lesson list and before the footer.
+        run: python3 .github/banner_move.py _site
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
