@@ -9,7 +9,7 @@ import os, re, sys, json
 
 GREEK = 'ΔαβθπλμΩωρΣσφγδεζηικνξτυχψ'
 SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹'
-MATHY = set('=−×÷·*^<>%') | set(GREEK) | set(SUP)
+MATHY = set('=+−×÷·*^<>%') | set(GREEK) | set(SUP)
 
 RUN = re.compile(
     r'[A-Za-z0-9' + re.escape(GREEK) + SUP + r' =+\-−×÷·*/^()\[\]<>%.,\'′°]{2,}'
