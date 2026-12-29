@@ -63,18 +63,18 @@
     <ul><li>فهم المشتقة كحد لمعدل التغير.</li><li>تطبيق قاعدة القوة والجمع والضرب والقسمة.</li><li>استخدام قاعدة السلسلة للدوال المركبة.</li></ul>
     <h2 id="explain"><span class="d5-motif" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" pathLength="1"><path d="M5 3.5h9.5L19 8v12.5H5z"/><path d="M14.2 3.6V8H19"/><path d="M8 12h8M8 15.4h8M8 8.6h2.6"/></svg></span><span class="d4-n" aria-hidden="true">02</span>الشرح</h2>
     <div class="prose"><p>المشتقة عند نقطة هي ميل المماس للمنحنى عندها، وهي أيضًا معدل التغير اللحظي. تُعرَّف كحد لمعدل التغير المتوسط عندما يقترب الفرق في <bdi>x</bdi> من الصفر.</p>
-<div class="formula"><div class="fr"><span class="ff" dir="ltr">f'(x) = lim [f(x + h) - f(x)] / h   ,  h →</span><span class="fa" dir="rtl">0</span></div></div>
+<div class="formula"><div class="fr"><span class="ff" dir="ltr"><bdi dir="ltr">f'(x) = lim [f(x + h) - f(x)] / h   ,  h</bdi> →</span><span class="fa" dir="rtl">0</span></div></div>
 <p>هذا التعريف مهم لفهم الفكرة، لكن الحساب اليومي يعتمد على قواعد مستخرجة منه. حفظها واستخدامها بثقة يوفر وقتًا كبيرًا.</p>
 <h3>قاعدة القوة والثوابت</h3>
-<div class="formula"><div class="fr"><span class="ff" dir="ltr">d/dx (x^n) = n x^(n-1</span><span class="fa" dir="rtl">)</span></div><div class="fr"><span class="ff" dir="ltr">d/dx (c) =</span><span class="fa" dir="rtl">0</span></div><div class="fr"><span class="ff" dir="ltr">d/dx (c f) = c f</span><span class="fa" dir="rtl">'</span></div></div>
+<div class="formula"><div class="fr"><span class="ff" dir="ltr"><bdi dir="ltr">d/dx (x^n) = n x^(n-1</bdi></span><span class="fa" dir="rtl">)</span></div><div class="fr"><span class="ff" dir="ltr"><bdi dir="ltr">d/dx (c) =</bdi></span><span class="fa" dir="rtl">0</span></div><div class="fr"><span class="ff" dir="ltr"><bdi dir="ltr">d/dx (c f) = c f</bdi></span><span class="fa" dir="rtl">'</span></div></div>
 <p>قاعدة القوة تعمل مع أي أس حقيقي، وليس الصحيح فقط: <bdi>x^(1/2)</bdi> مشتقته <bdi>(1/2)x^(-1/2)</bdi>. مشتقة الثابت صفر لأن المنحنى أفقي.</p>
 <h3>الجمع والضرب والقسمة</h3>
-<div class="formula"><div class="fr"><span class="ff" dir="ltr">(f + g)' = f' + g</span><span class="fa" dir="rtl">'</span></div><div class="fr"><span class="ff" dir="ltr">(f g)' = f' g + f g</span><span class="fa" dir="rtl">'</span></div><div class="fr"><span class="ff" dir="ltr">(f / g)' = (f' g - f g') / g</span><span class="fa" dir="rtl">²</span></div></div>
+<div class="formula"><div class="fr"><span class="ff" dir="ltr"><bdi dir="ltr">(f + g)' = f' + g</bdi></span><span class="fa" dir="rtl">'</span></div><div class="fr"><span class="ff" dir="ltr"><bdi dir="ltr">(f g)' = f' g + f g</bdi></span><span class="fa" dir="rtl">'</span></div><div class="fr"><span class="ff" dir="ltr"><bdi dir="ltr">(f / g)' = (f' g - f g') / g</bdi></span><span class="fa" dir="rtl">²</span></div></div>
 <p>قاعدة الضرب ليست ضرب المشتقتين. هذه أشهر غلطة. وقاعدة القسمة بترتيبها المحدد: مشتقة البسط في المقام ناقص البسط في مشتقة المقام، الكل على مربع المقام.</p>
 <div class="note"><b>مثال محلول</b>اشتق <bdi>f(x) = x²(x + 1)</bdi>.<br>بقاعدة الضرب: <bdi>2x(x + 1) + x²(1) = 2x² + 2x + x² = 3x² + 2x</bdi>.<br>أو نفك أولًا: <bdi>x³ + x²</bdi> ومشتقتها <bdi>3x² + 2x</bdi>. النتيجتان متساويتان، واختيار الطريق الأسهل مهارة في حد ذاتها.</div>
 <h3>قاعدة السلسلة</h3>
 <p>عندما تكون الدالة داخل دالة أخرى، نشتق الخارج ونضرب في مشتقة الداخل. هذه القاعدة هي الأكثر استخدامًا في المسائل المركبة.</p>
-<div class="formula"><div class="fr"><span class="ff" dir="ltr">d/dx f(g(x)) = f'(g(x)) · g'(x</span><span class="fa" dir="rtl">)</span></div></div>
+<div class="formula"><div class="fr"><span class="ff" dir="ltr"><bdi dir="ltr">d/dx f(g(x)) = f'(g(x)) · g'(x</bdi></span><span class="fa" dir="rtl">)</span></div></div>
 <p>مثال: مشتقة <bdi>(3x + 1)^5</bdi> هي <bdi>5(3x + 1)^4 × 3 = 15(3x + 1)^4</bdi>. الدالة الخارجية هي القوة الخامسة والداخلية هي <bdi>3x + 1</bdi>.</p>
 
 
@@ -120,7 +120,7 @@
     <h2 id="review"><span class="d5-motif" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" pathLength="1"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.4 3.6v4.2h-4.2"/><path d="M12 8v4.4l3 1.8"/></svg></span><span class="d4-n" aria-hidden="true">06</span>مذكرة المراجعة</h2>
     <div class="prose"><ul><li>قاعدة القوة: اضرب في الأس ثم أنقص الأس واحدًا.</li><li>لا تضرب المشتقتين في الضرب — استخدم القاعدة.</li><li>في القسمة، ترتيب الطرح مهم: مشتقة البسط أولًا.</li><li>قاعدة السلسلة: لا تنسَ ضرب مشتقة الداخل.</li><li>قبل الاشتقاق، انظر إن كان الفك أسهل من القواعد.</li></ul></div>
     <h2 id="night"><span class="d5-motif" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" pathLength="1"><path d="M20.2 14.6A8.6 8.6 0 1 1 9.4 3.8a6.9 6.9 0 0 0 10.8 10.8z"/><path d="M17.6 4.2l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z" fill="currentColor" stroke="none"/></svg></span><span class="d4-n" aria-hidden="true">07</span>مذكرة ليلة الامتحان</h2>
-    <div class="note"><b>آخر ساعة قبل الامتحان</b><ul><li><bdi>(x^n)' = n x^(n-1)</bdi></li><li>مشتقة الثابت = 0</li><li><bdi>(fg)' = f'g + fg'</bdi></li><li><bdi>(f/g)' = (f'g - fg')/g²</bdi></li><li>السلسلة: اشتق الخارج × مشتقة الداخل.</li></ul></div>
+    <div class="note"><b>آخر ساعة قبل الامتحان</b><ul><li><bdi>(x^n)' = n x^(n-1)</bdi></li><li>مشتقة الثابت <bdi dir="ltr">= 0</bdi></li><li><bdi>(fg)' = f'g + fg'</bdi></li><li><bdi>(f/g)' = (f'g - fg')/g²</bdi></li><li>السلسلة: اشتق الخارج × مشتقة الداخل.</li></ul></div>
     <div class="pdf-row">
     <a class="pdf-link" href="../../../../assets/pdf/math-pure-derivative-rules.pdf" download>تحميل مذكرة المراجعة وليلة الامتحان (PDF)</a><a class="pdf-link" href="/molakhas/print/math-pure-derivative-rules.html">نسخة للطباعة في المتصفح</a>
   </div>

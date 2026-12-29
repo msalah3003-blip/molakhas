@@ -63,19 +63,19 @@
     <ul><li>حفظ مشتقات الجيب وجيب التمام والظل.</li><li>تطبيق قاعدة السلسلة على الدوال المثلثية.</li><li>اشتقاق دوال تحتوي جمعًا أو ضربًا لمثلثيات.</li></ul>
     <h2 id="explain">
 <p>نبدأ من نهايتين أساسيتين ثم نستخرج المشتقات. المهم أن الزاوية تُقاس بالراديان، وإلا ظهرت ثوابت تحويل. الراديان ليس اختيارًا، بل هو الوحدة التي تصح بها النهايات التي بُني عليها الاشتقاق.</p>
-<p>d/dx (sin x) = cos x، و d/dx (cos x) = -sin x، و d/dx (tan x) = sec² x</p>
-<p>لاحظ الإشارة السالبة في مشتقة جيب التمام. نسيانها هو الخطأ الأول في هذا الدرس. ولاحظ أن مشتقة الظل هي sec² x وليس sec x.</p>
+<p><bdi dir="ltr">d/dx (sin x) = cos x</bdi>، و <bdi dir="ltr">d/dx (cos x) = -sin x</bdi>، و <bdi dir="ltr">d/dx (tan x) = sec² x</bdi></p>
+<p>لاحظ الإشارة السالبة في مشتقة جيب التمام. نسيانها هو الخطأ الأول في هذا الدرس. ولاحظ أن مشتقة الظل هي <bdi dir="ltr">sec² x</bdi> وليس sec x.</p>
 <p><b>قاعدة السلسلة مع المثلثيات.</b> لو كانت الزاوية دالة في x وليست x نفسها، نضرب في مشتقة الزاوية. هذه هي القاعدة التي تحل معظم أسئلة الامتحان.</p>
-<p>d/dx sin(u) = cos(u) · u′، و d/dx cos(u) = -sin(u) · u′، و d/dx tan(u) = sec²(u) · u′</p>
-<p><b>مثال محلول.</b> اشتق y = sin(3x²). الدالة الخارجية جيب والداخلية 3x² ومشتقتها 6x. إذن y′ = cos(3x²) × 6x = 6x cos(3x²).</p>
-<p><b>أمثلة متدرجة.</b> sin(2x) تصبح 2cos(2x). cos(x³) تصبح -3x² sin(x³). tan(5x) تصبح 5 sec²(5x). sin²x تعني (sin x)² فتصبح 2 sin x cos x.</p>
-<p>الحالة الأخيرة تستحق وقفة: sin²x ليست sin(x²). الأولى قوة على قيمة الجيب، والثانية الجيب لزاوية مربعة. الفرق بينهما يغيّر المشتقة تمامًا.</p>
-<p><b>مثال متقدم.</b> اشتق y = x² sin(3x). هنا نجمع قاعدة الضرب مع قاعدة السلسلة: y′ = 2x sin(3x) + x² · 3cos(3x). لاحظ أن الحد الثاني احتاج المشتقة الداخلية 3، ونسيانها هو أشهر خطأ في هذا النوع.</p>
-<p><b>خطأ شائع.</b> نسيان u′ كليًا، أو نسيان الإشارة السالبة في مشتقة جيب التمام، أو التفريق بين sin²x وsin(x²). وخطأ رابع يظهر في الامتحان: اشتقاق tan(u) إلى sec(u) بدل sec²(u). راجع القائمة قبل التسليم.</p>
+<p><bdi dir="ltr">d/dx sin(u) = cos(u) · u′</bdi>، و <bdi dir="ltr">d/dx cos(u) = -sin(u) · u′</bdi>، و <bdi dir="ltr">d/dx tan(u) = sec²(u) · u′</bdi></p>
+<p><b>مثال محلول.</b> اشتق <bdi dir="ltr">y = sin(3x²)</bdi>. الدالة الخارجية جيب والداخلية <bdi dir="ltr">3x²</bdi> ومشتقتها 6x. إذن <bdi dir="ltr">y′ = cos(3x²) × 6x = 6x cos(3x²)</bdi>.</p>
+<p><b>أمثلة متدرجة.</b> sin(2x) تصبح <bdi dir="ltr">2cos(2x). cos(x³)</bdi> تصبح <bdi dir="ltr">-3x² sin(x³). tan(5x)</bdi> تصبح <bdi dir="ltr">5 sec²(5x). sin²x</bdi> تعني <bdi dir="ltr">(sin x)²</bdi> فتصبح 2 sin x cos x.</p>
+<p>الحالة الأخيرة تستحق وقفة: <bdi dir="ltr">sin²x</bdi> ليست <bdi dir="ltr">sin(x²)</bdi>. الأولى قوة على قيمة الجيب، والثانية الجيب لزاوية مربعة. الفرق بينهما يغيّر المشتقة تمامًا.</p>
+<p><b>مثال متقدم.</b> اشتق <bdi dir="ltr">y = x² sin(3x)</bdi>. هنا نجمع قاعدة الضرب مع قاعدة السلسلة: <bdi dir="ltr">y′ = 2x sin(3x) + x² · 3cos(3x)</bdi>. لاحظ أن الحد الثاني احتاج المشتقة الداخلية 3، ونسيانها هو أشهر خطأ في هذا النوع.</p>
+<p><b>خطأ شائع.</b> نسيان u′ كليًا، أو نسيان الإشارة السالبة في مشتقة جيب التمام، أو التفريق بين <bdi dir="ltr">sin²x</bdi> و<bdi dir="ltr">sin(x²)</bdi>. وخطأ رابع يظهر في الامتحان: اشتقاق tan(u) إلى sec(u) بدل <bdi dir="ltr">sec²(u)</bdi>. راجع القائمة قبل التسليم.</p>
 <p>اربط الدرس بما قبله: مشتقة الجيب وجيب التمام هي أول تطبيق لقواعد الاشتقاق على دوال دورية، وهي التي تُبنى عليها مشتقات الدوال العكسية والمسائل التي فيها معدلات زمنية دورية.</p>
-<p><b>من أين جاءت المشتقة.</b> مشتقة الجيب مبنية على نهاية واحدة: عندما يقترب h من الصفر فإن sin h ÷ h يقترب من 1، و(cos h - 1) ÷ h يقترب من صفر. هاتان النهايتان هما سبب ظهور cos في المشتقة، وسبب الإشارة السالبة في مشتقة الجيب التمام. من يفهم النهايتين لا يحتاج حفظ الجدول، ومن يحفظ فقط ينسى الإشارة في الامتحان.</p>
+<p><b>من أين جاءت المشتقة.</b> مشتقة الجيب مبنية على نهاية واحدة: عندما يقترب h من الصفر فإن <bdi dir="ltr">sin h ÷ h</bdi> يقترب من 1، و<bdi dir="ltr">(cos h - 1) ÷ h</bdi> يقترب من صفر. هاتان النهايتان هما سبب ظهور cos في المشتقة، وسبب الإشارة السالبة في مشتقة الجيب التمام. من يفهم النهايتين لا يحتاج حفظ الجدول، ومن يحفظ فقط ينسى الإشارة في الامتحان.</p>
 <p><b>لماذا تهم في الفيزياء.</b> الحركة التوافقية البسيطة معادلتها جيبية، وسرعتها مشتقتها الأولى، وتسارعها مشتقتها الثانية. لهذا يظهر في الفيزياء أن التسارع يساوي سالب مربع التردد الزاوي في الإزاحة: اشتق sin مرتين فتعود إلى sin بإشارة سالبة. نفس القاعدة هنا هي تفسير الحركة هناك.</p>
-<p><b>مثال محلول أخير.</b> اشتق y = cos²(2x). نعتبرها (cos 2x)²، فالمشتقة 2 cos(2x) × (-sin 2x) × 2 = -4 sin(2x) cos(2x)، وهي تساوي -2 sin(4x) بمتطابقة ضعف الزاوية. لاحظ أن الحل مرّ بثلاث قواعد في سطر: القوة، ثم السلسلة، ثم التبسيط.</p>
+<p><b>مثال محلول أخير.</b> اشتق <bdi dir="ltr">y = cos²(2x)</bdi>. نعتبرها <bdi dir="ltr">(cos 2x)²</bdi>، فالمشتقة <bdi dir="ltr">2 cos(2x) × (-sin 2x) × 2 = -4 sin(2x) cos(2x)</bdi>، وهي تساوي -2 sin(4x) بمتطابقة ضعف الزاوية. لاحظ أن الحل مرّ بثلاث قواعد في سطر: القوة، ثم السلسلة، ثم التبسيط.</p>
 
 <h2 id="summary"><span class="d5-motif" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" pathLength="1"><circle cx="8.2" cy="8.2" r="4.6"/><path d="M11.6 11.6 20 20"/><path d="M17.4 17.4l-2 2 2.2 2.2 2-2z"/></svg></span><span class="d4-n" aria-hidden="true">03</span>ملخص الدرس</h2>
     <div class="note"><b>الخلاصة في نقاط</b><ul><li><bdi>(sin x)' = cos x</bdi>.</li><li><bdi>(cos x)' = -sin x</bdi> — لا تنسَ الإشارة.</li><li><bdi>(tan x)' = sec² x</bdi>.</li><li>مع زاوية دالة: اضرب في مشتقة الزاوية.</li><li><bdi>sin²x</bdi> تختلف عن <bdi>sin(x²)</bdi>.</li><li>الراديان هو وحدة الزاوية في الاشتقاق.</li></ul></div>
@@ -118,7 +118,7 @@
 </div>
 <script type="application/json" id="quiz-data">[{"answer":1},{"answer":1},{"answer":1},{"answer":1},{"answer":1}]</script>
     <h2 id="review"><span class="d5-motif" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" pathLength="1"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.4 3.6v4.2h-4.2"/><path d="M12 8v4.4l3 1.8"/></svg></span><span class="d4-n" aria-hidden="true">06</span>مذكرة المراجعة</h2>
-    <div class="prose"><ul><li>احفظ الثلاثة مع إشاراتها: sin ← cos، cos ← -sin، tan ← sec².</li><li>دائمًا اضرب في مشتقة الزاوية إن لم تكن <bdi>x</bdi>.</li><li>فرّق بين <bdi>sin²x</bdi> و <bdi>sin(x²)</bdi>.</li><li>لو الدالة حاصل ضرب مثلثي وجبري، استخدم قاعدة الضرب.</li></ul></div>
+    <div class="prose"><ul><li>احفظ الثلاثة مع إشاراتها: sin ← cos، cos ← -sin، tan ← <bdi dir="ltr">sec²</bdi>.</li><li>دائمًا اضرب في مشتقة الزاوية إن لم تكن <bdi>x</bdi>.</li><li>فرّق بين <bdi>sin²x</bdi> و <bdi>sin(x²)</bdi>.</li><li>لو الدالة حاصل ضرب مثلثي وجبري، استخدم قاعدة الضرب.</li></ul></div>
     <h2 id="night"><span class="d5-motif" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" pathLength="1"><path d="M20.2 14.6A8.6 8.6 0 1 1 9.4 3.8a6.9 6.9 0 0 0 10.8 10.8z"/><path d="M17.6 4.2l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z" fill="currentColor" stroke="none"/></svg></span><span class="d4-n" aria-hidden="true">07</span>مذكرة ليلة الامتحان</h2>
     <div class="note"><b>آخر ساعة قبل الامتحان</b><ul><li><bdi>sin → cos</bdi></li><li><bdi>cos → -sin</bdi> (الإشارة!)</li><li><bdi>tan → sec²</bdi></li><li>السلسلة: × مشتقة الزاوية.</li><li><bdi>sin²x</bdi> ← <bdi>2 sin x cos x</bdi>.</li></ul></div>
     <div class="pdf-row">

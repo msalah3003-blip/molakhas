@@ -59,14 +59,14 @@
       </ol>
     </div>
     <h2 id="goals">أهداف الدرس</h2>
-    <ul><li>حساب محدد مصفوفة 2×2 و3×3.</li><li>استخدام خصائص المحددات في التبسيط.</li><li>الربط بين المحدد الصفري وعدم وجود حل وحيد.</li></ul>
+    <ul><li>حساب محدد مصفوفة <bdi dir="ltr">2×2</bdi> و<bdi dir="ltr">3×3</bdi>.</li><li>استخدام خصائص المحددات في التبسيط.</li><li>الربط بين المحدد الصفري وعدم وجود حل وحيد.</li></ul>
     <h2 id="explain">الشرح</h2>
     <div class="prose"><p>المحدد يُعرَّف للمصفوفات المربعة فقط. للمصفوفة <bdi>2 × 2</bdi> الحساب مباشر: حاصل ضرب القطر الرئيسي ناقص حاصل ضرب القطر الآخر.</p>
-<div class="formula"><div class="fr"><span class="ff" dir="ltr">| a  b</span><span class="fa" dir="rtl">|</span></div><div class="fr"><span class="ff" dir="ltr">| c  d |  = ad - b</span><span class="fa" dir="rtl">c</span></div></div>
+<div class="formula"><div class="fr"><span class="ff" dir="ltr">| a  b</span><span class="fa" dir="rtl">|</span></div><div class="fr"><span class="ff" dir="ltr">| c  d |  <bdi dir="ltr">= ad - b</bdi></span><span class="fa" dir="rtl">c</span></div></div>
 <p>مثال: محدد <bdi>[[3, 2], [1, 4]]</bdi> يساوي <bdi>3×4 - 2×1 = 10</bdi>.</p>
-<h3>محدد 3×3 بالفك على الصف الأول</h3>
+<h3>محدد <bdi dir="ltr">3×3</bdi> بالفك على الصف الأول</h3>
 <p>نأخذ عناصر الصف الأول واحدًا واحدًا، ولكل عنصر نحذف صفه وعموده فنحصل على محدد <bdi>2 × 2</bdi> نسميه المحدد المرافق. الإشارات تتناوب: موجب، سالب، موجب.</p>
-<div class="formula"><div class="fr"><span class="ff" dir="ltr">| a b c</span><span class="fa" dir="rtl">|</span></div><div class="fr"><span class="ff" dir="ltr">| d e f | = a(ei - fh) - b(di - fg) + c(dh - eg</span><span class="fa" dir="rtl">)</span></div><div class="fr"><span class="ff" dir="ltr">| g h i</span><span class="fa" dir="rtl">|</span></div></div>
+<div class="formula"><div class="fr"><span class="ff" dir="ltr">| a b c</span><span class="fa" dir="rtl">|</span></div><div class="fr"><span class="ff" dir="ltr">| d e f | <bdi dir="ltr">= a(ei - fh) - b(di - fg) + c(dh - eg</bdi></span><span class="fa" dir="rtl">)</span></div><div class="fr"><span class="ff" dir="ltr">| g h i</span><span class="fa" dir="rtl">|</span></div></div>
 <div class="note"><b>مثال محلول</b>احسب محدد <bdi>[[2,1,3],[0,4,-1],[5,2,1]]</bdi>.<br>الفك على الصف الأول: <bdi>2(4×1 - (-1)×2) - 1(0×1 - (-1)×5) + 3(0×2 - 4×5)</bdi><br>= <bdi>2(4+2) - 1(0+5) + 3(0-20)</bdi> = <bdi>12 - 5 - 60 = -53</bdi>.</div>
 <h3>خصائص تختصر الحساب</h3>
 <ul><li>إذا تبادل صفان (أو عمودان) تغيّرت إشارة المحدد.</li><li>إذا تساوى صفان أو كان أحدهما مضاعفًا للآخر، فالمحدد صفر.</li><li>إذا ضُرب صف كامل في عدد <bdi>k</bdi>، ضُرب المحدد في <bdi>k</bdi>.</li><li>إضافة مضاعف صف إلى صف آخر لا تغيّر قيمة المحدد. هذه أهم خاصية في التبسيط.</li><li>محدد المصفوفة الوحدة يساوي 1، ومحدد المصفوفة الصفرية يساوي صفرًا.</li><li>محدد المنقولة يساوي محدد المصفوفة الأصلية.</li></ul>

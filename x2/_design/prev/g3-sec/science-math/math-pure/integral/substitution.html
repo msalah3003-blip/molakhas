@@ -63,13 +63,13 @@
     <h2 id="explain">الشرح</h2>
     <div class="prose"><p>قاعدة السلسلة في الاشتقاق تخلّف أثرًا في التكامل: التعبير المركّب يحتاج عكس تلك القاعدة. التعويض هو الأداة التي تفعل ذلك.</p>
 <p>الفكرة: نضع <bdi>u</bdi> مساويًا للجزء الداخلي، ثم نحسب <bdi>du</bdi>. لو ظهر <bdi>du</bdi> في التكامل (أو مضاعف له) فالتعويض مناسب.</p>
-<div class="formula"><div class="fr"><span class="ff" dir="ltr">u = g(x)   ,   du = g'(x) d</span><span class="fa" dir="rtl">x</span></div></div>
+<div class="formula"><div class="fr"><span class="ff" dir="ltr"><bdi dir="ltr">u = g(x)   ,   du = g'(x) d</bdi></span><span class="fa" dir="rtl">x</span></div></div>
 <div class="note"><b>مثال محلول</b>احسب <bdi>∫ 2x (x² + 1)³ dx</bdi>.<br>نضع <bdi>u = x² + 1</bdi>، إذن <bdi>du = 2x dx</bdi> وهو موجود بالفعل في التكامل.<br>يصبح التكامل <bdi>∫ u³ du = u⁴/4 + C</bdi>.<br>نعود للمتغير الأصلي: <bdi>(x² + 1)⁴ / 4 + C</bdi>.</div>
 <h3>كيف تختار التعويض</h3>
 <ul><li>لو كان داخل قوس مرفوع لقوة، فجرّب الجزء الداخلي.</li><li>لو كان هناك جذر، فجرّب ما تحت الجذر.</li><li>لو كان هناك أس في <bdi>e</bdi>، فجرّب الأس.</li><li>لو كان هناك لوغاريتم، فجرّب ما داخل اللوغاريتم.</li><li>الشرط الحقيقي: أن تجد مشتقة الجزء الداخلي (أو مضاعفها) في باقي التكامل.</li></ul>
 <h3>التعويض في التكامل المحدود</h3>
 <p>لو كان التكامل محددًا بحدود، فيمكنك إما إعادة المتغير الأصلي قبل التعويض بالحدود، أو تغيير الحدود نفسها إلى قيم <bdi>u</bdi>. الطريقة الثانية أسرع، لكن يجب ألا تنسى تغيير الحدين معًا.</p>
-<div class="formula"><div class="fr"><span class="ff" dir="ltr">x = a  →  u = g(a</span><span class="fa" dir="rtl">)</span></div><div class="fr"><span class="ff" dir="ltr">x = b  →  u = g(b</span><span class="fa" dir="rtl">)</span></div></div>
+<div class="formula"><div class="fr"><span class="ff" dir="ltr"><bdi dir="ltr">x = a</bdi>  →  <bdi dir="ltr">u = g(a</bdi></span><span class="fa" dir="rtl">)</span></div><div class="fr"><span class="ff" dir="ltr"><bdi dir="ltr">x = b</bdi>  →  <bdi dir="ltr">u = g(b</bdi></span><span class="fa" dir="rtl">)</span></div></div>
 <div class="note"><b>خطأ متكرر</b>تغيير الحدود إلى قيم <bdi>u</bdi> ثم التعويض بقيم <bdi>x</bdi> الأصلية. اختر طريقة واحدة والتزم بها من أول السطر إلى آخره.</div></div>
     <h2 id="summary">ملخص الدرس</h2>
     <div class="note"><b>الخلاصة في نقاط</b><ul><li>التعويض يعكس قاعدة السلسلة.</li><li><bdi>u</bdi> هو الجزء الداخلي، و <bdi>du</bdi> مشتقته.</li><li>يجب أن تظهر <bdi>du</bdi> في التكامل.</li><li>بعد التكامل ارجع للمتغير الأصلي.</li><li>في التكامل المحدود غيّر الحدود أو ارجع للمتغير قبل التعويض.</li></ul></div>

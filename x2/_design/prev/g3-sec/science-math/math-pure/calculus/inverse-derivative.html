@@ -62,18 +62,18 @@
     <ul><li>إيجاد مشتقة الدالة العكسية من مشتقة الأصلية.</li><li>فهم العلاقة <bdi>dx/dy = 1/(dy/dx)</bdi>.</li><li>تطبيق القاعدة على الدوال العكسية المثلثية.</li></ul>
     <h2 id="explain">الشرح</h2>
     <div class="prose"><p>لو كانت <bdi>y = f(x)</bdi> دالة عكسية، فإن معكوسها <bdi>x = f⁻¹(y)</bdi>. العلاقة الأساسية أن معدل التغير في اتجاه يساوي مقلوب معدل التغير في الاتجاه الآخر.</p>
-<div class="formula"><div class="fr"><span class="ff" dir="ltr">dx/dy = 1 / (dy/dx)</span><span class="fa" dir="rtl">بشرط dy/dx ≠ 0</span></div></div>
+<div class="formula"><div class="fr"><span class="ff" dir="ltr"><bdi dir="ltr">dx/dy = 1 / (dy/dx)</bdi></span><span class="fa" dir="rtl">بشرط dy/dx ≠ 0</span></div></div>
 <p>هذه القاعدة تبدو بديهية لأن السرعة في اتجاه تساوي مقلوب السرعة في الاتجاه المعاكس، لكن تطبيقها يحتاج انتباهًا للنقطة التي نحسب عندها.</p>
 <div class="note"><b>مثال محلول</b>إذا كان <bdi>y = x³ + 1</bdi>، أوجد <bdi>dx/dy</bdi> عند <bdi>y = 9</bdi>.<br>أولًا: <bdi>dy/dx = 3x²</bdi>.<br>عند <bdi>y = 9</bdi>: <bdi>x³ = 8</bdi> إذن <bdi>x = 2</bdi>.<br><bdi>dy/dx = 3 × 4 = 12</bdi>، إذن <bdi>dx/dy = 1/12</bdi>.</div>
 <p>لاحظ الترتيب: نحسب المشتقة الأصلية عند <bdi>x</bdi> المقابل لـ <bdi>y</bdi> المطلوب، وليس عند <bdi>y</bdi> نفسه. هذا هو موضع الخطأ الشائع.</p>
 <h3>الصيغة العامة</h3>
 <p>لكتابة القاعدة في صورة دالة في <bdi>x</bdi>، نفرض أن <bdi>y = f⁻¹(x)</bdi>، أي أن <bdi>f(y) = x</bdi>. باشتقاق الطرفين بالنسبة إلى <bdi>x</bdi> نحصل على:</p>
-<div class="formula"><div class="fr"><span class="ff" dir="ltr">(f⁻¹)'(x) = 1 / f'(f⁻¹(x)</span><span class="fa" dir="rtl">)</span></div></div>
+<div class="formula"><div class="fr"><span class="ff" dir="ltr">(f⁻<bdi dir="ltr">¹)'(x) = 1 / f'(f</bdi>⁻<bdi dir="ltr">¹(x)</bdi></span><span class="fa" dir="rtl">)</span></div></div>
 <h3>الدوال العكسية المثلثية</h3>
 <p>أشهر ثلاث نتائج تُحفظ مباشرة، ويمكن استخراجها بالقاعدة السابقة:</p>
 
 
-<div class="formula"><div class="fr"><span class="ff" dir="ltr">d/dx sin⁻¹x = 1/√(1 - x²</span><span class="fa" dir="rtl">)</span></div><div class="fr"><span class="ff" dir="ltr">d/dx cos⁻¹x = -1/√(1 - x²</span><span class="fa" dir="rtl">)</span></div><div class="fr"><span class="ff" dir="ltr">d/dx tan⁻¹x = 1/(1 + x²</span><span class="fa" dir="rtl">)</span></div></div>
+<div class="formula"><div class="fr"><span class="ff" dir="ltr">d/dx sin⁻<bdi dir="ltr">¹x = 1/</bdi>√(<bdi dir="ltr">1 - x²</bdi></span><span class="fa" dir="rtl">)</span></div><div class="fr"><span class="ff" dir="ltr">d/dx cos⁻<bdi dir="ltr">¹x = -1/</bdi>√(<bdi dir="ltr">1 - x²</bdi></span><span class="fa" dir="rtl">)</span></div><div class="fr"><span class="ff" dir="ltr">d/dx tan⁻<bdi dir="ltr">¹x = 1/(1 + x²</bdi></span><span class="fa" dir="rtl">)</span></div></div>
 <p>مجال <bdi>sin⁻¹x</bdi> و <bdi>cos⁻¹x</bdi> هو <bdi>-1 ≤ x ≤ 1</bdi>، ولذلك يظهر الجذر في المقام. لو خرجت عن هذا المجال فالتعبير غير معرّف.</p>
 <div class="note"><b>لماذا الإشارة سالبة في cos⁻¹</b>لأن جيب التمام دالة تناقصية على مجالها الرئيسي، فمشتقتها الأصلية سالبة، ومقلوبها يبقى سالبًا.</div></div>
     <h2 id="summary">ملخص الدرس</h2>

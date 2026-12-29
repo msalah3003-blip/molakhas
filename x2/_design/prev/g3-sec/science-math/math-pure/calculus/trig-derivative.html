@@ -62,11 +62,11 @@
     <ul><li>حفظ مشتقات الجيب وجيب التمام والظل.</li><li>تطبيق قاعدة السلسلة على الدوال المثلثية.</li><li>اشتقاق دوال تحتوي جمعًا أو ضربًا لمثلثيات.</li></ul>
     <h2 id="explain">الشرح</h2>
     <div class="prose"><p>نبدأ من نهايتين أساسيتين ثم نستخرج المشتقات. المهم أن الزاوية تُقاس بالراديان، وإلا ظهرت ثوابت تحويل.</p>
-<div class="formula"><div class="fr"><span class="ff" dir="ltr">d/dx (sin x) = cos</span><span class="fa" dir="rtl">x</span></div><div class="fr"><span class="ff" dir="ltr">d/dx (cos x) = -sin</span><span class="fa" dir="rtl">x</span></div><div class="fr"><span class="ff" dir="ltr">d/dx (tan x) = sec²</span><span class="fa" dir="rtl">x</span></div></div>
+<div class="formula"><div class="fr"><span class="ff" dir="ltr"><bdi dir="ltr">d/dx (sin x) = cos</bdi></span><span class="fa" dir="rtl">x</span></div><div class="fr"><span class="ff" dir="ltr"><bdi dir="ltr">d/dx (cos x) = -sin</bdi></span><span class="fa" dir="rtl">x</span></div><div class="fr"><span class="ff" dir="ltr"><bdi dir="ltr">d/dx (tan x) = sec²</bdi></span><span class="fa" dir="rtl">x</span></div></div>
 <p>لاحظ الإشارة السالبة في مشتقة جيب التمام. نسيانها هو الخطأ الأول في هذا الدرس. ولاحظ أن مشتقة الظل هي <bdi>sec² x</bdi> وليس <bdi>sec x</bdi>.</p>
 <h3>قاعدة السلسلة مع المثلثيات</h3>
 <p>لو كانت الزاوية دالة في <bdi>x</bdi> وليست <bdi>x</bdi> نفسها، نضرب في مشتقة الزاوية. هذه هي القاعدة التي تحل معظم أسئلة الامتحان.</p>
-<div class="formula"><div class="fr"><span class="ff" dir="ltr">d/dx sin(u) = cos(u) · u</span><span class="fa" dir="rtl">'</span></div><div class="fr"><span class="ff" dir="ltr">d/dx cos(u) = -sin(u) · u</span><span class="fa" dir="rtl">'</span></div><div class="fr"><span class="ff" dir="ltr">d/dx tan(u) = sec²(u) · u</span><span class="fa" dir="rtl">'</span></div></div>
+<div class="formula"><div class="fr"><span class="ff" dir="ltr"><bdi dir="ltr">d/dx sin(u) = cos(u) · u</bdi></span><span class="fa" dir="rtl">'</span></div><div class="fr"><span class="ff" dir="ltr"><bdi dir="ltr">d/dx cos(u) = -sin(u) · u</bdi></span><span class="fa" dir="rtl">'</span></div><div class="fr"><span class="ff" dir="ltr"><bdi dir="ltr">d/dx tan(u) = sec²(u) · u</bdi></span><span class="fa" dir="rtl">'</span></div></div>
 <div class="note"><b>مثال محلول</b>اشتق <bdi>y = sin(3x²)</bdi>.<br>الدالة الخارجية جيب والداخلية <bdi>3x²</bdi> ومشتقتها <bdi>6x</bdi>.<br>إذن <bdi>y' = cos(3x²) × 6x = 6x cos(3x²)</bdi>.</div>
 <h3>أمثلة متدرجة</h3>
 <ul><li><bdi>sin(2x)</bdi> ← <bdi>2cos(2x)</bdi>.</li><li><bdi>cos(x³)</bdi> ← <bdi>-3x² sin(x³)</bdi>.</li><li><bdi>tan(5x)</bdi> ← <bdi>5 sec²(5x)</bdi>.</li><li><bdi>sin²x</bdi> تعني <bdi>(sin x)²</bdi> ← <bdi>2 sin x cos x</bdi>.</li></ul>
@@ -113,7 +113,7 @@
 </div>
 <script type="application/json" id="quiz-data">[{"answer":1},{"answer":1},{"answer":1},{"answer":1},{"answer":1}]</script>
     <h2 id="review">مذكرة المراجعة</h2>
-    <div class="prose"><ul><li>احفظ الثلاثة مع إشاراتها: sin ← cos، cos ← -sin، tan ← sec².</li><li>دائمًا اضرب في مشتقة الزاوية إن لم تكن <bdi>x</bdi>.</li><li>فرّق بين <bdi>sin²x</bdi> و <bdi>sin(x²)</bdi>.</li><li>لو الدالة حاصل ضرب مثلثي وجبري، استخدم قاعدة الضرب.</li></ul></div>
+    <div class="prose"><ul><li>احفظ الثلاثة مع إشاراتها: sin ← cos، cos ← -sin، tan ← <bdi dir="ltr">sec²</bdi>.</li><li>دائمًا اضرب في مشتقة الزاوية إن لم تكن <bdi>x</bdi>.</li><li>فرّق بين <bdi>sin²x</bdi> و <bdi>sin(x²)</bdi>.</li><li>لو الدالة حاصل ضرب مثلثي وجبري، استخدم قاعدة الضرب.</li></ul></div>
     <h2 id="night">مذكرة ليلة الامتحان</h2>
     <div class="note"><b>آخر ساعة قبل الامتحان</b><ul><li><bdi>sin → cos</bdi></li><li><bdi>cos → -sin</bdi> (الإشارة!)</li><li><bdi>tan → sec²</bdi></li><li>السلسلة: × مشتقة الزاوية.</li><li><bdi>sin²x</bdi> ← <bdi>2 sin x cos x</bdi>.</li></ul></div>
     <div class="pdf-row">

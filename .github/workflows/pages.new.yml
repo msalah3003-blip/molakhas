@@ -456,6 +456,12 @@ jobs:
         # page, after the lesson list and before the footer.
         run: python3 .github/banner_move.py _site
 
+      - name: Math expressions isolated LTR (bdi)
+        # main, 2026-12-29 23:01: an unwrapped expression inside RTL prose flips --
+        # the summary bullet rendered ".Q = mcΔT" with the full stop on the wrong side.
+        # Runs last, after the lesson bodies and figures are injected, so it covers them too.
+        run: python3 .github/wrap_math_bdi.py _site --apply
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
