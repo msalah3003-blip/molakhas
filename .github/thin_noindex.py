@@ -48,6 +48,14 @@ NEVER_THIN = {
     'g4-prim/index.html',
     'g5-prim/index.html',
     'g6-prim/index.html',
+    # 2026-12-29 (main): same test, by function not length. A language section page lists its
+    # units and exists to be walked through, so it is navigation too.
+    'g1-sec/lang-de/index.html',
+    'g1-sec/lang-fr/index.html',
+    'g2-sec/lang-de/index.html',
+    'g2-sec/lang-fr/index.html',
+    'g3-sec/lang-de/index.html',
+    'g3-sec/lang-fr/index.html',
 }
 
 
