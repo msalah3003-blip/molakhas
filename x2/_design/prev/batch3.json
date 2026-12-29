@@ -1,0 +1,31 @@
+{
+ "batch": "batch3",
+ "pages": [
+  "g1-prep/general/arabic/verbs-sound/sound-weak-verbs.html",
+  "g1-prep/general/religion/mercy-society/mercy-in-society.html",
+  "g1-prim/general/math/add-subtract/add-subtract-10.html",
+  "g1-sec/general/chemistry/reaction/chemical-reaction.html",
+  "g1-sec/general/math/trig/trigonometry.html",
+  "g2-prep/general/french/unite2/chez-moi.html",
+  "g2-prim/general/arabic/listening/listening.html",
+  "g2-prim/general/religion/thanks/thanks.html",
+  "g2-sec/arts/philosophy/exam.html",
+  "g2-sec/science-math/english/unit5/media.html",
+  "g2-sec/science-sci/chemistry/atom/atomic-structure.html",
+  "g3-prep/general/arabic/badal/badal.html",
+  "g3-prep/general/math/variation/ratio-variation.html",
+  "g3-prim/general/discover/axis3/how-world-works-3.html",
+  "g3-sec/arts/english/unit1/present-perfect.html",
+  "g3-sec/arts/psychology/learning/learning-theories.html",
+  "g3-sec/science-math/chemistry/organic/hydrocarbons.html",
+  "g3-sec/science-math/math-pure/algebra/cramer.html",
+  "g3-sec/science-math/physics/ac-circuits/ac-resistor.html",
+  "g3-sec/science-math/physics/wave-particle/photoelectric.html",
+  "g3-sec/science-sci/biology/support-movement/support-plants.html",
+  "g3-sec/science-sci/english/unit6/reported-questions.html",
+  "g3-sec/science-sci/physics/magnetism/torque-galvanometer.html",
+  "g4-prim/general/religion/brotherhood/brotherhood.html",
+  "g5-prim/general/math/multiply-divide/multiply-divide-whole.html"
+ ],
+ "count": 25
+}

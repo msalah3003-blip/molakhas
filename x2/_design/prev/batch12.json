@@ -1,0 +1,31 @@
+{
+ "batch": "batch12",
+ "pages": [
+  "g1-prep/general/french/exam.html",
+  "g1-prep/general/studies/egypt-africa/egypt-africa.html",
+  "g1-prim/general/religion/with-us/allah-maana.html",
+  "g1-sec/general/french/unite2/present-verbes.html",
+  "g1-sec/general/physics/velocity/velocity.html",
+  "g2-prep/general/math/statistics/statistics-prep2.html",
+  "g2-prim/general/english/exam.html",
+  "g2-sec/arts/english/unit3/sdg.html",
+  "g2-sec/arts/psychology/fields/methods.html",
+  "g2-sec/science-math/math/transformations/function-transformations.html",
+  "g2-sec/science-sci/english/unit4/disasters.html",
+  "g3-prep/general/english/unit3/artificial-intelligence.html",
+  "g3-prep/general/science/mirrors/mirrors.html",
+  "g3-prim/general/religion/faith-love/faith-love.html",
+  "g3-sec/arts/geography/exam.html",
+  "g3-sec/science-math/arabic/reading/reading-skills.html",
+  "g3-sec/science-math/english/unit2/reported-speech.html",
+  "g3-sec/science-math/math-pure/calculus/max-min.html",
+  "g3-sec/science-math/physics/current-electricity/resistors-combo.html",
+  "g3-sec/science-sci/arabic/rhetoric/poetic-experience.html",
+  "g3-sec/science-sci/chemistry/equilibrium/le-chatelier.html",
+  "g3-sec/science-sci/physics/current-electricity/current-ohm.html",
+  "g4-prim/general/arabic/exam.html",
+  "g4-prim/general/studies/egypt/egypt-our-home.html",
+  "g5-prim/general/science/particle-motion/particle-motion.html"
+ ],
+ "count": 25
+}

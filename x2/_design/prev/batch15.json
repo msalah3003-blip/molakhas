@@ -1,0 +1,31 @@
+{
+ "batch": "batch15",
+ "pages": [
+  "g1-prep/general/french/unite3/jhabite.html",
+  "g1-prim/general/arabic/letters/ar-letters.html",
+  "g1-sec/general/arabic/skills/reading-skills.html",
+  "g1-sec/general/geography/exam.html",
+  "g2-prep/general/arabic/exam.html",
+  "g2-prep/general/religion/exam.html",
+  "g2-prim/general/english/unit3/off-to-school.html",
+  "g2-sec/arts/french/exam.html",
+  "g2-sec/science-math/arabic/exam.html",
+  "g2-sec/science-math/physics/linear/linear-motion.html",
+  "g2-sec/science-sci/french/unite1/futur-simple.html",
+  "g3-prep/general/english/unit6/stories.html",
+  "g3-prep/general/science/universe/universe.html",
+  "g3-sec/arts/arabic/exam.html",
+  "g3-sec/arts/geography/world-map/world-map-problems.html",
+  "g3-sec/science-math/arabic/story/story-skills.html",
+  "g3-sec/science-math/english/unit5/causative.html",
+  "g3-sec/science-math/math-pure/exam.html",
+  "g3-sec/science-math/physics/induction/lenz-generator-transformer.html",
+  "g3-sec/science-sci/arabic/texts/poetry-analysis.html",
+  "g3-sec/science-sci/chemistry/organic/hydrocarbons.html",
+  "g3-sec/science-sci/physics/current-electricity/power-energy.html",
+  "g4-prim/general/english/exam.html",
+  "g4-prim/general/studies/our-city/our-city.html",
+  "g5-prim/general/studies/egypt-modern/egypt-modern.html"
+ ],
+ "count": 25
+}

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حل الأنظمة بقاعدة كرامر — الرياضيات البحتة | ملخّص</title>
+<meta name="description" content="قاعدة كرامر تحوّل حل نظام معادلات إلى حساب محددات، وهذا يقلل الأخطاء في الأنظمة الكبيرة.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/molakhas/g3-sec/science-math/math-pure/algebra/cramer.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#4338ca">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ملخّص">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="حل الأنظمة بقاعدة كرامر — الرياضيات البحتة | ملخّص">
+<meta property="og:description" content="قاعدة كرامر تحوّل حل نظام معادلات إلى حساب محددات، وهذا يقلل الأخطاء في الأنظمة الكبيرة.">
+<meta property="og:url" content="https://msalah3003-blip.github.io/molakhas/g3-sec/science-math/math-pure/algebra/cramer.html">
+<meta property="og:image" content="https://msalah3003-blip.github.io/molakhas/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="حل الأنظمة بقاعدة كرامر — الرياضيات البحتة | ملخّص">
+<meta name="twitter:description" content="قاعدة كرامر تحوّل حل نظام معادلات إلى حساب محددات، وهذا يقلل الأخطاء في الأنظمة الكبيرة.">
+<link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="ملخّص" href="../../../../feed.xml">
+<link rel="stylesheet" href="../../../../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"ملخّص","url":"https://msalah3003-blip.github.io/molakhas","description":"منصة ملخصات مصرية: دروس مشروحة، ملخصات، بنك أسئلة، اختبارات تفاعلية، ومذكرات مراجعة وليلة الامتحان لكل مادة وسنة دراسية."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"حل الأنظمة بقاعدة كرامر","description":"قاعدة كرامر تحوّل حل نظام معادلات إلى حساب محددات، وهذا يقلل الأخطاء في الأنظمة الكبيرة.","url":"https://msalah3003-blip.github.io/molakhas/g3-sec/science-math/math-pure/algebra/cramer.html","inLanguage":"ar","educationalLevel":"الصف الثالث الثانوي","learningResourceType":"درس وملخص","teaches":["كتابة النظام في صورة مصفوفة معاملات.","حساب المحدد الرئيسي والمحددات الجزئية.","تحديد عدد الحلول من قيمة المحدد الرئيسي."],"timeRequired":"PT20M","isPartOf":{"@type":"Course","name":"الرياضيات البحتة","provider":{"@type":"EducationalOrganization","name":"ملخّص"}},"about":{"@type":"Thing","name":"الرياضيات البحتة"},"audience":{"@type":"EducationalAudience","educationalRole":"student"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Quiz","name":"اختبار: حل الأنظمة بقاعدة كرامر","educationalLevel":"الصف الثالث الثانوي","numberOfQuestions":5,"inLanguage":"ar","hasPart":[{"@type":"Question","name":"في قاعدة كرامر، <bdi>Dx</bdi> نحصل عليه بـ:","acceptedAnswer":{"@type":"Answer","text":"استبدال عمود x بعمود الثوابت"}},{"@type":"Question","name":"إذا كان <bdi>D = 0</bdi> و <bdi>Dx ≠ 0</bdi> فالنظام:","acceptedAnswer":{"@type":"Answer","text":"لا حل له"}},{"@type":"Question","name":"لنظام <bdi>2x + y = 3</bdi> و <bdi>4x + 2y = 6</bdi>، قيمة <bdi>D</bdi> هي:","acceptedAnswer":{"@type":"Answer","text":"0"}},{"@type":"Question","name":"حل النظام <bdi>x + y = 4</bdi> و <bdi>x - y = 2</bdi> هو:","acceptedAnswer":{"@type":"Answer","text":"<bdi>x=3, y=1</bdi>"}},{"@type":"Question","name":"عدد المحددات التي نحسبها لنظام من ثلاثة مجاهيل هو:","acceptedAnswer":{"@type":"Answer","text":"4"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://msalah3003-blip.github.io/molakhas/"},{"@type":"ListItem","position":2,"name":"الصف الثالث الثانوي","item":"https://msalah3003-blip.github.io/molakhas/g3-sec/"},{"@type":"ListItem","position":3,"name":"الرياضيات البحتة","item":"https://msalah3003-blip.github.io/molakhas/g3-sec/science-math/math-pure/"},{"@type":"ListItem","position":4,"name":"الجبر","item":"https://msalah3003-blip.github.io/molakhas/g3-sec/science-math/math-pure/algebra/"},{"@type":"ListItem","position":5,"name":"حل الأنظمة بقاعدة كرامر","item":"https://msalah3003-blip.github.io/molakhas/g3-sec/science-math/math-pure/algebra/cramer.html"}]}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<div class="notice"><div class="wrap"><span aria-hidden="true">ⓘ</span><span>المنصة في مرحلة بناء المحتوى. المواد المعلّمة بـ«قريبًا» مُدرجة في الخريطة ولم تُكتب دروسها بعد.</span></div></div>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../../../../index.html"><span class="mark" aria-hidden="true">م</span>ملخّص</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">القائمة</button>
+    <nav class="site-nav" id="site-nav" aria-label="التنقل الرئيسي"><ul><li><a href="../../../../index.html">الرئيسية</a></li><li><a href="../../../../grades.html" aria-current="page">السنوات الدراسية</a></li><li><a href="../../../../g3-sec/index.html">الثالث الثانوي</a></li><li><a href="../../../../search.html">بحث</a></li><li><a href="../../../../about.html">عن المنصة</a></li></ul></nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap"><nav class="crumbs" aria-label="مسار التنقل"><a href="../../../../index.html">الرئيسية</a> / <a href="../../../../grades.html">السنوات الدراسية</a> / <a href="../../../../g3-sec/index.html">الصف الثالث الثانوي</a> / <a href="../../../../g3-sec/science-math/index.html">علمي رياضة</a> / <a href="../../../../g3-sec/science-math/math-pure/index.html">الرياضيات البحتة</a> / <a href="../../../../g3-sec/science-math/math-pure/algebra/index.html">الجبر</a> / <span>حل الأنظمة بقاعدة كرامر</span></nav></div>
+<div class="wrap">
+  <article class="item">
+    <p><a class="tag" href="../../../../g3-sec/science-math/math-pure/index.html">الرياضيات البحتة — الصف الثالث الثانوي</a>
+    <span class="tag">الجبر</span> <span class="tag"><bdi>20</bdi> دقيقة قراءة</span></p>
+    <h1>حل الأنظمة بقاعدة كرامر</h1>
+    <p class="item-sub">قاعدة كرامر تحوّل حل نظام معادلات إلى حساب محددات، وهذا يقلل الأخطاء في الأنظمة الكبيرة.</p>
+    <div class="toc">
+      <b>في هذه الصفحة</b>
+      <ol>
+        <li><a href="#goals">أهداف الدرس</a></li>
+        <li><a href="#explain">الشرح</a></li>
+        <li><a href="#summary">ملخص الدرس</a></li>
+        <li><a href="#bank">بنك الأسئلة</a></li>
+        <li><a href="#quiz">اختبر نفسك</a></li>
+        <li><a href="#review">مذكرة المراجعة</a></li>
+        <li><a href="#night">مذكرة ليلة الامتحان</a></li>
+      </ol>
+    </div>
+    <h2 id="goals">أهداف الدرس</h2>
+    <ul><li>كتابة النظام في صورة مصفوفة معاملات.</li><li>حساب المحدد الرئيسي والمحددات الجزئية.</li><li>تحديد عدد الحلول من قيمة المحدد الرئيسي.</li></ul>
+    <h2 id="explain">الشرح</h2>
+    <div class="prose"><p>أي نظام معادلات خطية يمكن كتابته في صورة مصفوفة معاملات مضروبة في متجه المجاهيل تساوي متجه الثوابت. قاعدة كرامر تعتمد على محددات هذه المصفوفات.</p>
+<div class="formula"><div class="fr"><span class="ff" dir="ltr">a x + b y =</span><span class="fa" dir="rtl">e</span></div><div class="fr"><span class="ff" dir="ltr">c x + d y =</span><span class="fa" dir="rtl">f</span></div><div class="fe"></div><div class="fr"><span class="ff" dir="ltr">D  = | a  b |  = ad - b</span><span class="fa" dir="rtl">c</span></div><div class="fr"><span class="ff" dir="ltr">| c  d</span><span class="fa" dir="rtl">|</span></div></div>
+<p>نحسب <bdi>D</bdi> أولًا. لو كان صفرًا فلا يوجد حل وحيد. لو كان غير صفر، نحسب <bdi>Dx</bdi> باستبدال عمود <bdi>x</bdi> بعمود الثوابت، و <bdi>Dy</bdi> باستبدال عمود <bdi>y</bdi> بعمود الثوابت.</p>
+<div class="formula"><div class="fr"><span class="ff" dir="ltr">Dx = | e  b |   ,   Dy = | a  e</span><span class="fa" dir="rtl">|</span></div><div class="fr"><span class="ff" dir="ltr">| f  d |         | c  f</span><span class="fa" dir="rtl">|</span></div><div class="fe"></div><div class="fr"><span class="ff" dir="ltr">x = Dx / D   ,   y = Dy /</span><span class="fa" dir="rtl">D</span></div></div>
+<div class="note"><b>مثال محلول</b>حل النظام: <bdi>2x + 3y = 7</bdi> و <bdi>x - y = 1</bdi>.<br><bdi>D = 2(-1) - 3(1) = -5</bdi><br><bdi>Dx = 7(-1) - 3(1) = -10</bdi> إذن <bdi>x = -10 / -5 = 2</bdi><br><bdi>Dy = 2(1) - 7(1) = -5</bdi> إذن <bdi>y = -5 / -5 = 1</bdi><br>التحقق: <bdi>2(2) + 3(1) = 7</bdi> و <bdi>2 - 1 = 1</bdi>. صحيح.</div>
+<h3>ثلاث معادلات بثلاثة مجاهيل</h3>
+<p>نفس الفكرة: <bdi>D</bdi> محدد مصفوفة المعاملات <bdi>3 × 3</bdi>. و <bdi>Dx</bdi> نحصل عليه باستبدال العمود الأول بعمود الثوابت، و <bdi>Dy</bdi> بالعمود الثاني، و <bdi>Dz</bdi> بالثالث. ثم نقسم كل محدد على <bdi>D</bdi>.</p>
+<h3>قراءة النتيجة</h3>
+<ul><li><bdi>D ≠ 0</bdi>: حل وحيد، وهو ما تعطيه القاعدة مباشرة.</li><li><bdi>D = 0</bdi> وكل المحددات الجزئية أصفار: عدد لا نهائي من الحلول (المعادلات مترابطة).</li><li><bdi>D = 0</bdi> وبعض المحددات الجزئية لا يساوي صفرًا: لا يوجد حل (النظام غير متسق).</li></ul>
+<div class="note"><b>لماذا نبدأ بـ D</b>حساب <bdi>D</bdi> أولًا يوفر وقتًا: لو كان صفرًا لا معنى لحساب الباقي لأن القسمة على صفر غير ممكنة. كثير من الطلبة يحسبون كل شيء ثم يتفاجئون.</div></div>
+    <h2 id="summary">ملخص الدرس</h2>
+    <div class="note"><b>الخلاصة في نقاط</b><ul><li>اكتب النظام في صورة معاملات وثوابت.</li><li><bdi>D</bdi> محدد مصفوفة المعاملات.</li><li><bdi>Dx</bdi> باستبدال عمود <bdi>x</bdi> بعمود الثوابت، وكذلك الباقي.</li><li><bdi>x = Dx / D</bdi> وهكذا لكل مجهول.</li><li><bdi>D = 0</bdi> يعني لا حل وحيد (إما لا حل أو عدد لا نهائي).</li><li>تحقق دائمًا بالتعويض في إحدى المعادلات الأصلية.</li></ul></div>
+    <h2 id="bank">بنك الأسئلة</h2>
+    <p>أسئلة مفتوحة مع إجاباتها. حاول تحل بنفسك قبل ما تفتح الإجابة.</p>
+
+
+    <div class="faq"><details><summary>حل: &lt;bdi&gt;x + y = 5&lt;/bdi&gt; و &lt;bdi&gt;x - y = 1&lt;/bdi&gt;.</summary><div class="ans"><p><bdi>D = -1 - 1 = -2</bdi>. <bdi>Dx = -5 - 1 = -6</bdi> إذن <bdi>x = 3</bdi>. <bdi>Dy = 1 - 5 = -4</bdi> إذن <bdi>y = 2</bdi>.</p></div></details><details><summary>ماذا يعني &lt;bdi&gt;D = 0&lt;/bdi&gt; في نظام من معادلتين؟</summary><div class="ans"><p>لا يوجد حل وحيد. يجب فحص المحددات الجزئية لتحديد إن كان النظام غير متسق أو له حلول لا نهائية.</p></div></details><details><summary>لماذا لا يمكن القسمة على &lt;bdi&gt;D&lt;/bdi&gt; عندما يساوي صفرًا؟</summary><div class="ans"><p>لأن القسمة على صفر غير معرّفة في الأعداد. القاعدة نفسها تفقد معناها في هذه الحالة.</p></div></details><details><summary>حل: &lt;bdi&gt;3x + 2y = 12&lt;/bdi&gt; و &lt;bdi&gt;x - y = 1&lt;/bdi&gt;.</summary><div class="ans"><p><bdi>D = -3 - 2 = -5</bdi>. <bdi>Dx = -12 - 2 = -14</bdi> إذن <bdi>x = 14/5</bdi>. <bdi>Dy = 3 - 12 = -9</bdi> إذن <bdi>y = 9/5</bdi>. التحقق: <bdi>3(14/5) + 2(9/5) = 60/5 = 12</bdi>.</p></div></details></div>
+    <h2 id="quiz">اختبر نفسك قبل الامتحان</h2>
+    <div class="quiz" id="quiz-box" aria-labelledby="quiz-t">
+  <h3 id="quiz-t" style="margin-top:0">اختبر نفسك قبل الامتحان</h3>
+  <form id="quiz-form">
+    <div class="q" id="q0">
+      <span class="qt">1. في قاعدة كرامر، <bdi>Dx</bdi> نحصل عليه بـ:</span>
+      <label class="opt"><input type="radio" name="q0" value="0"><span>حذف العمود الأول</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>استبدال عمود x بعمود الثوابت</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>استبدال صف x بعمود الثوابت</span></label><label class="opt"><input type="radio" name="q0" value="3"><span>قسمة D على x</span></label>
+      <p class="why" id="why0" style="display:none">الإجابة الصحيحة: <b>استبدال عمود x بعمود الثوابت</b> — القاعدة تعتمد على استبدال عمود المجهول بعمود الثوابت.</p>
+    </div><div class="q" id="q1">
+      <span class="qt">2. إذا كان <bdi>D = 0</bdi> و <bdi>Dx ≠ 0</bdi> فالنظام:</span>
+      <label class="opt"><input type="radio" name="q1" value="0"><span>له حل وحيد</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>له حلان</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>لا حل له</span></label><label class="opt"><input type="radio" name="q1" value="3"><span>له عدد لا نهائي</span></label>
+      <p class="why" id="why1" style="display:none">الإجابة الصحيحة: <b>لا حل له</b> — تناقض بين المعادلات يعني نظامًا غير متسق.</p>
+    </div><div class="q" id="q2">
+      <span class="qt">3. لنظام <bdi>2x + y = 3</bdi> و <bdi>4x + 2y = 6</bdi>، قيمة <bdi>D</bdi> هي:</span>
+      <label class="opt"><input type="radio" name="q2" value="0"><span>0</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>4</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>8</span></label><label class="opt"><input type="radio" name="q2" value="3"><span>2</span></label>
+      <p class="why" id="why2" style="display:none">الإجابة الصحيحة: <b>0</b> — <bdi>2×2 - 1×4 = 0</bdi>، والمعادلتان مترابطتان فالحلول لا نهائية.</p>
+    </div><div class="q" id="q3">
+      <span class="qt">4. حل النظام <bdi>x + y = 4</bdi> و <bdi>x - y = 2</bdi> هو:</span>
+      <label class="opt"><input type="radio" name="q3" value="0"><span><bdi>x=3, y=1</bdi></span></label><label class="opt"><input type="radio" name="q3" value="1"><span><bdi>x=1, y=3</bdi></span></label><label class="opt"><input type="radio" name="q3" value="2"><span><bdi>x=2, y=2</bdi></span></label><label class="opt"><input type="radio" name="q3" value="3"><span><bdi>x=4, y=0</bdi></span></label>
+      <p class="why" id="why3" style="display:none">الإجابة الصحيحة: <b><bdi>x=3, y=1</bdi></b> — بالجمع: <bdi>2x = 6</bdi> إذن <bdi>x = 3</bdi>، وبالتعويض <bdi>y = 1</bdi>.</p>
+    </div><div class="q" id="q4">
+      <span class="qt">5. عدد المحددات التي نحسبها لنظام من ثلاثة مجاهيل هو:</span>
+      <label class="opt"><input type="radio" name="q4" value="0"><span>2</span></label><label class="opt"><input type="radio" name="q4" value="1"><span>3</span></label><label class="opt"><input type="radio" name="q4" value="2"><span>4</span></label><label class="opt"><input type="radio" name="q4" value="3"><span>6</span></label>
+      <p class="why" id="why4" style="display:none">الإجابة الصحيحة: <b>4</b> — <bdi>D</bdi> و <bdi>Dx</bdi> و <bdi>Dy</bdi> و <bdi>Dz</bdi>، أي أربعة محددات في المجموع.</p>
+    </div>
+    <div class="quiz-actions">
+      <button type="submit">صحّح الاختبار</button>
+      <button type="button" class="ghost" id="quiz-again" style="display:none">أعد المحاولة</button>
+      <p class="quiz-result" id="quiz-result" role="status"></p>
+    </div>
+  </form>
+</div>
+<script type="application/json" id="quiz-data">[{"answer":1},{"answer":2},{"answer":0},{"answer":0},{"answer":2}]</script>
+    <h2 id="review">مذكرة المراجعة</h2>
+    <div class="prose"><ul><li>ابدأ بـ <bdi>D</bdi> وانظر قيمته قبل أي شيء آخر.</li><li>اكتب عمود الثوابت في نفس ترتيب المعادلات، فالخلط هنا أكثر خطأ.</li><li>بعد الحل، عوّض في المعادلة الأصلية — التحقق يستغرق ثوانٍ ويكشف معظم الأخطاء.</li><li>لو <bdi>D = 0</bdi> اكتب استنتاجك بدقة: «لا حل وحيد» وليس «لا حل».</li></ul></div>
+    <h2 id="night">مذكرة ليلة الامتحان</h2>
+    <div class="note"><b>آخر ساعة قبل الامتحان</b><ul><li><bdi>D = ad - bc</bdi> لمصفوفة المعاملات.</li><li><bdi>Dx</bdi>: استبدل عمود <bdi>x</bdi> بالثوابت.</li><li><bdi>x = Dx/D</bdi>، <bdi>y = Dy/D</bdi>.</li><li><bdi>D = 0</bdi> ← لا حل وحيد.</li><li>عوّض للتحقق دائمًا.</li></ul></div>
+    <div class="pdf-row">
+    <a class="pdf-link" href="../../../../assets/pdf/math-pure-cramer.pdf" download>تحميل مذكرة المراجعة وليلة الامتحان (PDF)</a><a class="pdf-link" href="/molakhas/print/math-pure-cramer.html">نسخة للطباعة في المتصفح</a>
+  </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+    <a href="../../../../g3-sec/science-math/math-pure/algebra/determinants.html">→ السابق: المحددات وخصائصها</a>
+    <a href="../../../../g3-sec/science-math/math-pure/algebra/binomial.html">التالي: نظرية ذات الحدين ←</a>
+  </nav>
+    <h2>روابط تهمك</h2>
+    <ul>
+      <li><a href="../../../../memos/g3-sec.html">كل مذكرات الصف الثالث الثانوي (PDF)</a></li>
+      <li><a href="../../../../g3-sec/science-math/math-pure/index.html">كل دروس الرياضيات البحتة</a></li>
+      <li><a href="https://msalah3003-blip.github.io/adawatik/student-tools.html">حاسبات الطالب: المعدل التراكمي، النسبة، الدرجة المطلوبة، والعد التنازلي</a></li>
+      <li><a href="../../../../g3-sec/science-math/math-pure/algebra/complex-numbers.html">الأعداد المركبة: التعريف والعمليات</a></li>
+      <li><a href="../../../../g3-sec/science-math/math-pure/calculus/continuity.html">الاتصال</a></li>
+      <li><a href="../../../../g3-sec/science-math/math-pure/calculus/derivative-rules.html">الاشتقاق وقواعده</a></li>
+      <li><a href="../../../../g3-sec/science-math/math-pure/integral/definite.html">التكامل المحدود</a></li>
+    </ul>
+  </article>
+</div>
+
+
+</main>
+<footer class="site-footer">
+
+
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>ملخّص</h4>
+        <p>منصة تعليمية مصرية: شرح مبسّط، ملخصات، واختبارات تفاعلية لكل درس.</p>
+        <p><a href="mailto:"></a></p>
+      </div>
+      <div><h4>أقسام</h4><ul><li><a href="../../../../g3-sec/index.html">الثالث الثانوي</a></li><li><a href="../../../../grades.html">كل السنوات</a></li><li><a href="../../../../g3-sec/science-math/index.html">المواد</a></li><li><a href="../../../../search.html">بحث</a></li></ul></div>
+      <div>
+        <h4>روابط</h4>
+        <ul>
+          <li><a href="../../../../about.html">عن الموقع</a></li>
+          <li><a href="../../../../contact.html">تواصل معنا</a></li>
+          <li><a href="../../../../search.html">بحث</a></li>
+          <li><a href="../../../../privacy.html">سياسة الخصوصية</a></li>
+          <li><a href="../../../../terms.html">شروط الاستخدام</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="foot-bottom">
+      <span>© <span class="ltr">2026</span> ملخّص — جميع الحقوق محفوظة.</span>
+      <span>محتوى أصلي مكتوب للمنصة.</span>
+    </div>
+  </div>
+<p class="ow-network-link" style="margin:18px 0 0;font-size:14px"><a href="https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/">على رأس كل دقيقة — أخبار مشروحة بالعربي بمصادرها</a></p>
+</footer>
+<script src="../../../../assets/app.js" defer></script>
+
+<div class="ad-slot a" data-ad-slot="a" style="margin:18px 0;text-align:center;overflow:hidden;min-height:90px"><script>atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div><div class="ad-slot b" data-ad-slot="b" style="margin:18px 0;text-align:center;overflow:hidden;min-height:250px"><script>atOptions = { 'key' : '8447dd9fe112fc63f9d6cfebd56a6566', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8447dd9fe112fc63f9d6cfebd56a6566"></script></div><div class="ad-slot a" data-ad-slot="a" style="margin:18px 0;text-align:center;overflow:hidden;min-height:90px"><script>atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div><script>(function(s){s.dataset.zone='12515460',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script><script>(function(s){s.dataset.zone='12515464',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script><script>(function(s){s.dataset.zone='12515465',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script><script>(function(s){s.dataset.zone='12515469',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+</body>
+</html>

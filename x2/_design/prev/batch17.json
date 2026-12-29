@@ -1,0 +1,31 @@
+{
+ "batch": "batch17",
+ "pages": [
+  "g1-prep/general/french/unite6/je-suis-grand.html",
+  "g1-prim/general/discover/axis2/world-around.html",
+  "g1-sec/general/arabic/values-lang/arab-values-language.html",
+  "g1-sec/general/geography/population/population.html",
+  "g2-prep/general/arabic/pronouns/pronouns.html",
+  "g2-prep/general/religion/tawhid/tawhid.html",
+  "g2-prim/general/english/unit5/my-day.html",
+  "g2-sec/arts/french/unite1/passe-compose.html",
+  "g2-sec/science-math/arabic/science/science-conscience.html",
+  "g2-sec/science-math/physics/projectile/projectile.html",
+  "g2-sec/science-sci/french/unite2/expression-ecrite.html",
+  "g3-prep/general/french/u1/loisirs.html",
+  "g3-prep/general/studies/geo-natural/world-geography.html",
+  "g3-sec/arts/arabic/grammar/mamnoo-sarf.html",
+  "g3-sec/arts/history/exam.html",
+  "g3-sec/science-math/chemistry/analysis/instrumental-analysis.html",
+  "g3-sec/science-math/french/exam.html",
+  "g3-sec/science-math/math-pure/geometry/line-space.html",
+  "g3-sec/science-math/physics/induction/self-mutual-induction.html",
+  "g3-sec/science-sci/biology/dna/genes-chromosomes.html",
+  "g3-sec/science-sci/chemistry/transition/transition-complexes.html",
+  "g3-sec/science-sci/physics/current-electricity/resistors-combo.html",
+  "g4-prim/general/english/unit2/my-community.html",
+  "g5-prim/general/arabic/exam.html",
+  "g5-prim/general/studies/exam.html"
+ ],
+ "count": 25
+}

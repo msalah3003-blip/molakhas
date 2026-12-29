@@ -1,0 +1,31 @@
+{
+ "batch": "batch19",
+ "pages": [
+  "g1-prep/general/math/exam.html",
+  "g1-prim/general/discover/axis4/communication.html",
+  "g1-sec/general/biology/cell/cell-structure.html",
+  "g1-sec/general/history/exam.html",
+  "g2-prep/general/english/exam.html",
+  "g2-prep/general/science/digestion/tissues-digestion.html",
+  "g2-prim/general/math/add-subtract/add-subtract-1000.html",
+  "g2-sec/arts/geography/development1/development1.html",
+  "g2-sec/science-math/chemistry/bonding/bonding.html",
+  "g2-sec/science-sci/arabic/dignity/human-dignity.html",
+  "g2-sec/science-sci/math/exponents/exponents.html",
+  "g3-prep/general/french/u3/restaurant.html",
+  "g3-prep/general/studies/history-french/french-campaign-prep.html",
+  "g3-sec/arts/arabic/literature/poetry-schools.html",
+  "g3-sec/arts/history/modern-state/modern-state.html",
+  "g3-sec/science-math/chemistry/analysis/titration.html",
+  "g3-sec/science-math/math-applied/dynamics-momentum/momentum.html",
+  "g3-sec/science-math/math-pure/geometry/sphere.html",
+  "g3-sec/science-math/physics/laser/laser-principle.html",
+  "g3-sec/science-sci/biology/exam.html",
+  "g3-sec/science-sci/chemistry/transition/transition-properties-trends.html",
+  "g3-sec/science-sci/physics/induction/faraday-law.html",
+  "g4-prim/general/english/unit4/egypt.html",
+  "g5-prim/general/arabic/reading/reading-water-life.html",
+  "g6-prim/general/arabic/exam.html"
+ ],
+ "count": 25
+}

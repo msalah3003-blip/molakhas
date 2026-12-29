@@ -1,0 +1,31 @@
+{
+ "batch": "batch21",
+ "pages": [
+  "g1-prep/general/math/numbers/integers-rationals.html",
+  "g1-prim/general/english/exam.html",
+  "g1-sec/general/biology/exam.html",
+  "g1-sec/general/history/intro/intro-civilization.html",
+  "g2-prep/general/english/unit2/digital-footprint.html",
+  "g2-prep/general/science/exam.html",
+  "g2-prim/general/math/geometry/geometry.html",
+  "g2-sec/arts/geography/environment/environment.html",
+  "g2-sec/science-math/chemistry/exam.html",
+  "g2-sec/science-sci/arabic/science/character-virtue.html",
+  "g2-sec/science-sci/math/logarithms/logarithms.html",
+  "g3-prep/general/french/u5/meteo.html",
+  "g3-prep/general/studies/history-ottoman/mamluks-ottomans.html",
+  "g3-sec/arts/arabic/rhetoric/poetic-experience.html",
+  "g3-sec/arts/philosophy/ethics/professional-ethics.html",
+  "g3-sec/science-math/chemistry/electrochemistry/electrolysis.html",
+  "g3-sec/science-math/math-applied/exam.html",
+  "g3-sec/science-math/math-pure/integral/areas.html",
+  "g3-sec/science-math/physics/magnetism/magnetic-force.html",
+  "g3-sec/science-sci/biology/hormones/plant-hormones.html",
+  "g3-sec/science-sci/english/novel/novel-skills.html",
+  "g3-sec/science-sci/physics/induction/motional-emf.html",
+  "g4-prim/general/math/add-subtract/add-subtract-strategies.html",
+  "g5-prim/general/english/unit1/plant-food.html",
+  "g6-prim/general/arabic/writing/hamza-writing.html"
+ ],
+ "count": 25
+}

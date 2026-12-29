@@ -1,0 +1,31 @@
+{
+ "batch": "batch18",
+ "pages": [
+  "g1-prep/general/math/algebra/algebra-expressions.html",
+  "g1-prim/general/discover/axis3/how-world-works.html",
+  "g1-sec/general/arabic/values/arab-values.html",
+  "g1-sec/general/history/egypt/egypt-civilization.html",
+  "g2-prep/general/arabic/taa/taa-writing.html",
+  "g2-prep/general/science/chemistry/simple-chemistry.html",
+  "g2-prim/general/english/unit6/healthy-lunches.html",
+  "g2-sec/arts/french/unite2/expression-ecrite.html",
+  "g2-sec/science-math/chemistry/atom/atomic-structure.html",
+  "g2-sec/science-sci/arabic/digital/digital-word.html",
+  "g2-sec/science-sci/math/exam.html",
+  "g3-prep/general/french/u2/invitation.html",
+  "g3-prep/general/studies/geo-population/population-geography.html",
+  "g3-sec/arts/arabic/grammar/nawasikh.html",
+  "g3-sec/arts/history/french-campaign/french-campaign.html",
+  "g3-sec/science-math/chemistry/analysis/qualitative-analysis.html",
+  "g3-sec/science-math/french/grammaire/fr-present.html",
+  "g3-sec/science-math/math-pure/geometry/plane.html",
+  "g3-sec/science-math/physics/laser/laser-applications.html",
+  "g3-sec/science-sci/biology/earth-sciences/biology-earth.html",
+  "g3-sec/science-sci/chemistry/transition/transition-elements.html",
+  "g3-sec/science-sci/physics/exam.html",
+  "g4-prim/general/english/unit3/animals-world.html",
+  "g5-prim/general/arabic/object/direct-object.html",
+  "g6-prim/general/arabic/definite/definite-indefinite.html"
+ ],
+ "count": 25
+}

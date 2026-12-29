@@ -1,0 +1,31 @@
+{
+ "batch": "batch10",
+ "pages": [
+  "g1-prep/general/english/unit5/future-dreams.html",
+  "g1-prep/general/studies/africa-natural/africa-natural.html",
+  "g1-prim/general/religion/rabbi/allah-rabbi.html",
+  "g1-sec/general/french/unite1/articles-nombres.html",
+  "g1-sec/general/physics/quantities/physical-quantities.html",
+  "g2-prep/general/math/geometry/geometry-prep2.html",
+  "g2-prim/general/discover/axis4/communication.html",
+  "g2-sec/arts/english/unit1/egypt-africa.html",
+  "g2-sec/arts/psychology/exam.html",
+  "g2-sec/science-math/math/functions/real-functions.html",
+  "g2-sec/science-sci/english/unit2/startups.html",
+  "g3-prep/general/english/unit1/personal-identity.html",
+  "g3-prep/general/science/exam.html",
+  "g3-prim/general/math/time-data/time-data.html",
+  "g3-sec/arts/french/grammaire/fr-present.html",
+  "g3-sec/science-math/arabic/grammar/nawasikh.html",
+  "g3-sec/science-math/english/novel/novel-theme-evidence.html",
+  "g3-sec/science-math/math-pure/calculus/inverse-derivative.html",
+  "g3-sec/science-math/physics/current-electricity/power-energy.html",
+  "g3-sec/science-sci/arabic/literature/poetry-schools.html",
+  "g3-sec/science-sci/chemistry/equilibrium/equilibrium-constant.html",
+  "g3-sec/science-sci/physics/atomic-spectra/hydrogen-spectrum.html",
+  "g3-sec/science-sci/physics/wave-particle/wave-particle-apps.html",
+  "g4-prim/general/science/motion/motion-stop.html",
+  "g5-prim/general/science/friction/slippery-sand.html"
+ ],
+ "count": 25
+}

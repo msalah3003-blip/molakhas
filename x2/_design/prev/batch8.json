@@ -1,0 +1,31 @@
+{
+ "batch": "batch8",
+ "pages": [
+  "g1-prep/general/english/unit3/role-models.html",
+  "g1-prep/general/science/matter/matter-properties.html",
+  "g1-prim/general/religion/exam.html",
+  "g1-sec/general/english/unit6/job-hunting.html",
+  "g1-sec/general/philosophy/thinking/human-thinking.html",
+  "g2-prep/general/math/algebra/algebra-prep2.html",
+  "g2-prim/general/discover/axis2/world-around.html",
+  "g2-sec/arts/arabic/science/science-conscience.html",
+  "g2-sec/arts/psychology/basics/definition-goals.html",
+  "g2-sec/science-math/math/exam.html",
+  "g2-sec/science-sci/english/exam.html",
+  "g3-prep/general/arabic/praise/praise-blame.html",
+  "g3-prep/general/religion/values/islamic-values.html",
+  "g3-prim/general/math/exam.html",
+  "g3-sec/arts/english/unit6/reported-questions.html",
+  "g3-sec/science-math/arabic/expression/writing-skills.html",
+  "g3-sec/science-math/english/exam.html",
+  "g3-sec/science-math/math-pure/calculus/continuity.html",
+  "g3-sec/science-math/physics/current-electricity/emf-circuit.html",
+  "g3-sec/science-sci/arabic/grammar/mamnoo-sarf.html",
+  "g3-sec/science-sci/chemistry/electrochemistry/electrolysis.html",
+  "g3-sec/science-sci/physics/ac-circuits/ac-resistor.html",
+  "g3-sec/science-sci/physics/wave-particle/photoelectric.html",
+  "g4-prim/general/science/energy/energy-motion.html",
+  "g5-prim/general/science/exam.html"
+ ],
+ "count": 25
+}

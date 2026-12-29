@@ -1,0 +1,31 @@
+{
+ "batch": "batch7",
+ "pages": [
+  "g1-prep/general/english/unit2/learning-to-learn.html",
+  "g1-prep/general/science/exam.html",
+  "g1-prim/general/math/time-data/time-data.html",
+  "g1-sec/general/english/unit5/technology-schools.html",
+  "g1-sec/general/philosophy/terms/terms-definition.html",
+  "g2-prep/general/french/unite6/tu-manges.html",
+  "g2-prim/general/discover/axis1/who-am-i.html",
+  "g2-sec/arts/arabic/science/character-virtue.html",
+  "g2-sec/arts/philosophy/logic/logic-basics.html",
+  "g2-sec/science-math/french/unite2/expression-ecrite.html",
+  "g2-sec/science-sci/chemistry/periodic/periodic-table.html",
+  "g3-prep/general/arabic/munada/munada.html",
+  "g3-prep/general/religion/systems/islamic-systems.html",
+  "g3-prim/general/math/division/division.html",
+  "g3-sec/arts/english/unit5/causative.html",
+  "g3-sec/science-math/arabic/exam.html",
+  "g3-sec/science-math/chemistry/transition/transition-properties-trends.html",
+  "g3-sec/science-math/math-pure/algebra/series-sum.html",
+  "g3-sec/science-math/physics/current-electricity/current-ohm.html",
+  "g3-sec/science-sci/arabic/expression/writing-skills.html",
+  "g3-sec/science-sci/chemistry/electrochemistry/electrode-potential.html",
+  "g3-sec/science-sci/physics/ac-circuits/ac-inductor.html",
+  "g3-sec/science-sci/physics/wave-particle/de-broglie.html",
+  "g4-prim/general/science/adaptation-plants/adaptation-plants.html",
+  "g5-prim/general/religion/path/path-of-faith.html"
+ ],
+ "count": 25
+}

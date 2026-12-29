@@ -1,0 +1,31 @@
+{
+ "batch": "batch16",
+ "pages": [
+  "g1-prep/general/french/unite4/bienvenue-au-college.html",
+  "g1-prim/general/discover/axis1/who-am-i.html",
+  "g1-sec/general/arabic/tolerance/tolerance.html",
+  "g1-sec/general/geography/location/location-surface.html",
+  "g2-prep/general/arabic/murab/murab-mabni.html",
+  "g2-prep/general/religion/society/muslim-society.html",
+  "g2-prim/general/english/unit4/sports.html",
+  "g2-sec/arts/french/unite1/futur-simple.html",
+  "g2-sec/science-math/arabic/science/character-virtue.html",
+  "g2-sec/science-math/physics/matter/matter-properties.html",
+  "g2-sec/science-sci/french/unite1/passe-compose.html",
+  "g3-prep/general/french/exam.html",
+  "g3-prep/general/studies/exam.html",
+  "g3-sec/arts/arabic/expression/writing-skills.html",
+  "g3-sec/arts/history/after-ww1/after-ww1.html",
+  "g3-sec/science-math/arabic/texts/poetry-analysis.html",
+  "g3-sec/science-math/english/unit6/reported-questions.html",
+  "g3-sec/science-math/math-pure/geometry/dot-cross.html",
+  "g3-sec/science-math/physics/induction/motional-emf.html",
+  "g3-sec/science-sci/biology/dna/dna-structure.html",
+  "g3-sec/science-sci/chemistry/organic/polymers.html",
+  "g3-sec/science-sci/physics/current-electricity/resistivity.html",
+  "g4-prim/general/english/unit1/five-senses.html",
+  "g5-prim/general/arabic/adverbs/purpose-adverb.html",
+  "g5-prim/general/studies/egypt-treasures/egypt-treasures.html"
+ ],
+ "count": 25
+}

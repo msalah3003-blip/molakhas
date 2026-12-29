@@ -1,0 +1,31 @@
+{
+ "batch": "batch5",
+ "pages": [
+  "g1-prep/general/english/exam.html",
+  "g1-prep/general/science/cell/cell-basics.html",
+  "g1-prim/general/math/numbers/numbers-10.html",
+  "g1-sec/general/english/unit1/egypt.html",
+  "g1-sec/general/philosophy/logic/logic-principles.html",
+  "g2-prep/general/french/unite4/ma-journee.html",
+  "g2-prim/general/arabic/reading/reading-fluency.html",
+  "g2-sec/arts/arabic/dignity/human-dignity.html",
+  "g2-sec/arts/philosophy/life/philosophy-religion-science.html",
+  "g2-sec/science-math/french/unite1/futur-simple.html",
+  "g2-sec/science-sci/chemistry/calc/chemical-calculations.html",
+  "g3-prep/general/arabic/hamza/hamza-middle-end.html",
+  "g3-prep/general/religion/purity/purity.html",
+  "g3-prim/general/discover/exam.html",
+  "g3-sec/arts/english/unit3/modal-verbs.html",
+  "g3-sec/lang-de/german/exam.html",
+  "g3-sec/science-math/chemistry/transition/transition-complexes.html",
+  "g3-sec/science-math/math-pure/algebra/matrices.html",
+  "g3-sec/science-math/physics/atomic-spectra/hydrogen-spectrum.html",
+  "g3-sec/science-math/physics/wave-particle/wave-particle-apps.html",
+  "g3-sec/science-sci/chemistry/analysis/qualitative-analysis.html",
+  "g3-sec/science-sci/french/grammaire/fr-present.html",
+  "g3-sec/science-sci/physics/modern-electronics/semiconductors.html",
+  "g4-prim/general/religion/generosity/generosity.html",
+  "g5-prim/general/religion/exam.html"
+ ],
+ "count": 25
+}

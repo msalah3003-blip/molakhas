@@ -1,0 +1,106 @@
+{
+ "batch": "batch1",
+ "count": 25,
+ "pages": [
+  {
+   "page": "g1-prep/general/arabic/exam.html",
+   "backup": "_design/prev/g1-prep/general/arabic/exam.html"
+  },
+  {
+   "page": "g1-prep/general/arabic/reading/reading-identity.html",
+   "backup": "_design/prev/g1-prep/general/arabic/reading/reading-identity.html"
+  },
+  {
+   "page": "g1-prep/general/religion/environment/environment.html",
+   "backup": "_design/prev/g1-prep/general/religion/environment/environment.html"
+  },
+  {
+   "page": "g1-prim/general/english/unit5/birthday.html",
+   "backup": "_design/prev/g1-prim/general/english/unit5/birthday.html"
+  },
+  {
+   "page": "g1-sec/general/chemistry/measure/chemistry-measurement.html",
+   "backup": "_design/prev/g1-sec/general/chemistry/measure/chemistry-measurement.html"
+  },
+  {
+   "page": "g1-sec/general/math/functions/functions.html",
+   "backup": "_design/prev/g1-sec/general/math/functions/functions.html"
+  },
+  {
+   "page": "g2-prep/general/english/unit6/young-innovators.html",
+   "backup": "_design/prev/g2-prep/general/english/unit6/young-innovators.html"
+  },
+  {
+   "page": "g2-prep/general/studies/exam.html",
+   "backup": "_design/prev/g2-prep/general/studies/exam.html"
+  },
+  {
+   "page": "g2-prim/general/religion/exam.html",
+   "backup": "_design/prev/g2-prim/general/religion/exam.html"
+  },
+  {
+   "page": "g2-sec/arts/history/arab/arab-civilization.html",
+   "backup": "_design/prev/g2-sec/arts/history/arab/arab-civilization.html"
+  },
+  {
+   "page": "g2-sec/science-math/english/unit2/startups.html",
+   "backup": "_design/prev/g2-sec/science-math/english/unit2/startups.html"
+  },
+  {
+   "page": "g2-sec/science-sci/biology/nutrition/nutrition-digestion.html",
+   "backup": "_design/prev/g2-sec/science-sci/biology/nutrition/nutrition-digestion.html"
+  },
+  {
+   "page": "g2-sec/science-sci/physics/linear/linear-motion.html",
+   "backup": "_design/prev/g2-sec/science-sci/physics/linear/linear-motion.html"
+  },
+  {
+   "page": "g3-prep/general/math/relations/relations-functions.html",
+   "backup": "_design/prev/g3-prep/general/math/relations/relations-functions.html"
+  },
+  {
+   "page": "g3-prim/general/arabic/work-hope/work-hope.html",
+   "backup": "_design/prev/g3-prim/general/arabic/work-hope/work-hope.html"
+  },
+  {
+   "page": "g3-sec/arts/english/exam.html",
+   "backup": "_design/prev/g3-sec/arts/english/exam.html"
+  },
+  {
+   "page": "g3-sec/arts/psychology/exam.html",
+   "backup": "_design/prev/g3-sec/arts/psychology/exam.html"
+  },
+  {
+   "page": "g3-sec/science-math/chemistry/equilibrium/le-chatelier.html",
+   "backup": "_design/prev/g3-sec/science-math/chemistry/equilibrium/le-chatelier.html"
+  },
+  {
+   "page": "g3-sec/science-math/math-pure/algebra/complex-numbers.html",
+   "backup": "_design/prev/g3-sec/science-math/math-pure/algebra/complex-numbers.html"
+  },
+  {
+   "page": "g3-sec/science-math/math-pure/integral/volumes.html",
+   "backup": "_design/prev/g3-sec/science-math/math-pure/integral/volumes.html"
+  },
+  {
+   "page": "g3-sec/science-math/physics/modern-electronics/semiconductors.html",
+   "backup": "_design/prev/g3-sec/science-math/physics/modern-electronics/semiconductors.html"
+  },
+  {
+   "page": "g3-sec/science-sci/biology/reproduction/reproduction-plants.html",
+   "backup": "_design/prev/g3-sec/science-sci/biology/reproduction/reproduction-plants.html"
+  },
+  {
+   "page": "g3-sec/science-sci/english/unit3/modal-verbs.html",
+   "backup": "_design/prev/g3-sec/science-sci/english/unit3/modal-verbs.html"
+  },
+  {
+   "page": "g3-sec/science-sci/physics/magnetism/magnetic-flux-density.html",
+   "backup": "_design/prev/g3-sec/science-sci/physics/magnetism/magnetic-flux-density.html"
+  },
+  {
+   "page": "g4-prim/general/math/multiply-divide/multiply-divide.html",
+   "backup": "_design/prev/g4-prim/general/math/multiply-divide/multiply-divide.html"
+  }
+ ]
+}

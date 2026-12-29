@@ -1,0 +1,31 @@
+{
+ "batch": "batch6",
+ "pages": [
+  "g1-prep/general/english/unit1/digital-world.html",
+  "g1-prep/general/science/energy/energy-sources.html",
+  "g1-prim/general/math/position/position.html",
+  "g1-sec/general/english/unit4/save-and-shine.html",
+  "g1-sec/general/philosophy/stance/philosophical-stance.html",
+  "g2-prep/general/french/unite5/dans-ma-ville.html",
+  "g2-prim/general/arabic/story/story-reading.html",
+  "g2-sec/arts/arabic/exam.html",
+  "g2-sec/arts/philosophy/logic/fallacies.html",
+  "g2-sec/science-math/french/unite1/passe-compose.html",
+  "g2-sec/science-sci/chemistry/exam.html",
+  "g3-prep/general/arabic/mamnoo/mamnoo-sarf-prep.html",
+  "g3-prep/general/religion/quran/quran-guidance.html",
+  "g3-prim/general/math/add-subtract/add-subtract.html",
+  "g3-sec/arts/english/unit4/adjectives.html",
+  "g3-sec/lang-de/german/grammatik/de-perfekt.html",
+  "g3-sec/science-math/chemistry/transition/transition-elements.html",
+  "g3-sec/science-math/math-pure/algebra/sequences.html",
+  "g3-sec/science-math/physics/atomic-spectra/x-rays.html",
+  "g3-sec/science-sci/arabic/exam.html",
+  "g3-sec/science-sci/chemistry/analysis/titration.html",
+  "g3-sec/science-sci/physics/ac-circuits/ac-capacitor-resonance.html",
+  "g3-sec/science-sci/physics/modern-electronics/transistor.html",
+  "g4-prim/general/science/adaptation-animals/adaptation-animals.html",
+  "g5-prim/general/religion/faith/faith.html"
+ ],
+ "count": 25
+}

@@ -1,0 +1,31 @@
+{
+ "batch": "batch2",
+ "pages": [
+  "g1-prep/general/arabic/verbs-object/transitive-verbs.html",
+  "g1-prep/general/religion/manners/manners.html",
+  "g1-prim/general/english/unit8/at-the-pyramid.html",
+  "g1-sec/general/chemistry/nano/nanotechnology.html",
+  "g1-sec/general/math/similarity/similarity.html",
+  "g2-prep/general/french/unite1/mes-vetements.html",
+  "g2-prim/general/arabic/exam.html",
+  "g2-prim/general/religion/tawakkul/tawakkul.html",
+  "g2-sec/arts/history/exam.html",
+  "g2-sec/science-math/english/unit4/disasters.html",
+  "g2-sec/science-sci/biology/transport/transport.html",
+  "g2-sec/science-sci/physics/projectile/projectile.html",
+  "g3-prep/general/math/trigonometry/trigonometry-prep3.html",
+  "g3-prim/general/discover/axis2/world-around-3.html",
+  "g3-sec/arts/english/novel/novel-theme-evidence.html",
+  "g3-sec/arts/psychology/intelligence/intelligence.html",
+  "g3-sec/science-math/chemistry/organic/alcohols-acids.html",
+  "g3-sec/science-math/math-pure/algebra/complex-roots.html",
+  "g3-sec/science-math/physics/ac-circuits/ac-inductor.html",
+  "g3-sec/science-math/physics/wave-particle/de-broglie.html",
+  "g3-sec/science-sci/biology/support-movement/movement-animals.html",
+  "g3-sec/science-sci/english/unit5/causative.html",
+  "g3-sec/science-sci/physics/magnetism/measuring-devices.html",
+  "g4-prim/general/religion/accepting/accepting-others.html",
+  "g5-prim/general/math/exam.html"
+ ],
+ "count": 25
+}

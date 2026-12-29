@@ -1,0 +1,31 @@
+{
+ "batch": "batch9",
+ "pages": [
+  "g1-prep/general/english/unit4/smart-choices.html",
+  "g1-prep/general/studies/africa-ecosystems/africa-ecosystems.html",
+  "g1-prim/general/religion/gratitude/gratitude-allah.html",
+  "g1-sec/general/french/exam.html",
+  "g1-sec/general/physics/exam.html",
+  "g2-prep/general/math/exam.html",
+  "g2-prim/general/discover/axis3/how-world-works.html",
+  "g2-sec/arts/english/exam.html",
+  "g2-sec/arts/psychology/basics/history-of-psychology.html",
+  "g2-sec/science-math/math/exponents/exponents.html",
+  "g2-sec/science-sci/english/unit1/egypt-africa.html",
+  "g3-prep/general/english/exam.html",
+  "g3-prep/general/science/cell-division/cell-division.html",
+  "g3-prim/general/math/length/length.html",
+  "g3-sec/arts/french/exam.html",
+  "g3-sec/science-math/arabic/grammar/mamnoo-sarf.html",
+  "g3-sec/science-math/english/novel/novel-skills.html",
+  "g3-sec/science-math/math-pure/calculus/derivative-rules.html",
+  "g3-sec/science-math/physics/current-electricity/kirchhoff.html",
+  "g3-sec/science-sci/arabic/grammar/nawasikh.html",
+  "g3-sec/science-sci/chemistry/electrochemistry/galvanic-cells.html",
+  "g3-sec/science-sci/physics/atomic-spectra/emission-absorption.html",
+  "g3-sec/science-sci/physics/wave-particle/quantum-planck.html",
+  "g4-prim/general/science/exam.html",
+  "g5-prim/general/science/food-relations/food-relations.html"
+ ],
+ "count": 25
+}

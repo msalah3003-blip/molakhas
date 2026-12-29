@@ -1,0 +1,31 @@
+{
+ "batch": "batch24",
+ "pages": [
+  "g1-prep/general/math/statistics/statistics.html",
+  "g1-prim/general/english/unit4/music.html",
+  "g1-sec/general/chemistry/exam.html",
+  "g1-sec/general/math/exam.html",
+  "g2-prep/general/english/unit5/around-the-world.html",
+  "g2-prep/general/studies/ecosystems/asia-europe-ecosystems.html",
+  "g2-prim/general/religion/blessings/blessings.html",
+  "g2-sec/arts/history/arab/arab-arts.html",
+  "g2-sec/science-math/english/unit1/egypt-africa.html",
+  "g2-sec/science-sci/biology/excretion/excretion.html",
+  "g2-sec/science-sci/physics/heat/heat.html",
+  "g3-prep/general/math/exam.html",
+  "g3-prim/general/arabic/qualities/good-qualities.html",
+  "g3-sec/arts/arabic/texts/poetry-analysis.html",
+  "g3-sec/arts/philosophy/logic/induction.html",
+  "g3-sec/science-math/chemistry/equilibrium/ionic-equilibrium-ph.html",
+  "g3-sec/science-math/math-pure/algebra/binomial.html",
+  "g3-sec/science-math/math-pure/integral/substitution.html",
+  "g3-sec/science-math/physics/modern-electronics/diode-rectifier.html",
+  "g3-sec/science-sci/biology/protein-synthesis/translation.html",
+  "g3-sec/science-sci/english/unit2/reported-speech.html",
+  "g3-sec/science-sci/physics/laser/laser-principle.html",
+  "g4-prim/general/math/measurement/measurement.html",
+  "g5-prim/general/english/unit4/our-world.html",
+  "g6-prim/general/english/unit2/our-nature.html"
+ ],
+ "count": 25
+}

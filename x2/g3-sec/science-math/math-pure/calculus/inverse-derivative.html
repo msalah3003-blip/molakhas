@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="tpl-d4">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مشتقة الدالة العكسية — الرياضيات البحتة | ملخّص</title>
+<meta name="description" content="إذا كانت الدالة عكسية، فمشتقة العكس هي مقلوب مشتقة الدالة الأصلية عند النقطة المتناظرة.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/molakhas/g3-sec/science-math/math-pure/calculus/inverse-derivative.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#4338ca">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ملخّص">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="مشتقة الدالة العكسية — الرياضيات البحتة | ملخّص">
+<meta property="og:description" content="إذا كانت الدالة عكسية، فمشتقة العكس هي مقلوب مشتقة الدالة الأصلية عند النقطة المتناظرة.">
+<meta property="og:url" content="https://msalah3003-blip.github.io/molakhas/g3-sec/science-math/math-pure/calculus/inverse-derivative.html">
+<meta property="og:image" content="https://msalah3003-blip.github.io/molakhas/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مشتقة الدالة العكسية — الرياضيات البحتة | ملخّص">
+<meta name="twitter:description" content="إذا كانت الدالة عكسية، فمشتقة العكس هي مقلوب مشتقة الدالة الأصلية عند النقطة المتناظرة.">
+<link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="ملخّص" href="../../../../feed.xml">
+<link rel="stylesheet" href="../../../../assets/style.css">
+<link rel="stylesheet" href="../../../../assets/tpl-d4.css?v=3">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"ملخّص","url":"https://msalah3003-blip.github.io/molakhas","description":"منصة ملخصات مصرية: دروس مشروحة، ملخصات، بنك أسئلة، اختبارات تفاعلية، ومذكرات مراجعة وليلة الامتحان لكل مادة وسنة دراسية."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"مشتقة الدالة العكسية","description":"إذا كانت الدالة عكسية، فمشتقة العكس هي مقلوب مشتقة الدالة الأصلية عند النقطة المتناظرة.","url":"https://msalah3003-blip.github.io/molakhas/g3-sec/science-math/math-pure/calculus/inverse-derivative.html","inLanguage":"ar","educationalLevel":"الصف الثالث الثانوي","learningResourceType":"درس وملخص","teaches":["إيجاد مشتقة الدالة العكسية من مشتقة الأصلية.","فهم العلاقة <bdi>dx/dy = 1/(dy/dx)</bdi>.","تطبيق القاعدة على الدوال العكسية المثلثية."],"timeRequired":"PT18M","isPartOf":{"@type":"Course","name":"الرياضيات البحتة","provider":{"@type":"EducationalOrganization","name":"ملخّص"}},"about":{"@type":"Thing","name":"الرياضيات البحتة"},"audience":{"@type":"EducationalAudience","educationalRole":"student"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Quiz","name":"اختبار: مشتقة الدالة العكسية","educationalLevel":"الصف الثالث الثانوي","numberOfQuestions":5,"inLanguage":"ar","hasPart":[{"@type":"Question","name":"<bdi>dx/dy</bdi> يساوي:","acceptedAnswer":{"@type":"Answer","text":"مقلوب <bdi>dy/dx</bdi>"}},{"@type":"Question","name":"مشتقة <bdi>sin⁻¹x</bdi> هي:","acceptedAnswer":{"@type":"Answer","text":"<bdi>1/√(1-x²)</bdi>"}},{"@type":"Question","name":"مشتقة <bdi>tan⁻¹x</bdi> هي:","acceptedAnswer":{"@type":"Answer","text":"<bdi>1/(1+x²)</bdi>"}},{"@type":"Question","name":"إذا كان <bdi>dy/dx = 5</bdi> عند نقطة، فإن <bdi>dx/dy</bdi> عندها:","acceptedAnswer":{"@type":"Answer","text":"<bdi>1/5</bdi>"}},{"@type":"Question","name":"مجال تعريف <bdi>sin⁻¹x</bdi> هو:","acceptedAnswer":{"@type":"Answer","text":"<bdi>-1 ≤ x ≤ 1</bdi>"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://msalah3003-blip.github.io/molakhas/"},{"@type":"ListItem","position":2,"name":"الصف الثالث الثانوي","item":"https://msalah3003-blip.github.io/molakhas/g3-sec/"},{"@type":"ListItem","position":3,"name":"الرياضيات البحتة","item":"https://msalah3003-blip.github.io/molakhas/g3-sec/science-math/math-pure/"},{"@type":"ListItem","position":4,"name":"التفاضل","item":"https://msalah3003-blip.github.io/molakhas/g3-sec/science-math/math-pure/calculus/"},{"@type":"ListItem","position":5,"name":"مشتقة الدالة العكسية","item":"https://msalah3003-blip.github.io/molakhas/g3-sec/science-math/math-pure/calculus/inverse-derivative.html"}]}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<div class="notice"><div class="wrap"><span aria-hidden="true">ⓘ</span><span>المنصة في مرحلة بناء المحتوى. المواد المعلّمة بـ«قريبًا» مُدرجة في الخريطة ولم تُكتب دروسها بعد.</span></div></div>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../../../../index.html"><span class="mark" aria-hidden="true">م</span>ملخّص</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">القائمة</button>
+    <nav class="site-nav" id="site-nav" aria-label="التنقل الرئيسي"><ul><li><a href="../../../../index.html">الرئيسية</a></li><li><a href="../../../../grades.html" aria-current="page">السنوات الدراسية</a></li><li><a href="../../../../g3-sec/index.html">الثالث الثانوي</a></li><li><a href="../../../../search.html">بحث</a></li><li><a href="../../../../about.html">عن المنصة</a></li></ul></nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap"><nav class="crumbs" aria-label="مسار التنقل"><a href="../../../../index.html">الرئيسية</a> / <a href="../../../../grades.html">السنوات الدراسية</a> / <a href="../../../../g3-sec/index.html">الصف الثالث الثانوي</a> / <a href="../../../../g3-sec/science-math/index.html">علمي رياضة</a> / <a href="../../../../g3-sec/science-math/math-pure/index.html">الرياضيات البحتة</a> / <a href="../../../../g3-sec/science-math/math-pure/calculus/index.html">التفاضل</a> / <span>مشتقة الدالة العكسية</span></nav></div>
+<div class="wrap">
+  <article class="item"><div class="d4-hero"><svg class="d4-orn" viewBox="0 0 900 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><radialGradient id="d4g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f0c979" stop-opacity=".30"/><stop offset="1" stop-color="#f0c979" stop-opacity="0"/></radialGradient></defs><circle class="glow" cx="700" cy="90" r="230" fill="url(#d4g)"/><path d="M120 330 C 300 250 600 250 780 330" fill="none" stroke="#f0c979" stroke-opacity=".18" stroke-width="1.5"/><path d="M150 360 C 320 290 580 290 750 360" fill="none" stroke="#f0c979" stroke-opacity=".12" stroke-width="1.5"/><path d="M180 390 C 340 330 560 330 720 390" fill="none" stroke="#f0c979" stroke-opacity=".08" stroke-width="1.5"/><circle class="m" cx="640" cy="70" r="2.5" fill="#f0c979" fill-opacity=".5"/><circle class="m" cx="760" cy="140" r="2" fill="#f0c979" fill-opacity=".5"/><circle class="m" cx="600" cy="150" r="3" fill="#f0c979" fill-opacity=".5"/><circle class="m" cx="820" cy="90" r="2" fill="#f0c979" fill-opacity=".5"/><circle class="m" cx="690" cy="200" r="2.5" fill="#f0c979" fill-opacity=".5"/><circle class="m" cx="740" cy="40" r="1.8" fill="#f0c979" fill-opacity=".5"/><circle class="m" cx="860" cy="180" r="2.2" fill="#f0c979" fill-opacity=".5"/><circle class="m" cx="560" cy="60" r="2" fill="#f0c979" fill-opacity=".5"/><circle class="m" cx="300" cy="120" r="2" fill="#f0c979" fill-opacity=".5"/><circle class="m" cx="180" cy="200" r="1.8" fill="#f0c979" fill-opacity=".5"/><circle class="m" cx="420" cy="90" r="2.4" fill="#f0c979" fill-opacity=".5"/><circle class="m" cx="90" cy="140" r="2" fill="#f0c979" fill-opacity=".5"/></svg>
+    <p><a class="tag" href="../../../../g3-sec/science-math/math-pure/index.html">الرياضيات البحتة — الصف الثالث الثانوي</a>
+    <span class="tag">التفاضل</span> <span class="tag"><bdi>18</bdi> دقيقة قراءة</span></p>
+    <h1>مشتقة الدالة العكسية</h1>
+    <p class="item-sub">إذا كانت الدالة عكسية، فمشتقة العكس هي مقلوب مشتقة الدالة الأصلية عند النقطة المتناظرة.</p></div>
+    <div class="toc">
+      <b>في هذه الصفحة</b>
+      <ol>
+        <li><a href="#goals">أهداف الدرس</a></li>
+        <li><a href="#explain">الشرح</a></li>
+        <li><a href="#summary">ملخص الدرس</a></li>
+        <li><a href="#bank">بنك الأسئلة</a></li>
+        <li><a href="#quiz">اختبر نفسك</a></li>
+        <li><a href="#review">مذكرة المراجعة</a></li>
+        <li><a href="#night">مذكرة ليلة الامتحان</a></li>
+      </ol>
+    </div>
+    <h2 id="goals"><span class="d5-motif" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" pathLength="1"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/><path d="M12 1.6v3M12 19.4v3M1.6 12h3M19.4 12h3"/></svg></span><span class="d4-n" aria-hidden="true">01</span>أهداف الدرس</h2>
+    <ul><li>إيجاد مشتقة الدالة العكسية من مشتقة الأصلية.</li><li>فهم العلاقة <bdi>dx/dy = 1/(dy/dx)</bdi>.</li><li>تطبيق القاعدة على الدوال العكسية المثلثية.</li></ul>
+    <h2 id="explain">
+<p>لو كانت y = f(x) دالة عكسية، فإن معكوسها x = f⁻¹(y). العلاقة الأساسية أن معدل التغير في اتجاه يساوي مقلوب معدل التغير في الاتجاه الآخر.</p>
+<p>dx/dy = 1 / (dy/dx) بشرط dy/dx ≠ 0</p>
+<p>هذه القاعدة تبدو بديهية لأن السرعة في اتجاه تساوي مقلوب السرعة في الاتجاه المعاكس، لكن تطبيقها يحتاج انتباهًا للنقطة التي نحسب عندها.</p>
+<p><b>مثال محلول.</b> إذا كان y = x³ + 1، أوجد dx/dy عند y = 9. أولًا dy/dx = 3x². عند y = 9 يكون x³ = 8 إذن x = 2. و dy/dx = 3 × 4 = 12، إذن dx/dy = 1/12.</p>
+<p>لاحظ الترتيب: نحسب المشتقة الأصلية عند x المقابل لـ y المطلوب، وليس عند y نفسه. هذا هو موضع الخطأ الشائع، ومن يخطئ فيه يحسب 3 × 81 ويحصل على رقم مختلف تمامًا.</p>
+<p><b>الصيغة العامة.</b> لكتابة القاعدة في صورة دالة في x، نفرض أن y = f⁻¹(x)، أي أن f(y) = x. باشتقاق الطرفين بالنسبة إلى x نحصل على:</p>
+<p>(f⁻¹)′(x) = 1 / f′(f⁻¹(x))</p>
+<p>معنى الصيغة: لتشتق العكس عند x، اشتق الأصل عند القيمة التي تعطي x. ولذلك تظهر f⁻¹(x) داخل المشتقة، وهي التي تربك الطالب الذي يبحث عن صيغة جاهزة بدل التعويض.</p>
+<p><b>الدوال العكسية المثلثية.</b> أشهر ثلاث نتائج تُحفظ مباشرة، ويمكن استخراجها بالقاعدة السابقة:</p>
+<p>d/dx sin⁻¹x = 1/√(1 - x²)، و d/dx cos⁻¹x = -1/√(1 - x²)، و d/dx tan⁻¹x = 1/(1 + x²)</p>
+<p>مجال sin⁻¹x و cos⁻¹x هو -1 ≤ x ≤ 1، ولذلك يظهر الجذر في المقام. لو خرجت عن هذا المجال فالتعبير غير معرّف، وهذا سؤال شائع: قيمة x التي لا تصلح للتعويض.</p>
+<p><b>لماذا الإشارة سالبة في cos⁻¹.</b> لأن جيب التمام دالة تناقصية على مجالها، فمعكوسها يتناقص أيضًا، ومشتقة الدالة المتناقصة سالبة. الإشارة ليست استثناءً يُحفظ، بل نتيجة لاتجاه الدالة.</p>
+<p><b>مثال محلول ثانٍ، بالصيغة العامة.</b> إذا كان f(x) = x² + 1 لـ x ≥ 0، أوجد مشتقة العكس عند x = 5. نجد f⁻¹(5) = 2 لأن 2² + 1 = 5. و f′(2) = 4، إذن (f⁻¹)′(5) = 1/4. لاحظ أننا لم نستخرج صيغة العكس أصلًا، وهذا هو مكسب القاعدة: تكفي المشتقة الأصلية.</p>
+<p><b>خطأ شائع ثالث.</b> تطبيق القاعدة عند نقطة لا تنتمي لمجال العكس، أو عند نقطة مشتقة الأصل فيها صفر. القاعدة تشترط dy/dx ≠ 0، وعند الصفر يكون ميل العكس رأسيًا ولا نهائيًا، وهو ما يُسأل عنه في أسئلة التمثيل البياني.</p>
+<p>اربط الدرس بما قبله: قاعدة السلسلة هي التي أنتجت هذه القاعدة أصلًا. ومن فهم اشتقاق الطرفين بالنسبة إلى x هنا، يفهم الاشتقاق الضمني في الدرس السابق بلا جهد إضافي.</p>
+
+<h2 id="summary"><span class="d5-motif" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" pathLength="1"><circle cx="8.2" cy="8.2" r="4.6"/><path d="M11.6 11.6 20 20"/><path d="M17.4 17.4l-2 2 2.2 2.2 2-2z"/></svg></span><span class="d4-n" aria-hidden="true">03</span>ملخص الدرس</h2>
+    <div class="note"><b>الخلاصة في نقاط</b><ul><li><bdi>dx/dy = 1/(dy/dx)</bdi> بشرط ألا تكون المشتقة صفرًا.</li><li>نحسب المشتقة الأصلية عند <bdi>x</bdi> المقابل للـ <bdi>y</bdi> المطلوب.</li><li><bdi>(f⁻¹)'(x) = 1/f'(f⁻¹(x))</bdi>.</li><li><bdi>(sin⁻¹x)' = 1/√(1-x²)</bdi>.</li><li><bdi>(cos⁻¹x)' = -1/√(1-x²)</bdi>.</li><li><bdi>(tan⁻¹x)' = 1/(1+x²)</bdi>.</li></ul></div>
+    <h2 id="bank"><span class="d5-motif" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" pathLength="1"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/><path d="M5.4 6.5h2.2M16.4 6.5h2.2M5.4 17.5h2.2"/></svg></span><span class="d4-n" aria-hidden="true">04</span>بنك الأسئلة</h2>
+    <p>أسئلة مفتوحة مع إجاباتها. حاول تحل بنفسك قبل ما تفتح الإجابة.</p>
+    <div class="faq"><details><summary>إذا كان &lt;bdi&gt;y = x² + 3&lt;/bdi&gt;، أوجد &lt;bdi&gt;dx/dy&lt;/bdi&gt; عند &lt;bdi&gt;x = 2&lt;/bdi&gt;.</summary><div class="ans"><p><bdi>dy/dx = 2x = 4</bdi>، إذن <bdi>dx/dy = 1/4</bdi>.</p></div></details><details><summary>ما مشتقة &lt;bdi&gt;tan⁻¹(2x)&lt;/bdi&gt;؟</summary><div class="ans"><p>بقاعدة السلسلة: <bdi>1/(1 + 4x²) × 2 = 2/(1 + 4x²)</bdi>.</p></div></details><details><summary>لماذا نشترط أن &lt;bdi&gt;dy/dx ≠ 0&lt;/bdi&gt;؟</summary><div class="ans"><p>لأن القسمة على صفر غير معرّفة. عند نقطة أفقية المماس لا تكون الدالة قابلة للعكس محليًا.</p></div></details><details><summary>ما مشتقة &lt;bdi&gt;sin⁻¹(x/2)&lt;/bdi&gt;؟</summary><div class="ans"><p>السلسلة: <bdi>1/√(1 - x²/4) × 1/2</bdi>. يمكن تبسيطها إلى <bdi>1/(2√(1 - x²/4))</bdi>.</p></div></details></div>
+    <h2 id="quiz"><span class="d5-motif" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" pathLength="1"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.3a2.9 2.9 0 1 1 3.6 2.8c-.6.2-.9.7-.9 1.3v.6"/><circle cx="11.9" cy="17.3" r="1.05" fill="currentColor" stroke="none"/></svg></span><span class="d4-n" aria-hidden="true">05</span>اختبر نفسك قبل الامتحان</h2>
+    <div class="quiz" id="quiz-box" aria-labelledby="quiz-t">
+  <h3 id="quiz-t" style="margin-top:0">اختبر نفسك قبل الامتحان</h3>
+  <form id="quiz-form">
+    <div class="q" id="q0">
+      <span class="qt">1. <bdi>dx/dy</bdi> يساوي:</span>
+      <label class="opt"><input type="radio" name="q0" value="0"><span><bdi>dy/dx</bdi></span></label><label class="opt"><input type="radio" name="q0" value="1"><span>مقلوب <bdi>dy/dx</bdi></span></label><label class="opt"><input type="radio" name="q0" value="2"><span>سالب <bdi>dy/dx</bdi></span></label><label class="opt"><input type="radio" name="q0" value="3"><span>مربع <bdi>dy/dx</bdi></span></label>
+      <p class="why" id="why0" style="display:none">الإجابة الصحيحة: <b>مقلوب <bdi>dy/dx</bdi></b> — العلاقة العكسية بين معدلي التغير.</p>
+    </div><div class="q" id="q1">
+      <span class="qt">2. مشتقة <bdi>sin⁻¹x</bdi> هي:</span>
+      <label class="opt"><input type="radio" name="q1" value="0"><span><bdi>1/√(1-x²)</bdi></span></label><label class="opt"><input type="radio" name="q1" value="1"><span><bdi>-1/√(1-x²)</bdi></span></label><label class="opt"><input type="radio" name="q1" value="2"><span><bdi>1/(1+x²)</bdi></span></label><label class="opt"><input type="radio" name="q1" value="3"><span><bdi>cos x</bdi></span></label>
+      <p class="why" id="why1" style="display:none">الإجابة الصحيحة: <b><bdi>1/√(1-x²)</bdi></b> — قاعدة مشتقة معكوس الجيب.</p>
+    </div><div class="q" id="q2">
+      <span class="qt">3. مشتقة <bdi>tan⁻¹x</bdi> هي:</span>
+      <label class="opt"><input type="radio" name="q2" value="0"><span><bdi>sec²x</bdi></span></label><label class="opt"><input type="radio" name="q2" value="1"><span><bdi>1/(1+x²)</bdi></span></label><label class="opt"><input type="radio" name="q2" value="2"><span><bdi>1/√(1-x²)</bdi></span></label><label class="opt"><input type="radio" name="q2" value="3"><span><bdi>-1/(1+x²)</bdi></span></label>
+      <p class="why" id="why2" style="display:none">الإجابة الصحيحة: <b><bdi>1/(1+x²)</bdi></b> — هذه قاعدة معكوس الظل.</p>
+    </div><div class="q" id="q3">
+      <span class="qt">4. إذا كان <bdi>dy/dx = 5</bdi> عند نقطة، فإن <bdi>dx/dy</bdi> عندها:</span>
+      <label class="opt"><input type="radio" name="q3" value="0"><span>5</span></label><label class="opt"><input type="radio" name="q3" value="1"><span>-5</span></label><label class="opt"><input type="radio" name="q3" value="2"><span><bdi>1/5</bdi></span></label><label class="opt"><input type="radio" name="q3" value="3"><span>25</span></label>
+      <p class="why" id="why3" style="display:none">الإجابة الصحيحة: <b><bdi>1/5</bdi></b> — مقلوب المشتقة.</p>
+    </div><div class="q" id="q4">
+      <span class="qt">5. مجال تعريف <bdi>sin⁻¹x</bdi> هو:</span>
+      <label class="opt"><input type="radio" name="q4" value="0"><span>كل الأعداد الحقيقية</span></label><label class="opt"><input type="radio" name="q4" value="1"><span><bdi>-1 ≤ x ≤ 1</bdi></span></label><label class="opt"><input type="radio" name="q4" value="2"><span><bdi>x > 0</bdi></span></label><label class="opt"><input type="radio" name="q4" value="3"><span><bdi>x ≥ 1</bdi></span></label>
+      <p class="why" id="why4" style="display:none">الإجابة الصحيحة: <b><bdi>-1 ≤ x ≤ 1</bdi></b> — لأن الجيب لا يخرج عن المدى من -1 إلى 1.</p>
+    </div>
+    <div class="quiz-actions">
+      <button type="submit">صحّح الاختبار</button>
+      <button type="button" class="ghost" id="quiz-again" style="display:none">أعد المحاولة</button>
+      <p class="quiz-result" id="quiz-result" role="status"></p>
+    </div>
+  </form>
+</div>
+<script type="application/json" id="quiz-data">[{"answer":1},{"answer":0},{"answer":1},{"answer":2},{"answer":1}]</script>
+    <h2 id="review"><span class="d5-motif" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" pathLength="1"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.4 3.6v4.2h-4.2"/><path d="M12 8v4.4l3 1.8"/></svg></span><span class="d4-n" aria-hidden="true">06</span>مذكرة المراجعة</h2>
+    <div class="prose"><ul><li>القاعدة قصيرة: مقلوب المشتقة. المهم هو النقطة التي تحسب عندها.</li><li>لإيجاد <bdi>x</bdi> المقابل لـ <bdi>y</bdi>، عوّض في الدالة الأصلية.</li><li>احفظ مشتقات المعكوسات الثلاثة مع الإشارات.</li><li>مع معكوس مثلثي فيه معامل، لا تنسَ قاعدة السلسلة.</li></ul></div>
+    <h2 id="night"><span class="d5-motif" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" pathLength="1"><path d="M20.2 14.6A8.6 8.6 0 1 1 9.4 3.8a6.9 6.9 0 0 0 10.8 10.8z"/><path d="M17.6 4.2l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z" fill="currentColor" stroke="none"/></svg></span><span class="d4-n" aria-hidden="true">07</span>مذكرة ليلة الامتحان</h2>
+    <div class="note"><b>آخر ساعة قبل الامتحان</b><ul><li><bdi>dx/dy = 1/(dy/dx)</bdi>.</li><li>حدد <bdi>x</bdi> من <bdi>y</bdi> قبل الحساب.</li><li><bdi>(sin⁻¹x)' = 1/√(1-x²)</bdi>.</li><li><bdi>(cos⁻¹x)' = -1/√(1-x²)</bdi>.</li><li><bdi>(tan⁻¹x)' = 1/(1+x²)</bdi>.</li></ul></div>
+    <div class="pdf-row">
+    <a class="pdf-link" href="../../../../assets/pdf/math-pure-inverse-derivative.pdf" download>تحميل مذكرة المراجعة وليلة الامتحان (PDF)</a><a class="pdf-link" href="/molakhas/print/math-pure-inverse-derivative.html">نسخة للطباعة في المتصفح</a>
+  </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+    <a href="../../../../g3-sec/science-math/math-pure/calculus/trig-derivative.html">→ السابق: مشتقات الدوال المثلثية</a>
+    <a href="../../../../g3-sec/science-math/math-pure/calculus/related-rates.html">التالي: المعدلات الزمنية المرتبطة ←</a>
+  </nav>
+    <h2><span class="d5-motif" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" pathLength="1"><path d="M4 6.5l1.6 1.6L8.4 5"/><path d="M4 13l1.6 1.6L8.4 11.4"/><path d="M11 7h9M11 13.5h9M11 19.5h9"/></svg></span><span class="d4-n" aria-hidden="true">08</span>روابط تهمك</h2>
+    <ul>
+      <li><a href="../../../../memos/g3-sec.html">كل مذكرات الصف الثالث الثانوي (PDF)</a></li>
+      <li><a href="../../../../g3-sec/science-math/math-pure/index.html">كل دروس الرياضيات البحتة</a></li>
+      <li><a href="https://msalah3003-blip.github.io/adawatik/student-tools.html">حاسبات الطالب: المعدل التراكمي، النسبة، الدرجة المطلوبة، والعد التنازلي</a></li>
+      <li><a href="../../../../g3-sec/science-math/math-pure/algebra/complex-numbers.html">الأعداد المركبة: التعريف والعمليات</a></li>
+      <li><a href="../../../../g3-sec/science-math/math-pure/calculus/continuity.html">الاتصال</a></li>
+      <li><a href="../../../../g3-sec/science-math/math-pure/calculus/derivative-rules.html">الاشتقاق وقواعده</a></li>
+      <li><a href="../../../../g3-sec/science-math/math-pure/integral/definite.html">التكامل المحدود</a></li>
+    </ul>
+  </article>
+</div>
+
+
+</main>
+<footer class="site-footer">
+
+
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>ملخّص</h4>
+        <p>منصة تعليمية مصرية: شرح مبسّط، ملخصات، واختبارات تفاعلية لكل درس.</p>
+        <p><a href="mailto:"></a></p>
+      </div>
+      <div><h4>أقسام</h4><ul><li><a href="../../../../g3-sec/index.html">الثالث الثانوي</a></li><li><a href="../../../../grades.html">كل السنوات</a></li><li><a href="../../../../g3-sec/science-math/index.html">المواد</a></li><li><a href="../../../../search.html">بحث</a></li></ul></div>
+      <div>
+        <h4>روابط</h4>
+        <ul>
+          <li><a href="../../../../about.html">عن الموقع</a></li>
+          <li><a href="../../../../contact.html">تواصل معنا</a></li>
+          <li><a href="../../../../search.html">بحث</a></li>
+          <li><a href="../../../../privacy.html">سياسة الخصوصية</a></li>
+          <li><a href="../../../../terms.html">شروط الاستخدام</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="foot-bottom">
+      <span>© <span class="ltr">2026</span> ملخّص — جميع الحقوق محفوظة.</span>
+      <span>محتوى أصلي مكتوب للمنصة.</span>
+    </div>
+  </div>
+<p class="ow-network-link" style="margin:18px 0 0;font-size:14px"><a href="https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/">على رأس كل دقيقة — أخبار مشروحة بالعربي بمصادرها</a></p>
+</footer>
+<script src="../../../../assets/app.js" defer></script>
+
+<script>(function(){var s=document.createElement('div');s.className='d5-spine';s.innerHTML='<i></i>';
+document.body.appendChild(s);var f=s.firstChild,o=document.querySelector('.d4-hero .d4-orn');
+function u(){var h=document.documentElement.scrollHeight-window.innerHeight;
+f.style.height=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';
+if(o){o.style.transform='translate3d(0,'+Math.min(60,window.scrollY*0.06)+'px,0)';}}
+addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){
+if(e.isIntersecting){e.target.classList.add('d5-in');io.unobserve(e.target);}});},{rootMargin:'-8% 0px -12% 0px'});
+document.querySelectorAll('h2').forEach(function(h){io.observe(h);});}
+else{document.querySelectorAll('h2').forEach(function(h){h.classList.add('d5-in');});}})();</script>
+
+<div class="ad-slot a" data-ad-slot="a" style="margin:18px 0;text-align:center;overflow:hidden;min-height:90px"><script>atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div><div class="ad-slot b" data-ad-slot="b" style="margin:18px 0;text-align:center;overflow:hidden;min-height:250px"><script>atOptions = { 'key' : '8447dd9fe112fc63f9d6cfebd56a6566', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8447dd9fe112fc63f9d6cfebd56a6566"></script></div><div class="ad-slot a" data-ad-slot="a" style="margin:18px 0;text-align:center;overflow:hidden;min-height:90px"><script>atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div><script>(function(s){s.dataset.zone='12515460',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script><script>(function(s){s.dataset.zone='12515464',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script><script>(function(s){s.dataset.zone='12515465',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script><script>(function(s){s.dataset.zone='12515469',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+</body>
+</html>

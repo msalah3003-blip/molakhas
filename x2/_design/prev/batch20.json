@@ -1,0 +1,31 @@
+{
+ "batch": "batch20",
+ "pages": [
+  "g1-prep/general/math/geometry/angles-parallel.html",
+  "g1-prim/general/discover/exam.html",
+  "g1-sec/general/biology/diversity/life-diversity.html",
+  "g1-sec/general/history/greece-rome/greece-rome.html",
+  "g2-prep/general/english/unit1/gen-alpha.html",
+  "g2-prep/general/science/environment/environment-balance.html",
+  "g2-prim/general/math/exam.html",
+  "g2-sec/arts/geography/development2/development2.html",
+  "g2-sec/science-math/chemistry/calc/chemical-calculations.html",
+  "g2-sec/science-sci/arabic/exam.html",
+  "g2-sec/science-sci/math/functions/real-functions.html",
+  "g3-prep/general/french/u4/recette.html",
+  "g3-prep/general/studies/history-mohamed-ali/mohamed-ali-prep.html",
+  "g3-sec/arts/arabic/reading/reading-skills.html",
+  "g3-sec/arts/history/orabi/orabi-ww1.html",
+  "g3-sec/science-math/chemistry/electrochemistry/electrode-potential.html",
+  "g3-sec/science-math/math-applied/dynamics-motion/linear-motion.html",
+  "g3-sec/science-math/math-pure/geometry/vectors-space.html",
+  "g3-sec/science-math/physics/magnetism/magnetic-flux-density.html",
+  "g3-sec/science-sci/biology/hormones/animal-hormones.html",
+  "g3-sec/science-sci/english/exam.html",
+  "g3-sec/science-sci/physics/induction/lenz-generator-transformer.html",
+  "g4-prim/general/english/unit5/day-at-work.html",
+  "g5-prim/general/english/exam.html",
+  "g6-prim/general/arabic/five-nouns/five-nouns.html"
+ ],
+ "count": 25
+}

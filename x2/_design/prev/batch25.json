@@ -1,0 +1,31 @@
+{
+ "batch": "batch25",
+ "pages": [
+  "g1-prep/general/religion/exam.html",
+  "g1-prim/general/english/unit7/at-home.html",
+  "g1-sec/general/chemistry/mole/mole.html",
+  "g1-sec/general/math/parallel/parallel-lines.html",
+  "g2-prep/general/french/exam.html",
+  "g2-prep/general/studies/natural/asia-europe-natural.html",
+  "g2-prim/general/religion/honesty/honesty.html",
+  "g2-sec/arts/history/arab/arab-sciences.html",
+  "g2-sec/science-math/english/unit3/sdg.html",
+  "g2-sec/science-sci/biology/respiration/respiration.html",
+  "g2-sec/science-sci/physics/matter/matter-properties.html",
+  "g3-prep/general/math/statistics/statistics-prep3.html",
+  "g3-prim/general/discover/axis1/who-am-i-3.html",
+  "g3-sec/arts/english/novel/novel-skills.html",
+  "g3-sec/arts/psychology/growth/growth.html",
+  "g3-sec/science-math/chemistry/exam.html",
+  "g3-sec/science-math/math-pure/algebra/complex-polar.html",
+  "g3-sec/science-math/physics/ac-circuits/ac-capacitor-resonance.html",
+  "g3-sec/science-math/physics/modern-electronics/transistor.html",
+  "g3-sec/science-sci/biology/reproduction/reproduction-types.html",
+  "g3-sec/science-sci/english/unit4/adjectives.html",
+  "g3-sec/science-sci/physics/magnetism/magnetic-force.html",
+  "g4-prim/general/math/place-value/place-value.html",
+  "g5-prim/general/math/decimal-ops/decimal-mult-div.html",
+  "g5-prim/general/math/decimals-place/decimals-place.html"
+ ],
+ "count": 25
+}

@@ -1,0 +1,31 @@
+{
+ "batch": "batch4",
+ "pages": [
+  "g1-prep/general/arabic/writing/writing-future.html",
+  "g1-prep/general/religion/mercy/mercy.html",
+  "g1-prim/general/math/exam.html",
+  "g1-sec/general/english/exam.html",
+  "g1-sec/general/philosophy/exam.html",
+  "g2-prep/general/french/unite3/le-train.html",
+  "g2-prim/general/arabic/nasheed/nasheed.html",
+  "g2-sec/arts/arabic/digital/digital-word.html",
+  "g2-sec/arts/philosophy/life/philosophical-attitude.html",
+  "g2-sec/science-math/french/exam.html",
+  "g2-sec/science-sci/chemistry/bonding/bonding.html",
+  "g3-prep/general/arabic/exam.html",
+  "g3-prep/general/religion/exam.html",
+  "g3-prim/general/discover/axis4/communication-3.html",
+  "g3-sec/arts/english/unit2/reported-speech.html",
+  "g3-sec/arts/psychology/study/study-skills.html",
+  "g3-sec/science-math/chemistry/organic/polymers.html",
+  "g3-sec/science-math/math-pure/algebra/determinants.html",
+  "g3-sec/science-math/physics/atomic-spectra/emission-absorption.html",
+  "g3-sec/science-math/physics/wave-particle/quantum-planck.html",
+  "g3-sec/science-sci/chemistry/analysis/instrumental-analysis.html",
+  "g3-sec/science-sci/french/exam.html",
+  "g3-sec/science-sci/physics/modern-electronics/diode-rectifier.html",
+  "g4-prim/general/religion/exam.html",
+  "g5-prim/general/math/number-relations/number-relations.html"
+ ],
+ "count": 25
+}

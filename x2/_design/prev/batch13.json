@@ -1,0 +1,31 @@
+{
+ "batch": "batch13",
+ "pages": [
+  "g1-prep/general/french/unite1/bonjour.html",
+  "g1-prep/general/studies/exam.html",
+  "g1-sec/general/arabic/exam.html",
+  "g1-sec/general/geography/climate/climate.html",
+  "g2-prep/general/arabic/alif/alif-layyina.html",
+  "g2-prep/general/religion/chastity/chastity.html",
+  "g2-prim/general/english/unit1/meet-my-family.html",
+  "g2-sec/arts/english/unit4/disasters.html",
+  "g2-sec/science-math/arabic/digital/digital-word.html",
+  "g2-sec/science-math/physics/exam.html",
+  "g2-sec/science-sci/english/unit5/media.html",
+  "g3-prep/general/english/unit4/screen-time.html",
+  "g3-prep/general/science/motion/motion.html",
+  "g3-prim/general/religion/friendship/friendship.html",
+  "g3-sec/arts/geography/intro/geopolitics-intro.html",
+  "g3-sec/science-math/arabic/rhetoric/poetic-experience.html",
+  "g3-sec/science-math/english/unit3/modal-verbs.html",
+  "g3-sec/science-math/math-pure/calculus/related-rates.html",
+  "g3-sec/science-math/physics/exam.html",
+  "g3-sec/science-sci/arabic/rhetoric/poetic-image.html",
+  "g3-sec/science-sci/chemistry/exam.html",
+  "g3-sec/science-sci/physics/current-electricity/emf-circuit.html",
+  "g4-prim/general/arabic/family/family-time.html",
+  "g4-prim/general/studies/exam.html",
+  "g5-prim/general/studies/ancient-civilization/ancient-civilization.html"
+ ],
+ "count": 25
+}

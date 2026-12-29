@@ -1,0 +1,31 @@
+{
+ "batch": "batch14",
+ "pages": [
+  "g1-prep/general/french/unite2/je-suis-egyptien.html",
+  "g1-prim/general/arabic/exam.html",
+  "g1-sec/general/arabic/science/science-ethics.html",
+  "g1-sec/general/geography/economy/economic-activities.html",
+  "g2-prep/general/arabic/conditionals/conditionals.html",
+  "g2-prep/general/religion/courage/courage.html",
+  "g2-prim/general/english/unit2/my-body.html",
+  "g2-sec/arts/english/unit5/media.html",
+  "g2-sec/science-math/arabic/dignity/human-dignity.html",
+  "g2-sec/science-math/physics/heat/heat.html",
+  "g2-sec/science-sci/french/exam.html",
+  "g3-prep/general/english/unit5/design-thinking.html",
+  "g3-prep/general/science/reproduction/reproduction-prep.html",
+  "g3-prim/general/religion/trust/trust.html",
+  "g3-sec/arts/geography/state/state-power.html",
+  "g3-sec/science-math/arabic/rhetoric/poetic-image.html",
+  "g3-sec/science-math/english/unit4/adjectives.html",
+  "g3-sec/science-math/math-pure/calculus/trig-derivative.html",
+  "g3-sec/science-math/physics/induction/faraday-law.html",
+  "g3-sec/science-sci/arabic/story/story-skills.html",
+  "g3-sec/science-sci/chemistry/organic/alcohols-acids.html",
+  "g3-sec/science-sci/physics/current-electricity/kirchhoff.html",
+  "g4-prim/general/arabic/letter/letter-from-children.html",
+  "g4-prim/general/studies/maps/maps.html",
+  "g5-prim/general/studies/egypt-location/egypt-location.html"
+ ],
+ "count": 25
+}

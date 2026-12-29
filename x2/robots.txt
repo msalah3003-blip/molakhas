@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /search.html
+Disallow: /print/
+Disallow: /_design/prev/
+
+Sitemap: https://msalah3003-blip.github.io/molakhas/sitemap.xml

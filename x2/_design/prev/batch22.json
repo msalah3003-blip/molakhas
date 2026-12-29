@@ -1,0 +1,31 @@
+{
+ "batch": "batch22",
+ "pages": [
+  "g1-prep/general/math/proportion/proportion.html",
+  "g1-prim/general/english/unit1/hello.html",
+  "g1-sec/general/biology/intro/what-is-biology.html",
+  "g1-sec/general/history/iraq/mesopotamia.html",
+  "g2-prep/general/english/unit3/facing-challenges.html",
+  "g2-prep/general/studies/civilizations/ancient-civilizations.html",
+  "g2-prim/general/math/measurement/measurement.html",
+  "g2-sec/arts/geography/exam.html",
+  "g2-sec/science-math/chemistry/periodic/periodic-table.html",
+  "g2-sec/science-sci/arabic/science/science-conscience.html",
+  "g2-sec/science-sci/math/transformations/function-transformations.html",
+  "g3-prep/general/french/u6/description.html",
+  "g3-prim/general/arabic/country/love-country.html",
+  "g3-sec/arts/arabic/rhetoric/poetic-image.html",
+  "g3-sec/arts/philosophy/exam.html",
+  "g3-sec/science-math/chemistry/electrochemistry/galvanic-cells.html",
+  "g3-sec/science-math/math-applied/statics-equilibrium/equilibrium.html",
+  "g3-sec/science-math/math-pure/integral/definite.html",
+  "g3-sec/science-math/physics/magnetism/measuring-devices.html",
+  "g3-sec/science-sci/biology/immunity/immunity.html",
+  "g3-sec/science-sci/english/novel/novel-theme-evidence.html",
+  "g3-sec/science-sci/physics/induction/self-mutual-induction.html",
+  "g4-prim/general/math/area-perimeter/area-perimeter.html",
+  "g5-prim/general/english/unit2/healthy.html",
+  "g6-prim/general/english/exam.html"
+ ],
+ "count": 25
+}

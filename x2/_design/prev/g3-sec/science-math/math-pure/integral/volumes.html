@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الحجوم الدورانية — الرياضيات البحتة | ملخّص</title>
+<meta name="description" content="عندما يدور منحنى حول محور، تتولد مادة صلبة يمكن حساب حجمها بتكامل مربع الدالة.">
+<link rel="canonical" href="https://msalah3003-blip.github.io/molakhas/g3-sec/science-math/math-pure/integral/volumes.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#4338ca">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ملخّص">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="الحجوم الدورانية — الرياضيات البحتة | ملخّص">
+<meta property="og:description" content="عندما يدور منحنى حول محور، تتولد مادة صلبة يمكن حساب حجمها بتكامل مربع الدالة.">
+<meta property="og:url" content="https://msalah3003-blip.github.io/molakhas/g3-sec/science-math/math-pure/integral/volumes.html">
+<meta property="og:image" content="https://msalah3003-blip.github.io/molakhas/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="الحجوم الدورانية — الرياضيات البحتة | ملخّص">
+<meta name="twitter:description" content="عندما يدور منحنى حول محور، تتولد مادة صلبة يمكن حساب حجمها بتكامل مربع الدالة.">
+<link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="ملخّص" href="../../../../feed.xml">
+<link rel="stylesheet" href="../../../../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"ملخّص","url":"https://msalah3003-blip.github.io/molakhas","description":"منصة ملخصات مصرية: دروس مشروحة، ملخصات، بنك أسئلة، اختبارات تفاعلية، ومذكرات مراجعة وليلة الامتحان لكل مادة وسنة دراسية."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"الحجوم الدورانية","description":"عندما يدور منحنى حول محور، تتولد مادة صلبة يمكن حساب حجمها بتكامل مربع الدالة.","url":"https://msalah3003-blip.github.io/molakhas/g3-sec/science-math/math-pure/integral/volumes.html","inLanguage":"ar","educationalLevel":"الصف الثالث الثانوي","learningResourceType":"درس وملخص","teaches":["تطبيق طريقة الأقراص.","إعداد التكامل للحجم.","حساب الحجم في مسائل مباشرة."],"timeRequired":"PT20M","isPartOf":{"@type":"Course","name":"الرياضيات البحتة","provider":{"@type":"EducationalOrganization","name":"ملخّص"}},"about":{"@type":"Thing","name":"الرياضيات البحتة"},"audience":{"@type":"EducationalAudience","educationalRole":"student"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Quiz","name":"اختبار: الحجوم الدورانية","educationalLevel":"الصف الثالث الثانوي","numberOfQuestions":5,"inLanguage":"ar","hasPart":[{"@type":"Question","name":"صيغة الحجم بطريقة الأقراص هي:","acceptedAnswer":{"@type":"Answer","text":"<bdi>π∫f² dx</bdi>"}},{"@type":"Question","name":"حجم دوران <bdi>y = x</bdi> من 0 إلى 2 هو:","acceptedAnswer":{"@type":"Answer","text":"<bdi>8π/3</bdi>"}},{"@type":"Question","name":"الخطأ الشائع في حساب الحجم هو:","acceptedAnswer":{"@type":"Answer","text":"كل ما سبق وارد"}},{"@type":"Question","name":"وحدة الحجم تكون:","acceptedAnswer":{"@type":"Answer","text":"مكعبة"}},{"@type":"Question","name":"عند الدوران حول المحور الرأسي نكامل بالنسبة إلى:","acceptedAnswer":{"@type":"Answer","text":"<bdi>y</bdi>"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://msalah3003-blip.github.io/molakhas/"},{"@type":"ListItem","position":2,"name":"الصف الثالث الثانوي","item":"https://msalah3003-blip.github.io/molakhas/g3-sec/"},{"@type":"ListItem","position":3,"name":"الرياضيات البحتة","item":"https://msalah3003-blip.github.io/molakhas/g3-sec/science-math/math-pure/"},{"@type":"ListItem","position":4,"name":"التكامل","item":"https://msalah3003-blip.github.io/molakhas/g3-sec/science-math/math-pure/integral/"},{"@type":"ListItem","position":5,"name":"الحجوم الدورانية","item":"https://msalah3003-blip.github.io/molakhas/g3-sec/science-math/math-pure/integral/volumes.html"}]}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<div class="notice"><div class="wrap"><span aria-hidden="true">ⓘ</span><span>المنصة في مرحلة بناء المحتوى. المواد المعلّمة بـ«قريبًا» مُدرجة في الخريطة ولم تُكتب دروسها بعد.</span></div></div>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../../../../index.html"><span class="mark" aria-hidden="true">م</span>ملخّص</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">القائمة</button>
+    <nav class="site-nav" id="site-nav" aria-label="التنقل الرئيسي"><ul><li><a href="../../../../index.html">الرئيسية</a></li><li><a href="../../../../grades.html" aria-current="page">السنوات الدراسية</a></li><li><a href="../../../../g3-sec/index.html">الثالث الثانوي</a></li><li><a href="../../../../search.html">بحث</a></li><li><a href="../../../../about.html">عن المنصة</a></li></ul></nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap"><nav class="crumbs" aria-label="مسار التنقل"><a href="../../../../index.html">الرئيسية</a> / <a href="../../../../grades.html">السنوات الدراسية</a> / <a href="../../../../g3-sec/index.html">الصف الثالث الثانوي</a> / <a href="../../../../g3-sec/science-math/index.html">علمي رياضة</a> / <a href="../../../../g3-sec/science-math/math-pure/index.html">الرياضيات البحتة</a> / <a href="../../../../g3-sec/science-math/math-pure/integral/index.html">التكامل</a> / <span>الحجوم الدورانية</span></nav></div>
+<div class="wrap">
+  <article class="item">
+    <p><a class="tag" href="../../../../g3-sec/science-math/math-pure/index.html">الرياضيات البحتة — الصف الثالث الثانوي</a>
+    <span class="tag">التكامل</span> <span class="tag"><bdi>20</bdi> دقيقة قراءة</span></p>
+    <h1>الحجوم الدورانية</h1>
+    <p class="item-sub">عندما يدور منحنى حول محور، تتولد مادة صلبة يمكن حساب حجمها بتكامل مربع الدالة.</p>
+    <div class="toc">
+      <b>في هذه الصفحة</b>
+      <ol>
+        <li><a href="#goals">أهداف الدرس</a></li>
+        <li><a href="#explain">الشرح</a></li>
+        <li><a href="#summary">ملخص الدرس</a></li>
+        <li><a href="#bank">بنك الأسئلة</a></li>
+        <li><a href="#quiz">اختبر نفسك</a></li>
+        <li><a href="#review">مذكرة المراجعة</a></li>
+        <li><a href="#night">مذكرة ليلة الامتحان</a></li>
+      </ol>
+    </div>
+    <h2 id="goals">أهداف الدرس</h2>
+    <ul><li>تطبيق طريقة الأقراص.</li><li>إعداد التكامل للحجم.</li><li>حساب الحجم في مسائل مباشرة.</li></ul>
+    <h2 id="explain">الشرح</h2>
+    <div class="prose"><p>لو دارت منطقة محدودة بمنحنى حول المحور الأفقي، فإن كل مقطع عمودي على المحور يكون دائرة نصف قطرها ارتفاع المنحنى عند تلك النقطة. مساحة هذه الدائرة <bdi>π[f(x)]²</bdi>، وحجم الجسم هو تكامل هذه المساحات.</p>
+<div class="formula"><div class="fr"><span class="ff" dir="ltr">V = π ∫[a to b] [f(x)]² d</span><span class="fa" dir="rtl">x</span></div></div>
+<p>لاحظ أن التربيع يسبق التكامل. مربع الدالة هو نصف قطر القرص، والخطأ الشائع هو تكامل الدالة ثم تربيع الناتج.</p>
+<div class="note"><b>مثال محلول</b>أوجد حجم الجسم الناتج من دوران <bdi>y = x</bdi> حول المحور الأفقي من <bdi>x = 0</bdi> إلى <bdi>x = 3</bdi>.<br><bdi>V = π ∫[0 to 3] x² dx = π [x³/3] = π (27/3) = 9π</bdi>.</div>
+<h3>الحالة العامة</h3>
+<p>لو كانت المنطقة محصورة بين منحنيين ودارت حول المحور، يكون نصف قطر القرص هو الفرق بين الدالتين: <bdi>V = π∫[f² - g²]dx</bdi>، حيث <bdi>f</bdi> هي الدالة الأعلى.</p>
+<h3>الدوران حول المحور الرأسي</h3>
+<p>لو دارت المنطقة حول المحور الرأسي، نكامل بالنسبة إلى <bdi>y</bdi> بدلًا من <bdi>x</bdi>. الحجم <bdi>V = π∫[c to d] [x(y)]² dy</bdi>. الفكرة نفسها، والمتغير يتغير فقط.</p>
+<div class="note"><b>الوحدات</b>الحجم يقاس بوحدات مكعبة. لو كانت المسألة بالسنتيمتر، فالحجم بالسنتيمتر المكعب. كتابة الوحدة جزء من الإجابة الكاملة.</div></div>
+    <h2 id="summary">ملخص الدرس</h2>
+    <div class="note"><b>الخلاصة في نقاط</b><ul><li>طريقة الأقراص: <bdi>V = π∫[f(x)]²dx</bdi>.</li><li>التربيع قبل التكامل.</li><li>بين منحنيين: <bdi>π∫[f² - g²]dx</bdi>.</li><li>الدوران حول المحور الرأسي: كامل بالنسبة إلى <bdi>y</bdi>.</li><li>الوحدة مكعبة.</li></ul></div>
+    <h2 id="bank">بنك الأسئلة</h2>
+    <p>أسئلة مفتوحة مع إجاباتها. حاول تحل بنفسك قبل ما تفتح الإجابة.</p>
+
+
+    <div class="faq"><details><summary>أوجد حجم الدوران لـ &lt;bdi&gt;y = x²&lt;/bdi&gt; حول المحور الأفقي من 0 إلى 2.</summary><div class="ans"><p><bdi>V = π∫[0 to 2] x⁴ dx = π(32/5) = 32π/5</bdi>.</p></div></details><details><summary>لماذا نربع الدالة قبل التكامل؟</summary><div class="ans"><p>لأن مساحة المقطع الدائري هي <bdi>πr²</bdi> حيث <bdi>r = f(x)</bdi>.</p></div></details><details><summary>أوجد حجم الدوران لـ &lt;bdi&gt;y = 2&lt;/bdi&gt; من 0 إلى 5.</summary><div class="ans"><p><bdi>V = π∫[0 to 5] 4 dx = π(20) = 20π</bdi>. وهو أسطوانة نصف قطرها 2 وارتفاعها 5، وحجمها <bdi>πr²h = 20π</bdi>. تحقق جيد.</p></div></details><details><summary>ما الفرق بين حساب المساحة وحساب الحجم؟</summary><div class="ans"><p>المساحة تكامل الدالة نفسها، والحجم تكامل مربع الدالة مضروبًا في <bdi>π</bdi>.</p></div></details></div>
+    <h2 id="quiz">اختبر نفسك قبل الامتحان</h2>
+    <div class="quiz" id="quiz-box" aria-labelledby="quiz-t">
+  <h3 id="quiz-t" style="margin-top:0">اختبر نفسك قبل الامتحان</h3>
+  <form id="quiz-form">
+    <div class="q" id="q0">
+      <span class="qt">1. صيغة الحجم بطريقة الأقراص هي:</span>
+      <label class="opt"><input type="radio" name="q0" value="0"><span><bdi>π∫f dx</bdi></span></label><label class="opt"><input type="radio" name="q0" value="1"><span><bdi>π∫f² dx</bdi></span></label><label class="opt"><input type="radio" name="q0" value="2"><span><bdi>∫f² dx</bdi></span></label><label class="opt"><input type="radio" name="q0" value="3"><span><bdi>2π∫f dx</bdi></span></label>
+      <p class="why" id="why0" style="display:none">الإجابة الصحيحة: <b><bdi>π∫f² dx</bdi></b> — مساحة القرص <bdi>πr²</bdi> و <bdi>r = f(x)</bdi>.</p>
+    </div><div class="q" id="q1">
+      <span class="qt">2. حجم دوران <bdi>y = x</bdi> من 0 إلى 2 هو:</span>
+      <label class="opt"><input type="radio" name="q1" value="0"><span><bdi>8π/3</bdi></span></label><label class="opt"><input type="radio" name="q1" value="1"><span><bdi>4π</bdi></span></label><label class="opt"><input type="radio" name="q1" value="2"><span><bdi>2π</bdi></span></label><label class="opt"><input type="radio" name="q1" value="3"><span><bdi>π</bdi></span></label>
+      <p class="why" id="why1" style="display:none">الإجابة الصحيحة: <b><bdi>8π/3</bdi></b> — <bdi>π∫x²dx = π(8/3) = 8π/3</bdi>.</p>
+    </div><div class="q" id="q2">
+      <span class="qt">3. الخطأ الشائع في حساب الحجم هو:</span>
+      <label class="opt"><input type="radio" name="q2" value="0"><span>نسيان <bdi>π</bdi></span></label><label class="opt"><input type="radio" name="q2" value="1"><span>تكامل ثم تربيع</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>استخدام حدود خاطئة</span></label><label class="opt"><input type="radio" name="q2" value="3"><span>كل ما سبق وارد</span></label>
+      <p class="why" id="why2" style="display:none">الإجابة الصحيحة: <b>كل ما سبق وارد</b> — كل هذه أخطاء شائعة، لكن الأكثر تحديدًا هو تكامل ثم تربيع.</p>
+    </div><div class="q" id="q3">
+      <span class="qt">4. وحدة الحجم تكون:</span>
+      <label class="opt"><input type="radio" name="q3" value="0"><span>مربعة</span></label><label class="opt"><input type="radio" name="q3" value="1"><span>مكعبة</span></label><label class="opt"><input type="radio" name="q3" value="2"><span>خطية</span></label><label class="opt"><input type="radio" name="q3" value="3"><span>بدون وحدة</span></label>
+      <p class="why" id="why3" style="display:none">الإجابة الصحيحة: <b>مكعبة</b> — الحجم ثلاثة أبعاد.</p>
+    </div><div class="q" id="q4">
+      <span class="qt">5. عند الدوران حول المحور الرأسي نكامل بالنسبة إلى:</span>
+      <label class="opt"><input type="radio" name="q4" value="0"><span><bdi>x</bdi></span></label><label class="opt"><input type="radio" name="q4" value="1"><span><bdi>y</bdi></span></label><label class="opt"><input type="radio" name="q4" value="2"><span><bdi>π</bdi></span></label><label class="opt"><input type="radio" name="q4" value="3"><span>الزمن</span></label>
+      <p class="why" id="why4" style="display:none">الإجابة الصحيحة: <b><bdi>y</bdi></b> — لأن المتغير المستقل يصبح <bdi>y</bdi>.</p>
+    </div>
+    <div class="quiz-actions">
+      <button type="submit">صحّح الاختبار</button>
+      <button type="button" class="ghost" id="quiz-again" style="display:none">أعد المحاولة</button>
+      <p class="quiz-result" id="quiz-result" role="status"></p>
+    </div>
+  </form>
+</div>
+<script type="application/json" id="quiz-data">[{"answer":1},{"answer":0},{"answer":3},{"answer":1},{"answer":1}]</script>
+    <h2 id="review">مذكرة المراجعة</h2>
+    <div class="prose"><ul><li>ارسم شكل الدوران ذهنيًا قبل كتابة التكامل.</li><li>ربّع الدالة ثم كامل ثم اضرب في <bdi>π</bdi>.</li><li>تحقق من النتيجة بمقارنة شكل بسيط معروف (أسطوانة أو كرة).</li><li>لا تنسَ الوحدة المكعبة.</li></ul></div>
+    <h2 id="night">مذكرة ليلة الامتحان</h2>
+    <div class="note"><b>آخر ساعة قبل الامتحان</b><ul><li><bdi>V = π∫[f(x)]²dx</bdi></li><li>التربيع قبل التكامل.</li><li>بين منحنيين: <bdi>π∫(f² - g²)dx</bdi>.</li><li>محور رأسي ← كامل في <bdi>y</bdi>.</li><li>الوحدة مكعبة.</li></ul></div>
+    <div class="pdf-row">
+    <a class="pdf-link" href="../../../../assets/pdf/math-pure-volumes.pdf" download>تحميل مذكرة المراجعة وليلة الامتحان (PDF)</a><a class="pdf-link" href="/molakhas/print/math-pure-volumes.html">نسخة للطباعة في المتصفح</a>
+  </div>
+    <nav class="lesson-nav" aria-label="التنقل بين الدروس">
+    <a href="../../../../g3-sec/science-math/math-pure/integral/areas.html">→ السابق: المساحات بالتكامل</a>
+    <a href="../../../../g3-sec/science-math/math-pure/geometry/vectors-space.html">التالي: المتجهات في الفضاء ←</a>
+  </nav>
+    <h2>روابط تهمك</h2>
+    <ul>
+      <li><a href="../../../../memos/g3-sec.html">كل مذكرات الصف الثالث الثانوي (PDF)</a></li>
+      <li><a href="../../../../g3-sec/science-math/math-pure/index.html">كل دروس الرياضيات البحتة</a></li>
+      <li><a href="https://msalah3003-blip.github.io/adawatik/student-tools.html">حاسبات الطالب: المعدل التراكمي، النسبة، الدرجة المطلوبة، والعد التنازلي</a></li>
+      <li><a href="../../../../g3-sec/science-math/math-pure/algebra/complex-numbers.html">الأعداد المركبة: التعريف والعمليات</a></li>
+      <li><a href="../../../../g3-sec/science-math/math-pure/calculus/continuity.html">الاتصال</a></li>
+      <li><a href="../../../../g3-sec/science-math/math-pure/calculus/derivative-rules.html">الاشتقاق وقواعده</a></li>
+      <li><a href="../../../../g3-sec/science-math/math-pure/integral/definite.html">التكامل المحدود</a></li>
+    </ul>
+  </article>
+</div>
+
+
+</main>
+<footer class="site-footer">
+
+
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>ملخّص</h4>
+        <p>منصة تعليمية مصرية: شرح مبسّط، ملخصات، واختبارات تفاعلية لكل درس.</p>
+        <p><a href="mailto:"></a></p>
+      </div>
+      <div><h4>أقسام</h4><ul><li><a href="../../../../g3-sec/index.html">الثالث الثانوي</a></li><li><a href="../../../../grades.html">كل السنوات</a></li><li><a href="../../../../g3-sec/science-math/index.html">المواد</a></li><li><a href="../../../../search.html">بحث</a></li></ul></div>
+      <div>
+        <h4>روابط</h4>
+        <ul>
+          <li><a href="../../../../about.html">عن الموقع</a></li>
+          <li><a href="../../../../contact.html">تواصل معنا</a></li>
+          <li><a href="../../../../search.html">بحث</a></li>
+          <li><a href="../../../../privacy.html">سياسة الخصوصية</a></li>
+          <li><a href="../../../../terms.html">شروط الاستخدام</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="foot-bottom">
+      <span>© <span class="ltr">2026</span> ملخّص — جميع الحقوق محفوظة.</span>
+      <span>محتوى أصلي مكتوب للمنصة.</span>
+    </div>
+  </div>
+<p class="ow-network-link" style="margin:18px 0 0;font-size:14px"><a href="https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/">على رأس كل دقيقة — أخبار مشروحة بالعربي بمصادرها</a></p>
+</footer>
+<script src="../../../../assets/app.js" defer></script>
+
+<div class="ad-slot a" data-ad-slot="a" style="margin:18px 0;text-align:center;overflow:hidden;min-height:90px"><script>atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div><div class="ad-slot b" data-ad-slot="b" style="margin:18px 0;text-align:center;overflow:hidden;min-height:250px"><script>atOptions = { 'key' : '8447dd9fe112fc63f9d6cfebd56a6566', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8447dd9fe112fc63f9d6cfebd56a6566"></script></div><div class="ad-slot a" data-ad-slot="a" style="margin:18px 0;text-align:center;overflow:hidden;min-height:90px"><script>atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script><script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div><script>(function(s){s.dataset.zone='12515460',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script><script>(function(s){s.dataset.zone='12515464',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script><script>(function(s){s.dataset.zone='12515465',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script><script>(function(s){s.dataset.zone='12515469',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+</body>
+</html>
