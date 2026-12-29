@@ -82,9 +82,17 @@ def process_text(text):
             continue
         if start < pos:
             continue
+        # a full stop that ends the segment belongs to the formula: left outside,
+        # an RTL line puts it on the left edge (".Q = mcΔT"), which is the bug.
+        tail = text[end:]
+        if core[-1] not in '.:،' and re.fullmatch(r'[\s.،]*', tail):
+            m2 = re.match(r'(\s*)([.،])', tail)
+            if m2:
+                core = core + m2.group(1) + m2.group(2)
+                end += m2.end()
         out.append(text[pos:start])
         out.append('<bdi dir="ltr">' + core + '</bdi>')
-        pos = start + len(core)
+        pos = end
         n += 1
     out.append(text[pos:])
     return ''.join(out), n
