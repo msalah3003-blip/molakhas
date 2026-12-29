@@ -37,6 +37,17 @@ NEVER_THIN = {
     'contact.html',
     'g1-sec/index.html',
     'g3-prim/general/index.html',
+    # 2026-12-29 (main): a grade hub is where a reader picks a subject. Hiding it cuts the crawl
+    # path into every subject under that grade, and its job is navigation, not prose.
+    'g1-prep/index.html',
+    'g1-prim/index.html',
+    'g2-prep/index.html',
+    'g2-prim/index.html',
+    'g3-prep/index.html',
+    'g3-prim/index.html',
+    'g4-prim/index.html',
+    'g5-prim/index.html',
+    'g6-prim/index.html',
 }
 
 
