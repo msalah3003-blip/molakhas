@@ -16,10 +16,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Unzip site
+      - name: Stage site from x2
         run: |
           mkdir -p _site
-          unzip -q -o *.zip -d _site
+          cp -a x2/. _site/
           echo "files: $(find _site -type f | wc -l)"
           ls _site | head
 
