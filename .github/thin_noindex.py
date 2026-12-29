@@ -30,6 +30,16 @@ DASH = re.compile(r'\s[\u2014\u2013-]\s')
 DIGIT = re.compile(r'\d')
 
 
+# 2026-12-29 (main 16:32, A-03 applied): navigation pages a reader lands on and needs are never
+# thin, whatever their length. A noindex on a contact page costs more than it buys. Paths are
+# relative to the site root, the same form os.path.relpath gives in main().
+NEVER_THIN = {
+    'contact.html',
+    'g1-sec/index.html',
+    'g3-prim/general/index.html',
+}
+
+
 def is_sentence_title(html):
     """A short page whose title is a full sentence is a real article, not an empty stub.
 
@@ -108,7 +118,7 @@ def main():
     ap.add_argument('--limit', type=int, default=500)
     ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args()
-    scanned = thin = marked = already = nohead = sent = listing = 0
+    scanned = thin = marked = already = nohead = sent = listing = exempt = 0
     hidden = []
     for root, _d, files in os.walk(a.site):
         for name in files:
@@ -120,6 +130,14 @@ def main():
             except OSError:
                 continue
             scanned += 1
+            rel_p = os.path.relpath(p, a.site).replace(os.sep, '/')
+            for _pre in ('x2/', 'x/'):
+                if rel_p.startswith(_pre):
+                    rel_p = rel_p[len(_pre):]
+                    break
+            if rel_p in NEVER_THIN or rel_p.replace('index.html', '') in NEVER_THIN:
+                exempt += 1
+                continue
             n = text_len(s)
             if n >= a.limit:
                 continue
@@ -154,6 +172,7 @@ def main():
     print('no </head>      : %d' % nohead)
     print('sentence titles kept: %d' % sent)
     print('listing pages kept (unit pages that list their lessons): %d' % listing)
+    print('navigation pages kept (never thin): %d' % exempt)
 
 
 if __name__ == '__main__':

@@ -53,6 +53,10 @@ def _norm_rel(page_dir, h):
     return posixpath.normpath(posixpath.join(page_dir, h)).lstrip('./')
 
 
+# 2026-12-29 (A-03): same list as thin_noindex.py - a navigation page stays in the map.
+NEVER_THIN = {'contact.html', 'g1-sec/index.html', 'g3-prim/general/index.html'}
+
+
 def _lists_children(html, rel, own_text_len=None, limit=None):
     """2026-12-28 (main 15:48): a unit page that links to its own lessons, or to its sibling units,
     is the curriculum map for that unit. It is not an empty stub however short its own text is, and
@@ -98,6 +102,13 @@ def _thin(path):
     """
     n = _text_len(path)
     if n is None or n >= THIN:
+        return False
+    _rel = os.path.relpath(path, SITE_ROOT[0]).replace(os.sep, '/')
+    for _pre in ('x2/', 'x/'):
+        if _rel.startswith(_pre):
+            _rel = _rel[len(_pre):]
+            break
+    if _rel in NEVER_THIN or _rel.replace('index.html', '') in NEVER_THIN:
         return False
     try:
         html = open(path, encoding='utf-8', errors='ignore').read()
