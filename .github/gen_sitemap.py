@@ -53,10 +53,15 @@ def _norm_rel(page_dir, h):
     return posixpath.normpath(posixpath.join(page_dir, h)).lstrip('./')
 
 
-def _lists_children(html, rel):
+def _lists_children(html, rel, own_text_len=None, limit=None):
     """2026-12-28 (main 15:48): a unit page that links to its own lessons, or to its sibling units,
     is the curriculum map for that unit. It is not an empty stub however short its own text is, and
     the 500-character rule must not take it out of the map. 435 pages were excluded this way."""
+    # 2026-12-29 (A-03): same rule as thin_noindex.py - a listing page with no text of its
+    # own is thin; its links stay, it just leaves the index and this map.
+    if own_text_len is not None and limit is not None and own_text_len < limit:
+        return False
+
     rel = rel.replace(os.sep, '/')
     url_dir = posixpath.dirname(rel)
     key = url_dir if rel.endswith('index.html') else rel
@@ -99,7 +104,7 @@ def _thin(path):
     except OSError:
         return True
     rel = os.path.relpath(path, SITE_ROOT[0]).replace(os.sep, '/')
-    return not _lists_children(html, rel)
+    return not _lists_children(html, rel, n, THIN)
 
 
 def _noindex(path):

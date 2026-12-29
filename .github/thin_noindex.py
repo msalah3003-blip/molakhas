@@ -68,10 +68,16 @@ def _norm_rel(url_dir, h):
     return posixpath.normpath(posixpath.join(url_dir, h)).lstrip('./')
 
 
-def lists_children(html, rel):
+def lists_children(html, rel, own_text_len=None, limit=None):
     """A unit page that links to its own lessons, or to its sibling units, is the curriculum map
     for that unit - never thin, however short its text. Same rule as gen_sitemap.py, so the map and
     the robots tag can never disagree (main, 2026-12-28 15:48)."""
+    # 2026-12-29 (main 16:23, A-03 applied): the 28 Dec exemption swallowed the whole site -
+    # all 456 unit pages under 100 words are index.html pages that link to their lessons, so
+    # nothing was ever marked. The page keeps its links (noindex,follow), so the crawl path to
+    # the lessons is unchanged; it just leaves the index until its own text passes the limit.
+    if own_text_len is not None and limit is not None and own_text_len < limit:
+        return False
     rel = rel.replace(os.sep, '/')
     url_dir = posixpath.dirname(rel)
     key = url_dir if rel.endswith('index.html') else rel
@@ -120,7 +126,7 @@ def main():
             if is_sentence_title(s):
                 sent += 1
                 continue
-            if lists_children(s, os.path.relpath(p, a.site)):
+            if lists_children(s, os.path.relpath(p, a.site), n, a.limit):
                 listing += 1
                 continue
             thin += 1
