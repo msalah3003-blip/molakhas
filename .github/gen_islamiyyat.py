@@ -41,7 +41,8 @@ NOTICE = re.compile(r'<div class="notice">.*?</div></div>', re.S)
 # /molakhas/islamiyyat/<slug>/grades.html and 404'd on 115 links across 23 pages (measured
 # 2026-12-30). Root-relative hrefs resolve the same from every depth.
 FOOTLINKS = ('grades.html', 'flashcards.html', 'memos/', 'g3-sec/', 'search.html',
-             'about.html', 'contact.html', 'privacy.html', 'terms.html')
+             'about.html', 'contact.html', 'privacy.html', 'terms.html',
+             'index.html', 'assets/', 'feed.xml')
 
 
 def root_relative(tail):
@@ -75,7 +76,7 @@ def head_and_tail(tpl):
 
 
 def page(tpl_head, tpl_tail, url, title, desc, body, crumbs, img=None, alt=None, imgsrc=None):
-    out = tpl_head
+    out = root_relative(tpl_head)
     full = title + ' | ملخّص'
     out = TITLE.sub(lambda m: m.group(1) + html.escape(full, quote=False) + m.group(3), out, count=1)
     for rx, val in ((DESC, desc), (OGD, desc), (TWD, desc)):
