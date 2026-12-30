@@ -36,6 +36,19 @@ TWI = re.compile(r'(<meta name="twitter:image" content=")[^"]*(")')
 CRUMBS = re.compile(r'(<nav class="crumbs"[^>]*>).*?(</nav>)', re.S)
 NOTICE = re.compile(r'<div class="notice">.*?</div></div>', re.S)
 
+# The donor's footer links are relative and only resolve from the site root. An islamiyyat page
+# sits two levels deep (/molakhas/islamiyyat/<slug>/), so the same footer pointed at
+# /molakhas/islamiyyat/<slug>/grades.html and 404'd on 115 links across 23 pages (measured
+# 2026-12-30). Root-relative hrefs resolve the same from every depth.
+FOOTLINKS = ('grades.html', 'flashcards.html', 'memos/', 'g3-sec/', 'search.html',
+             'about.html', 'contact.html', 'privacy.html', 'terms.html')
+
+
+def root_relative(tail):
+    for n in FOOTLINKS:
+        tail = tail.replace('href="%s' % n, 'href="/molakhas/%s' % n)
+    return tail
+
 
 def read(p):
     return open(p, encoding='utf-8', errors='surrogateescape').read()
@@ -86,7 +99,7 @@ def page(tpl_head, tpl_tail, url, title, desc, body, crumbs, img=None, alt=None,
     # the donor page carries the curriculum notice ("lessons not written yet"); it is true of a
     # lesson section, not of a religious article section (main, 2026-12-28 16:14)
     out = NOTICE.sub('', out, count=1)
-    return out + MARK + '\n' + body.rstrip() + '\n' + tpl_tail
+    return out + MARK + '\n' + body.rstrip() + '\n' + root_relative(tpl_tail)
 
 
 def main():
