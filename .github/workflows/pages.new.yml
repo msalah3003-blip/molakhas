@@ -28,6 +28,14 @@ jobs:
       # questions across the pages, not 2,080, and 70 pages state a number they do not ship. The pages
       # live in the zip, so the count is corrected here on the unzipped tree, before anything else
       # touches the text. It counts class="q" each build, so a regenerated page cannot drift back.
+      # 2026-12-30 (مسار ١٠، وكيل ١٢٤): a body copied to another path keeps its relative
+      # `src="img/x.png"` and the image 404s on the copy. This runs on the staged tree right after
+      # staging, and rewrites only a reference that provably breaks: the target is resolved against
+      # the page's own URL, and if it is missing while the same file exists at the section root, the
+      # src becomes the absolute https URL of the file that does exist. Nothing else is touched.
+      - name: Relative image sources
+        run: python3 .github/fix_relative_img.py --site _site
+
       - name: Exam question count
         run: python3 .github/fix_exam_count.py _site
 
