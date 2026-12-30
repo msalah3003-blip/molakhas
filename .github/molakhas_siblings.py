@@ -20,7 +20,7 @@ MAX = 4
 ANCHOR = '<div class="foot-grid">'
 TITLE = re.compile(r'<title[^>]*>(.*?)</title>', re.S | re.I)
 STYLE = ('<style>.sib{margin:0 0 14px}.sib h4{margin:0 0 6px;font-size:15px}'
-         '.sib ul{margin:0;padding-inline-start:18px}.sib li{margin:0 0 4px}</style>')
+         '.sib ul{margin:0;padding-inline-start:18px}.sib li{margin:0 0 4px}.sib .min{color:inherit;opacity:.72;font-size:13px;white-space:nowrap}</style>')
 
 
 def title_of(path):
@@ -33,6 +33,25 @@ def title_of(path):
         return None
     t = html.unescape(re.sub(r'<[^>]+>', '', m.group(1))).strip()
     return t.split('—')[0].strip()[:80] or None
+
+
+MIN = re.compile(r'>\s*([0-9]{1,3})\s*</bdi>\s*دقيقة')
+
+
+def minutes_of(path):
+    """The lesson's own duration, read from the page itself.
+
+    main 30 Dec 07:45: the footer block lists the neighbouring lessons by name and link only, while
+    every one of those lessons states its own duration at the top of its own page. A reader standing
+    on lesson 4 cannot tell how long lessons 3 and 5 take. The number is read from the sibling page,
+    never invented: no match means no duration is printed for that item.
+    """
+    try:
+        s = open(path, encoding='utf-8', errors='ignore').read()
+    except OSError:
+        return None
+    m = MIN.search(s)
+    return int(m.group(1)) if m else None
 
 
 RELATED_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
@@ -148,7 +167,11 @@ def main(base='_site'):
                 s = open(path, encoding='utf-8', errors='surrogateescape').read()
             except OSError:
                 continue
-            if 'class="sib"' in s or ANCHOR not in s:
+            # 30 Dec: the block already exists on the published pages, so the first version of this
+            # script skipped every one of them and the duration never reached a single page. Rebuild
+            # the existing block in place instead of only adding a missing one.
+            has_block = 'class="sib"' in s
+            if not has_block and ANCHOR not in s:
                 skipped += 1
                 continue
             picks = [x for x in siblings(base, rel) if x != rel][:MAX]
@@ -157,13 +180,22 @@ def main(base='_site'):
                 continue
             items = []
             for x in picks:
-                label = title_of(os.path.join(base, x)) or os.path.basename(x)
-                items.append('<li><a href="%s%s">%s</a></li>'
+                full = os.path.join(base, x)
+                label = title_of(full) or os.path.basename(x)
+                mins = minutes_of(full)
+                tail = (' <span class="min">(%d دقيقة)</span>' % mins) if mins else ''
+                items.append('<li><a href="%s%s">%s</a>%s</li>'
                              % (BASE, html.escape(x[:-len('index.html')] if x.endswith('index.html') else x),
-                                html.escape(label)))
+                                html.escape(label), tail))
             block = ('<nav class="sib" aria-label="دروس قريبة"><h4>دروس قريبة</h4><ul>%s</ul></nav>'
                      % ''.join(items))
-            s = s.replace(ANCHOR, block + ANCHOR, 1)
+            if has_block:
+                s, n = re.subn(r'<nav class="sib".*?</nav>', block, s, count=1, flags=re.S)
+                if not n:
+                    skipped += 1
+                    continue
+            else:
+                s = s.replace(ANCHOR, block + ANCHOR, 1)
             if 'class="sib"' not in s.split('</head>')[0]:
                 s = s.replace('</head>', STYLE + '</head>', 1)
             open(path, 'w', encoding='utf-8', errors='surrogateescape').write(s)
