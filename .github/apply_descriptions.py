@@ -1,10 +1,3 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""Set the page-specific description on the pages that exist only in the site zip.
-
-Why this runs here and not in the repo: the repo carries no HTML. The published tree is
-molakhas-site.zip unzipped into _site by .github/workflows/pages.new.yml, so a description
-written into a repo file has nowhere to land. This pass runs on _site after the unzip, next
 # -*- coding: utf-8 -*-
 """Set the page-specific description on the pages that exist only in the site zip.
 
